@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="公共政経400" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>共通テスト 公共・政治経済 一問一答400</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231e3a8a'/%3E%3Ctext x='90' y='82' font-family='sans-serif' font-size='42' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3E公共%3C/text%3E%3Ctext x='90' y='132' font-family='sans-serif' font-size='36' font-weight='bold' fill='%2393c5fd' text-anchor='middle'%3E政経400%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #2563eb;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --ng-bg: #fef2f2;
+      --ng-border: #ef4444;
+      --ng-text: #991b1b;
+      --exp-bg: #fffbeb;
+      --exp-border: #f59e0b;
+      --exp-text: #78350f;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-top: env(safe-area-inset-top, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(76px + var(--safe-bottom));
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-row {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Quick Start Hero Button */
+    .btn-hero {
+      width: 100%;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .btn-hero span.sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .btn-hero:active {
+      transform: scale(0.99);
+    }
+
+    /* Pills & Grid */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cat-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cat-btn.active {
+      border-color: var(--accent);
+      background: var(--primary-light);
+    }
+
+    .cat-btn .name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cat-btn .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .range-row input {
+      width: 76px;
+      padding: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Quiz View */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tag-sub {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .star-btn {
+      margin-left: auto;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    .star-btn.starred {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.65;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .choice-label {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .choice-btn.correct .choice-label {
+      background: var(--ok-border);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    .choice-btn.wrong .choice-label {
+      background: var(--ng-border);
+      color: #fff;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .exp-box {
+      margin-top: 14px;
+      background: var(--exp-bg);
+      border: 1.5px solid var(--exp-border);
+      border-radius: 12px;
+      padding: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--exp-text);
+    }
+
+    .exp-result-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .exp-result-badge.ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .exp-result-badge.ng {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .exp-body {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    .peek-btn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Study / Reference List View */
+    .search-input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .study-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .study-q {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 6px 0 8px;
+    }
+
+    .study-ans {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ok-text);
+      margin-bottom: 8px;
+    }
+
+    .study-exp {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    /* Stats View */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--primary-light);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      padding-bottom: var(--safe-bottom);
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: 9px 4px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>公共・政治経済 一問一答400</h1>
+      <div class="header-badge" id="headerProgress">習得 0 / 400</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: HOME / SETUP -->
+    <section id="viewHome">
+      <button class="btn-hero" onclick="startMorning20()">
+        <span>☀️ 朝テスト20問をスタート（全分野ランダム）</span>
+        <span class="sub">未正解・要復習問題を優先出題・全問解説付き</span>
+      </button>
+
+      <div class="card">
+        <div class="section-title">📚 分野を選んで演習</div>
+        <div class="cat-grid" id="catSelector">
+          <button class="cat-btn active" data-cat="ALL" onclick="selectCat('ALL')">
+            <span class="name">全分野ミックス</span>
+            <span class="meta" id="meta-ALL">全400問</span>
+          </button>
+          <button class="cat-btn" data-cat="公共" onclick="selectCat('公共')">
+            <span class="name">第1分野：公共</span>
+            <span class="meta" id="meta-公共">Q001〜Q070（70問）</span>
+          </button>
+          <button class="cat-btn" data-cat="政治" onclick="selectCat('政治')">
+            <span class="name">第2分野：政治</span>
+            <span class="meta" id="meta-政治">Q071〜Q180（110問）</span>
+          </button>
+          <button class="cat-btn" data-cat="経済" onclick="selectCat('経済')">
+            <span class="name">第3分野：経済</span>
+            <span class="meta" id="meta-経済">Q181〜Q310（130問）</span>
+          </button>
+          <button class="cat-btn" data-cat="国際・環境" onclick="selectCat('国際・環境')">
+            <span class="name">第4分野：国際・環境</span>
+            <span class="meta" id="meta-国際・環境">Q311〜Q400（90問）</span>
+          </button>
+        </div>
+
+        <div class="section-title" style="margin-top:14px;">🎯 出題対象フィルター</div>
+        <div class="pill-group" id="filterSelector">
+          <button class="pill active" data-filter="ALL" onclick="selectFilter('ALL')">すべて</button>
+          <button class="pill" data-filter="UNMASTERED" onclick="selectFilter('UNMASTERED')">未正解（未回答＋誤答）</button>
+          <button class="pill" data-filter="WRONG" onclick="selectFilter('WRONG')">要復習（誤答のみ）</button>
+          <button class="pill" data-filter="STAR" onclick="selectFilter('STAR')">★ 付箋のみ</button>
+        </div>
+
+        <div class="section-title" style="margin-top:14px;">🔢 問題数・出題順</div>
+        <div class="pill-group" id="countSelector">
+          <button class="pill" data-count="10" onclick="selectCount(10)">10問</button>
+          <button class="pill active" data-count="20" onclick="selectCount(20)">20問</button>
+          <button class="pill" data-count="50" onclick="selectCount(50)">50問</button>
+          <button class="pill" data-count="0" onclick="selectCount(0)">対象すべて</button>
+        </div>
+        <div class="pill-group" id="orderSelector">
+          <button class="pill active" data-order="SHUFFLE" onclick="selectOrder('SHUFFLE')">シャッフル出題</button>
+          <button class="pill" data-order="SEQ" onclick="selectOrder('SEQ')">番号順（Q001〜）</button>
+        </div>
+
+        <div class="range-row">
+          <span>番号指定（任意）：Q</span>
+          <input type="number" id="rangeStart" min="1" max="400" placeholder="1" />
+          <span>〜 Q</span>
+          <input type="number" id="rangeEnd" min="1" max="400" placeholder="400" />
+        </div>
+
+        <button class="btn-primary" onclick="startCustomQuiz()">この条件で演習スタート</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: ACTIVE QUIZ -->
+    <section id="viewQuiz" class="hidden">
+      <div class="quiz-top">
+        <button class="btn-secondary" style="padding:6px 10px; font-size:12.5px;" onclick="exitQuiz()">← 中断して戻る</button>
+        <span id="quizCounter" style="font-size:14px; font-weight:700; color:var(--primary);">1 / 20</span>
+        <button class="peek-btn" id="peekBtn" onclick="togglePeek()">💡 解説を見る</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizProgressBar" style="width:0%"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-tags">
+          <span class="tag" id="qIdTag">Q001</span>
+          <span class="tag tag-sub" id="qCatTag">公共</span>
+          <span class="tag tag-sub" id="qSubTag">青年期</span>
+          <button class="star-btn" id="quizStarBtn" onclick="toggleCurrentStar()">☆ 付箋</button>
+        </div>
+
+        <p class="q-text" id="qText">問題文がここに表示されます。</p>
+
+        <div class="choices" id="choicesContainer"></div>
+
+        <!-- Immediate Explanation Box -->
+        <div class="exp-box hidden" id="expBox">
+          <div class="exp-header">
+            <span>📖 解説・ポイント</span>
+            <span class="exp-result-badge hidden" id="expResultBadge"></span>
+          </div>
+          <p class="exp-body" id="expBody"></p>
+        </div>
+
+        <button class="btn-primary hidden" id="nextBtn" style="margin-top:14px;" onclick="nextQuestion()">次の問題へ →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ SUMMARY -->
+    <section id="viewResult" class="hidden">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:14px; font-weight:700; color:var(--muted);">演習結果</div>
+        <div id="resultScore" style="font-size:32px; font-weight:800; color:var(--primary); margin:4px 0;">18 / 20 問正解</div>
+        <div id="resultRate" style="font-size:14px; color:var(--muted); margin-bottom:12px;">正答率 90%</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-primary" id="retryWrongBtn" style="width:auto; padding:11px 16px; font-size:14px;" onclick="retrySessionWrong()">間違えた問題だけ再挑戦</button>
+          <button class="btn-secondary" onclick="switchTab('home')">トップへ戻る</button>
+        </div>
+      </div>
+
+      <div class="section-title">📝 今回の全問・解答＆解説ふりかえり</div>
+      <div id="resultReviewList"></div>
+    </section>
+
+    <!-- TAB 4: BROWSE ALL 400 WITH EXPLANATIONS -->
+    <section id="viewBrowse" class="hidden">
+      <div class="card">
+        <div class="section-title">📖 全400問 解説一覧・検索</div>
+        <input type="search" class="search-input" id="browseSearch" placeholder="キーワード検索（例：デフレーター、総議員、パリ協定）" oninput="renderBrowse()" />
+        <div class="pill-group" id="browseCatPills">
+          <button class="pill active" data-bcat="ALL" onclick="setBrowseCat('ALL')">全分野(400)</button>
+          <button class="pill" data-bcat="公共" onclick="setBrowseCat('公共')">公共(70)</button>
+          <button class="pill" data-bcat="政治" onclick="setBrowseCat('政治')">政治(110)</button>
+          <button class="pill" data-bcat="経済" onclick="setBrowseCat('経済')">経済(130)</button>
+          <button class="pill" data-bcat="国際・環境" onclick="setBrowseCat('国際・環境')">国際・環境(90)</button>
+        </div>
+        <div class="pill-group" id="browseStatusPills">
+          <button class="pill active" data-bstatus="ALL" onclick="setBrowseStatus('ALL')">すべて</button>
+          <button class="pill" data-bstatus="WRONG" onclick="setBrowseStatus('WRONG')">要復習</button>
+          <button class="pill" data-bstatus="UNMASTERED" onclick="setBrowseStatus('UNMASTERED')">未習得</button>
+          <button class="pill" data-bstatus="STAR" onclick="setBrowseStatus('STAR')">★付箋</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; color:var(--muted);">
+          <span id="browseCountLabel">表示中: 400問</span>
+          <button class="peek-btn" id="toggleAllExpBtn" onclick="toggleAllBrowseExp()">解説を隠す（暗記モード）</button>
+        </div>
+      </div>
+      <div id="browseList"></div>
+    </section>
+
+    <!-- TAB 5: STATS & BACKUP -->
+    <section id="viewStats" class="hidden">
+      <div class="card">
+        <div class="section-title">📊 学習進捗ダッシュボード</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="statMastered">0</div>
+            <div class="stat-lbl">習得済（正解）</div>
+          </div>
+          <div class="stat-box" style="background:#fef2f2;">
+            <div class="stat-num" id="statWrong" style="color:#991b1b;">0</div>
+            <div class="stat-lbl">要復習（誤答）</div>
+          </div>
+          <div class="stat-box" style="background:#fef3c7;">
+            <div class="stat-num" id="statStar" style="color:#92400e;">0</div>
+            <div class="stat-lbl">★ 付箋</div>
+          </div>
+        </div>
+        <div id="catProgressBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">💾 進捗データのバックアップ・復元</div>
+        <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+          学習履歴はこのiPhoneのSafari内に自動保存されます。機種変更や履歴削除に備えて進捗コードをメモしておくと復元できます。
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn-secondary" onclick="exportProgress()">進捗コードをコピー</button>
+          <button class="btn-secondary" onclick="importProgress()">進捗コードから復元</button>
+        </div>
+        <textarea id="backupBox" rows="3" style="width:100%; border:1.5px solid var(--border); border-radius:8px; padding:8px; font-size:12px;" placeholder="ここに進捗コードが表示されます（復元の場合は貼り付けて「進捗コードから復元」をタップ）"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="color:#991b1b;">⚠️ 学習履歴のリセット</div>
+        <button class="btn-secondary" style="color:#991b1b; border-color:#fecaca;" onclick="resetAllProgress()">すべての学習履歴を初期化する</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon">✏️</span>
+      <span>問題演習</span>
+    </button>
+    <button class="nav-btn" id="nav-browse" onclick="switchTab('browse')">
+      <span class="nav-icon">📖</span>
+      <span>解説一覧</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" onclick="switchTab('stats')">
+      <span class="nav-icon">📊</span>
+      <span>成績・保存</span>
+    </button>
+  </nav>
+
+  <script>
+    const QUESTIONS = [{"id":1,"cat":"公共","sub":"青年期とアイデンティティ","q":"エリクソンが提唱した、青年期に確立すべき「自分は何者であり、社会の中でどう生きるか」という自己同一性の感覚を何というか。","c":["アイデンティティ（自我同一性）","モラトリアム","マージナル・マン（境界人）","ペルソナ"],"e":"アイデンティティは青年期の発達課題。モラトリアムは社会的責任を猶予された期間、マージナル・マンは子どもと大人の境界に位置する存在（レヴィン）を指す。"},{"id":2,"cat":"公共","sub":"青年期とアイデンティティ","q":"エリクソンが用いた言葉で、青年が大人としての社会的義務や責任を猶予され、自己模索を許される期間を何というか。","c":["モラトリアム（猶予期間）","アイデンティティ拡散","コンプレックス","イニシエーション"],"e":"モラトリアムは社会的責任の猶予期間。イニシエーション（通過儀礼）は未開社会などで子どもから大人へ移行する際の儀礼である。"},{"id":3,"cat":"公共","sub":"青年期とアイデンティティ","q":"レヴィンが提唱した、子どもと大人のどちらの集団にも完全には属さず、不安定な立場にある青年を指す概念はどれか。","c":["マージナル・マン（境界人）","アウトサイダー","ホモ・サピエンス","コスモポリタン"],"e":"マージナル・マン（境界人）は子どもと大人の境界に立ち、心理的に不安定になりやすい青年の特徴を表す概念である。"},{"id":4,"cat":"公共","sub":"防衛機制","q":"フロイトらが整理した防衛機制のうち、実現困難な欲求を、スポーツ・芸術・学問など社会的に価値の高い活動に振り向ける働きはどれか。","c":["昇華","合理化","逃避","退行"],"e":"昇華は欲求を社会的に認められる活動へ転換する適応的な防衛機制。合理化はもっともらしい理由をつけて自分を正当化すること。"},{"id":5,"cat":"公共","sub":"防衛機制","q":"防衛機制のうち、失敗や欲求不満に対して「酸っぱいブドウ」の寓話のように、もっともらしい理屈をつけて自分を納得させる働きはどれか。","c":["合理化","抑圧","投影（投射）","補償"],"e":"合理化は都合のよい理由づけで自尊心を守る働き。投影は自分の認めたくない感情を他人のものと思い込むことである。"},{"id":6,"cat":"公共","sub":"防衛機制","q":"防衛機制のうち、ある面での劣等感を、別の分野で優れた成果を上げることで補おうとする働きはどれか。","c":["補償","反動形成","同一視","退行"],"e":"補償は弱点を別の長所でカバーする働き。反動形成は本心とは正反対の態度を強調してとることである。"},{"id":7,"cat":"公共","sub":"防衛機制","q":"防衛機制のうち、受け入れがたい苦痛な記憶や欲求を、無意識の領域に押し込めて忘れようとする働きはどれか。","c":["抑圧","昇華","同一視","逃避"],"e":"抑圧は不快な感情や欲求を無意識下に封じ込める基本的な防衛機制である。"},{"id":8,"cat":"公共","sub":"防衛機制","q":"防衛機制のうち、自分の内面にある嫌悪感や攻撃性を、相手が自分に対して抱いているものと思い込む働きはどれか。","c":["投影（投射）","同一視","合理化","補償"],"e":"投影は自分の感情を他者に映し出す働き。逆に他者の長所や権威を自分のもののように取り入れるのは同一視である。"},{"id":9,"cat":"公共","sub":"対人関係と集団","q":"人間関係において、自分の意見や感情を相手を傷つけない形で率直に表現するコミュニケーション技法を何というか。","c":["アサーション","ピア・プレッシャー","同調圧力","ラベリング"],"e":"アサーションは自分も相手も大切にする自己表現法。ピア・プレッシャー（同調圧力）は集団内の暗黙の強制力を指す。"},{"id":10,"cat":"公共","sub":"対人関係と集団","q":"他者から特定のレッテル（評価や先入観）を貼られることで、本人の行動や自己認識がその通りに変容していく社会学的現象を何というか。","c":["ラベリング（貼付効果）","ハロー効果","ピグマリオン効果","プラセボ効果"],"e":"ラベリング理論は逸脱行動などの研究で重視される概念。ハロー効果は一つの顕著な特徴に引きずられて全体の評価が歪む心理効果。"},{"id":11,"cat":"公共","sub":"対人関係と集団","q":"集団の中で「みんなと同じでなければならない」という暗黙の強制力が働き、少数意見が言い出しにくくなる現象を何というか。","c":["同調圧力（ピア・プレッシャー）","社会的ジレンマ","フリーライダー","ステレオタイプ"],"e":"同調圧力は集団の規範や空気への従属を促す力。フリーライダーは対価を払わず利益だけを得る「ただ乗り」を指す。"},{"id":12,"cat":"公共","sub":"対人関係と集団","q":"個人の合理的な選択の積み重ねが、結果として集団全体の不利益を招いてしまう状況（例：共有地の悲劇）を何というか。","c":["社会的ジレンマ","合成の誤謬","情報の非対称性","機会費用"],"e":"社会的ジレンマは個人最適と全体最適が対立する構造（囚人のジレンマや共有地の悲劇など）を指す。"},{"id":13,"cat":"公共","sub":"ギリシア思想","q":"ソクラテスが重視した、対話を通じて相手に自分の無知を自覚させ、真理の探究へ向かわせる問答法を何というか。","c":["産婆術（助産術）","イデア論","中庸","アパテイア"],"e":"ソクラテスは「無知の知」の自覚を促す対話法を産婆術と呼んだ。イデア論はプラトン、中庸はアリストテレスの概念。"},{"id":14,"cat":"公共","sub":"ギリシア思想","q":"プラトンが提唱した、感覚でとらえられる現実世界の背後に、理性によってのみ認識できる真実在が存在するとする考え方はどれか。","c":["イデア論","原子論","万物流転説","経験論"],"e":"プラトンは真実在であるイデア界と現実の現象界を区別し、最高のイデアを「善のイデア」とした。"},{"id":15,"cat":"公共","sub":"ギリシア思想","q":"アリストテレスが『ニコマコス倫理学』で説いた、過不足のない適切な状態を選ぶ実践的な徳のあり方はどれか。","c":["中庸（メソテース）","無為自然","アタラクシア","アガペー"],"e":"アリストテレスは極端を避けた「中庸」を習慣づけることで徳が身につくと説いた。アタラクシアはエピクロス派の心の平静。"},{"id":16,"cat":"公共","sub":"中国思想","q":"孔子が説いた儒家の中心概念で、思いやりの心に基づき人間愛を実践する最高の徳を何というか。","c":["仁","兼愛","無為自然","性悪説"],"e":"孔子は家族愛（孝悌）を起点に社会へ広げる人間愛として「仁」を説いた。兼愛は墨子、無為自然は老子・荘子、性悪説は荀子。"},{"id":17,"cat":"公共","sub":"中国思想","q":"孟子が説いた、すべての人間が生まれながらに備えているとする善なる心の芽生えを何というか。","c":["四端（惻隠・羞悪・辞譲・是非の心）","礼法","非攻","大義名分"],"e":"孟子は性善説の立場から「四端の心」を拡充することで仁・義・礼・智の四徳が完成すると説いた。"},{"id":18,"cat":"公共","sub":"中国思想","q":"老子や荘子が説いた、人為的な規範や欲求を捨てて自然のありのままに従う生き方を何というか。","c":["無為自然","克己復礼","知行合一","性善説"],"e":"道家（老荘思想）は儒家の人為的な礼教を批判し、「無為自然」の生き方を理想とした。"},{"id":19,"cat":"公共","sub":"仏教と一神教","q":"仏教の根本思想で、すべての物事は他の原因や条件と結びついて生じ、単独で固定的に存在するものはないとする考え方はどれか。","c":["縁起（えんぎ）","輪廻転生","原罪","予定説"],"e":"釈迦は「縁起」の法を悟り、無常・無我を理解して執着を断つことで苦しみから解放される（涅槃）と説いた。"},{"id":20,"cat":"公共","sub":"仏教と一神教","q":"キリスト教において、人間が自分の行いではなく神への信仰のみによって救済されるとするルターらの主張を何というか。","c":["信仰義認説","予定説","免罪符（贖宥状）","トマス主義"],"e":"ルターは贖宥状販売を批判し、聖書中心主義・信仰義認説を唱えた。予定説はカルヴァンが唱えた教説である。"},{"id":21,"cat":"公共","sub":"近代西洋思想","q":"ベーコンが提唱した、自然を観察・実験して個別の事例から一般的な法則を導き出す認識方法はどれか。","c":["帰納法","演繹法","弁証法","現象学的還元"],"e":"ベーコンは先入観（イドラ）を排し、観察と実験に基づく帰納法を重視した。演繹法はデカルトが重視した方法。"},{"id":22,"cat":"公共","sub":"近代西洋思想","q":"カントが『実践理性批判』で説いた、結果や利益を条件とせず「〜せよ」と無条件に命じる道徳法則を何というか。","c":["定言命法","仮言命法","最大多数の最大幸福","一般意志"],"e":"カントは目的のための手段としての「仮言命法」に対し、行為そのものが善である「定言命法」に従う自律を説いた。"},{"id":23,"cat":"公共","sub":"日本思想","q":"江戸時代中期に本居宣長が大成した、儒教や仏教が伝来する以前の日本古来の精神を『古事記』などの文献学から探究する学問はどれか。","c":["国学（もののあはれ）","蘭学","陽明学","水戸学"],"e":"本居宣長は『古事記伝』を著し、儒教的な道徳批判（漢意）を排して人間の自然な感情（「もののあはれ」）を重視した。"},{"id":24,"cat":"公共","sub":"日本思想","q":"和辻哲郎が『風土』や『倫理学』で論じた、人間を孤立した個人ではなく他者との関係性（「間柄」）の中でとらえる概念はどれか。","c":["間柄（あいだがら）","善の研究（純粋経験）","いきの構造","世間体"],"e":"和辻哲郎は人間を個人的・社会的な二重構造をもつ存在とし、「間柄」の倫理学を展開した。純粋経験は西田幾多郎、『いき』の構造は九鬼周造。"},{"id":25,"cat":"公共","sub":"功利主義","q":"ベンサムが提唱した功利主義の基本原理で、社会全体の幸福の総量を最大化すべきだとする原則を何というか。","c":["最大多数の最大幸福","格差原理","無知のヴェール","定言命法"],"e":"ベンサムは快楽と苦痛を量的（7つの基準）に計算できるとし、「最大多数の最大幸福」を立法と道徳の基準とした。"},{"id":26,"cat":"公共","sub":"功利主義","q":"J.S.ミルがベンサムの量的功利主義を修正して唱えた、快楽には量だけでなく質的な高低があるとする立場を何というか。","c":["質的功利主義","義務論","徳倫理学","リバタリアニズム"],"e":"ミルは『功利主義論』で「満足した豚であるより、不満足な人間であるほうがよい」と述べ、精神的快楽の質的優位を説いた。"},{"id":27,"cat":"公共","sub":"正義論","q":"ロールズが『正義論』で想定した、自分の社会的地位・資産・能力などを一切知らない状態で正義の原理を選ぶ思考実験上の条件を何というか。","c":["無知のヴェール","自然状態","公共的空間","最小国家"],"e":"ロールズは「原初状態」で「無知のヴェール」をかぶることで、誰もが最も不遇な人の立場に配慮した公正なルールを選ぶと論じた。"},{"id":28,"cat":"公共","sub":"正義論","q":"ロールズの正義の二原理のうち、社会的・経済的不平等は「最も不遇な人々の利益を最大化する場合にのみ許される」とする原理を何というか。","c":["格差原理","自由原理","機会均等原理","自己所有権の原理"],"e":"ロールズの正義の二原理は、第1原理（基本的自由の平等）と第2原理（機会均等原理＋格差原理）から構成される。"},{"id":29,"cat":"公共","sub":"リバタリアニズム","q":"ノージックらが唱えた、個人の自己所有権と自由な市場取引を最重視し、富の再分配を行う福祉国家を批判して「最小国家」を主張する立場はどれか。","c":["リバタリアニズム（自由至上主義）","コミュニタリアニズム（共同体主義）","功利主義","社会民主主義"],"e":"リバタリアニズムは強制的な課税による再分配を個人の権利侵害とみなし、治安維持などに限定された最小国家を主張する。"},{"id":30,"cat":"公共","sub":"コミュニタリアニズム","q":"サンデルらが唱えた、個人を共同体から切り離された存在とみるリベラリズムを批判し、歴史や文化・共通善への帰属を重視する立場はどれか。","c":["コミュニタリアニズム（共同体主義）","リバタリアニズム（自由至上主義）","実存主義","プラグマティズム"],"e":"サンデルはロールズの「負荷なき自己」を批判し、共同体の価値や共通善の議論を重視するコミュニタリアニズムを展開した。"},{"id":31,"cat":"公共","sub":"福祉とケイパビリティ","q":"アマルティア・センが提唱した、所得や財の所有量だけでなく、人が「何ができ、何になれるか（選択の自由・潜在能力）」を重視する指標・概念はどれか。","c":["ケイパビリティ（潜在能力）","GDP（国内総生産）","ジニ係数","効用総量"],"e":"センは同じ所得でも障害や環境によって達成できる生活の質が異なる点に着目し、選択可能な機能の集合であるケイパビリティを提唱した。"},{"id":32,"cat":"公共","sub":"公共空間の思想","q":"ハンナ・アーレントが『人間の条件』で分類した人間の3つの活動のうち、他者と言論や行為を交わし政治的自由を実現する営みはどれか。","c":["活動（アクション）","労働（レイバー）","仕事（ワーク）","消費（コンサンプション）"],"e":"アーレントは生命維持の「労働」、人工物を作る「仕事」、他者との言論・政治参加である「活動」を区別し、公共空間での「活動」の復権を説いた。"},{"id":33,"cat":"公共","sub":"公共空間の思想","q":"ハーバーマスが提唱した、市民が強制や権力から自由に対等な立場で討議し、合意形成を図る民主主義のあり方を何というか。","c":["討議民主主義（熟議民主主義）","直接民主主義","エリート民主主義","人民民主主義"],"e":"ハーバーマスは生活世界における「コミュニケーション的行為」を通じた公共圏での討議（熟議）を重視した。"},{"id":34,"cat":"公共","sub":"生命倫理","q":"医療現場において、医師が治療方針やリスクを十分に説明し、患者が理解したうえで自由意志により同意することを何というか。","c":["インフォームド・コンセント（説明と同意）","セカンド・オピニオン","パターナリズム","リビング・ウィル"],"e":"インフォームド・コンセントは患者の自己決定権を尊重する原則。パターナリズムは専門家が本人の利益のために意思決定を代行する父権主義。"},{"id":35,"cat":"公共","sub":"生命倫理","q":"終末期医療において、判断能力があるうちに延命治療の拒否など自分の希望を文書で示しておく意思表示を何というか。","c":["リビング・ウィル（生前発効の遺言）","インフォームド・コンセント","トリアージ","ターミナル・ケア"],"e":"リビング・ウィルは事前指示書の一種。ターミナル・ケアは終末期の苦痛緩和や精神的ケア（緩和ケア）を指す。"},{"id":36,"cat":"公共","sub":"生命倫理","q":"1997年施行の臓器移植法および2009年改正により、本人の意思が不明な場合でも誰の書面による承諾があれば脳死下での臓器提供が可能となったか。","c":["家族の書面による承諾","主治医と病院長の同意","裁判所の許可","厚生労働大臣の承認"],"e":"2009年改正臓器移植法（2010年全面施行）により、本人が拒否の意思を示していない限り、家族の書面承諾で15歳未満を含む脳死下臓器提供が可能となった。"},{"id":37,"cat":"公共","sub":"環境倫理","q":"ハンス・ヨナスが提唱した、科学技術が未来世代や地球環境に不可逆的な破壊をもたらす危険性に対し、現代世代が負うべき倫理はどれか。","c":["未来世代への責任（責任の原理）","世代内倫理","人間中心主義","成長の限界"],"e":"ヨナスは『責任という原理』で、未だ存在しない未来世代が生存できる環境を残す現代世代の責任を説いた。"},{"id":38,"cat":"公共","sub":"環境倫理","q":"開発や事業によって重大かつ不可逆的な環境被害が生じるおそれがある場合、科学的因果関係が完全に証明されていなくても防止措置をとるべきだとする原則はどれか。","c":["予防原則（予防的アプローチ）","汚染者負担の原則（PPP）","拡大生産者責任（EPR）","受益者負担の原則"],"e":"予防原則は1992年のリオ宣言などでも確認された国際環境法の重要原則。PPPは汚染原因者が防除費用を負担する原則。"},{"id":39,"cat":"公共","sub":"情報倫理","q":"個人情報を本人の同意なく第三者に提供することを原則禁止し、開示・訂正・利用停止の請求権を保障する日本の法律はどれか。","c":["個人情報保護法","情報公開法","プロバイダ責任制限法","特定秘密保護法"],"e":"個人情報保護法は民間の個人情報取扱事業者や行政機関の個人情報管理を定める。情報公開法は行政文書の開示請求を定める法律。"},{"id":40,"cat":"公共","sub":"情報倫理","q":"知的財産権のうち、小説・音楽・プログラムなどの創作物について、手続きや登録なしで創作と同時に権利が発生するものはどれか。","c":["著作権","特許権","意匠権","商標権"],"e":"著作権は創作と同時に自動的に発生する（無方式主義）。特許権・意匠権・商標権（産業財産権）は特許庁への出願・登録が必要。"},{"id":41,"cat":"公共","sub":"平等と格差","q":"すべての人に年齢・性別・能力などの違いにかかわらず一律に同じ条件や機会を与える平等観を何というか。","c":["形式的平等（機会の平等）","実質的平等（結果の平等）","比例的平等","法的平等"],"e":"形式的平等はスタートラインを揃える考え方であるのに対し、実質的平等は個々のハンディキャップを考慮し実質的な格差を是正する考え方。"},{"id":42,"cat":"公共","sub":"平等と格差","q":"女性やマイノリティなど歴史的・社会的に不利な立場にある人々に対し、採用枠や教育機会などで積極的に優遇措置を講じる是正策を何というか。","c":["アファーマティブ・アクション（積極的格差是正措置）","ワーク・ライフ・バランス","ガラスの天井","ジェンダー・バイアス"],"e":"アファーマティブ・アクションは実質的平等を達成するための積極的改善措置。ただし逆差別をめぐる議論もある。"},{"id":43,"cat":"公共","sub":"平等と格差","q":"1999年に制定され、男女が社会の対等な構成員として自らの意思によってあらゆる分野の活動に参画する機会が確保されることを目指す基本法はどれか。","c":["男女共同参画社会基本法","男女雇用機会均等法","育児・介護休業法","女性活躍推進法"],"e":"男女共同参画社会基本法（1999年）は社会全体の枠組みを定める基本法。男女雇用機会均等法（1985年制定）は雇用分野の差別禁止を定める。"},{"id":44,"cat":"公共","sub":"平等と格差","q":"2016年に施行された「障害者差別解消法」に基づき、障害のある人から社会的障壁の除去を求められた際に、負担が過重でない範囲で対応する義務を何というか。","c":["合理的配慮の提供","バリアフリー化義務","法定雇用率の達成","ノーマライゼーション"],"e":"合理的配慮の提供は、2024年4月の改正法施行により、国・自治体だけでなく民間事業者にも法的義務となった。"},{"id":45,"cat":"公共","sub":"多文化共生","q":"2019年に施行され、アイヌの人々を初めて法律上「先住民族」と明記し、誇りの尊重や地域・文化振興への交付金制度を設けた法律はどれか。","c":["アイヌ施策推進法","アイヌ文化振興法","北海道旧土人保護法","先住民族権利宣言法"],"e":"2019年のアイヌ施策推進法は、1997年のアイヌ文化振興法に代わって制定され、法律上初めてアイヌを「先住民族」と明記した。"},{"id":46,"cat":"公共","sub":"多文化共生","q":"異なる文化的背景をもつ人々が互いの文化的差異を認め合い、対等な関係を築きながら共に生きていこうとする社会理念を何というか。","c":["多文化共生（多文化主義）","同化主義","エスノセントリズム（自文化中心主義）","文化帝国主義"],"e":"同化主義が少数派に多数派の文化への適応を求めるのに対し、多文化共生は多様な文化の保持と共存を尊重する。"},{"id":47,"cat":"公共","sub":"契約と法","q":"近代私法の三大原則のうち、「個人は誰とどのような内容の契約を結ぶかを自由に決定できる」とする原則を何というか。","c":["契約自由の原則","所有権絶対の原則","過失責任の原則","罪刑法定主義"],"e":"近代私法の三大原則は「所有権絶対」「契約自由」「過失責任」。罪刑法定主義は刑法（公法）の大原則である。"},{"id":48,"cat":"公共","sub":"契約と法","q":"現代社会において、近代私法の「過失責任の原則」を修正し、公害や欠陥商品などで加害者に故意・過失がなくても賠償責任を負わせる考え方を何というか。","c":["無過失責任の原則","製造物責任（PL）の免責","契約自由の拡張","連帯保証責任"],"e":"大気汚染防止法・水質汚濁防止法や製造物責任法（PL法）などでは、被害者救済のために無過失責任の考え方が導入されている。"},{"id":49,"cat":"公共","sub":"消費者保護","q":"2022年4月の民法改正により成年年齢が18歳に引き下げられたことで、18・19歳が親の同意なく単独でできるようになった行為はどれか。","c":["クレジットカードの作成やローン契約","飲酒・喫煙","公営競技（競馬・競輪など）の投票券購入","大型自動車免許の取得"],"e":"成年年齢の18歳引下げにより、18・19歳は親の同意なく有効な契約ができ、未成年者取消権が使えなくなった。一方、飲酒・喫煙・公営競技は20歳以上のまま維持されている。"},{"id":50,"cat":"公共","sub":"消費者保護","q":"訪問販売や電話勧誘販売などで契約した場合に、契約書面を受け取った日から一定期間内（8日間など）であれば無条件で契約を解除できる制度はどれか。","c":["クーリング・オフ制度","製造物責任（PL）制度","リコール制度","消費者団体訴訟制度"],"e":"クーリング・オフは特定商取引法などに定められた無条件解約制度。通信販売には原則適用されない（返品特約に従う）。"},{"id":51,"cat":"公共","sub":"消費者保護","q":"製品の欠陥によって消費者の生命・身体・財産に被害が生じた場合、消費者がメーカーの「過失」を証明しなくても「欠陥」を証明すれば損害賠償を求められる法律はどれか。","c":["製造物責任法（PL法）","消費者契約法","特定商取引法","食品安全基本法"],"e":"PL法（1994年制定・1995年施行）は、立証責任を「過失」から「製品の欠陥」へ転換し消費者救済を容易にした。"},{"id":52,"cat":"公共","sub":"消費者保護","q":"事業者の不当な勧誘（不実告知や威迫など）によって結んだ契約を取り消したり、消費者に一方的に不利な契約条項を無効としたりできる法律はどれか。","c":["消費者契約法","割賦販売法","独占禁止法","景品表示法"],"e":"消費者契約法は事業者と消費者の情報・交渉力格差を補うため、不当勧誘による取消権や不当条項の無効を定めている。"},{"id":53,"cat":"公共","sub":"社会保障の基本","q":"日本の社会保障制度の4つの柱とは、社会保険・公的扶助・社会福祉とあと1つは何か。","c":["公衆衛生（保健医療）","企業年金","民間生命保険","ボランティア活動"],"e":"社会保障の4部門は「社会保険」「公的扶助」「社会福祉」「公衆衛生」である。"},{"id":54,"cat":"公共","sub":"社会保障の基本","q":"社会保障における「自助・共助・公助」のうち、社会保険制度（医療保険・年金保険・介護保険など）が該当する仕組みはどれか。","c":["共助（相互扶助）","自助","公助","慈善事業"],"e":"自助は個人の貯蓄や民間保険、共助は加入者が保険料を出し合って支え合う社会保険、公助は税財源による生活保護などを指す。"},{"id":55,"cat":"公共","sub":"紛争解決","q":"裁判所による通常の訴訟手続きによらず、調停・仲裁・あっせんなどによって当事者間の紛争を柔軟に解決する手続きの総称を何というか。","c":["ADR（裁判外紛争解決手続）","再審制度","違憲審査制","陪審制"],"e":"ADR（Alternative Dispute Resolution）は費用や時間を抑え、非公開で柔軟な和解・解決を図る仕組みである。"},{"id":56,"cat":"公共","sub":"キャリアと労働","q":"日本の労働三法とは、労働基準法・労働組合法とあと1つは何か。","c":["労働関係調整法","労働者派遣法","男女雇用機会均等法","最低賃金法"],"e":"労働三法は「労働基準法」「労働組合法」「労働関係調整法」。労働三権（団結権・団体交渉権・団体行動権）を具体化する基本法である。"},{"id":57,"cat":"公共","sub":"キャリアと労働","q":"同一企業内において、正規雇用労働者と非正規雇用労働者（パート・有期・派遣）の間で不合理な待遇差を設けることを禁止する原則はどれか。","c":["同一労働同一賃金","年功序列賃金","裁量労働制","成果主義賃金"],"e":"働き方改革関連法（2020年・2021年施行）により、基本給・賞与・各種手当等について不合理な待遇差の禁止（同一労働同一賃金）が強化された。"},{"id":58,"cat":"公共","sub":"税金と財政","q":"所得税や相続税のように、課税対象となる所得や資産が大きくなるほど高い税率が適用され、所得再分配機能をもつ課税方式を何というか。","c":["累進課税","比例課税","逆進課税","外形標準課税"],"e":"累進課税は高所得者ほど税負担率が高くなる仕組みで、垂直的公平と所得再分配機能をもつ。逆進性は消費税などで問題となる。"},{"id":59,"cat":"公共","sub":"探究の論理","q":"前提となる一般的な法則やルールから、論理的な推論によって個別の結論を必然的に導き出す推論方法はどれか。","c":["演繹（えんえき）","帰納（きのう）","アブダクション（仮説形成）","類推（アナロジー）"],"e":"演繹は「すべてのAはBである。XはAである。ゆえにXはBである」のように一般から個別を導く推論。帰納は個別事例から一般法則を導く。"},{"id":60,"cat":"公共","sub":"探究の論理","q":"複数の観察データや実験結果などの個別事例から、共通する傾向や一般的な法則を導き出す推論方法はどれか。","c":["帰納（きのう）","演繹（えんえき）","循環論法","背理法"],"e":"帰納は個別事実から一般法則を導く推論。例外が存在する可能性があるため、結論は蓋然的（確からしい）なものとなる。"},{"id":61,"cat":"公共","sub":"探究の論理","q":"「AならばBである」という命題が真であるとき、論理的に必ず真となる命題はどれか。","c":["BでないならばAでない（対偶）","BならばAである（逆）","AでないならばBでない（裏）","AとBは独立である"],"e":"元の命題「A⇒B」とその対偶「¬B⇒¬A」は真偽が必ず一致する。逆や裏は必ずしも真にならない。"},{"id":62,"cat":"公共","sub":"統計・因果推論","q":"2つの変数XとYの間に見かけ上の相関関係があるものの、実際には双方に影響を与える第3の変数Zが存在する関係（擬似相関）において、Zを何というか。","c":["交絡因子（第三の変数）","媒介変数","従属変数","独立変数"],"e":"たとえば「アイスの売上」と「水難事故件数」の相関は、共通の原因である「気温（季節）」という交絡因子によって生じる擬似相関である。"},{"id":63,"cat":"公共","sub":"統計・因果推論","q":"ある施策や治療の純粋な効果を測定するため、対象者をくじ引き等の偶然によって「介入群」と「対照群」に振り分ける手法を何というか。","c":["無作為割当て（ランダム化比較試験：RCT）","無作為抽出（ランダムサンプリング）","有意抽出","層化抽出"],"e":"無作為割当ては2つのグループ間の背景条件（交絡因子）を均等にし、因果効果を測る手法。無作為抽出は母集団の縮図（標本）を選ぶ手法。"},{"id":64,"cat":"公共","sub":"統計・因果推論","q":"世論調査などで、母集団全体の縮図となるサンプルを偏りなく選び出すために行うサンプリング手法を何というか。","c":["無作為抽出（ランダムサンプリング）","無作為割当て","自己選択バイアス","スノーボール抽出"],"e":"無作為抽出は標本から母集団全体の傾向を推測する際の偏り（サンプリング・バイアス）を防ぐために用いられる。"},{"id":65,"cat":"公共","sub":"統計・データ読解","q":"データを小さい順に並べたときにちょうど真ん中に位置する値であり、一部の極端な高額所得者などの外れ値の影響を受けにくい代表値はどれか。","c":["中央値（メディアン）","平均値（ミーン）","最頻値（モード）","標準偏差"],"e":"所得分布のように右に裾が長い分布では、平均値は一部の超高額所得者に引き上げられるため、中央値が実感に近い代表値となる。"},{"id":66,"cat":"公共","sub":"統計・データ読解","q":"全体の平均値ではAグループがBグループを上回っているのに、年齢層や部門などの属性別に分けて比較するとすべての層でBグループが上回る逆転現象を何というか。","c":["シンプソンのパラドックス","合成の誤謬","基準年の錯覚","生存者バイアス"],"e":"シンプソンのパラドックスは、各層の構成比（ウエイト）の違いによって全体平均と層別平均の大小が逆転する現象である。"},{"id":67,"cat":"公共","sub":"合意形成と意思決定","q":"少数派の意見や価値観も尊重しつつ、十分な情報提供と熟議を経て、全員が納得できる解決策を模索する合意形成のあり方を何というか。","c":["熟議（討議）による合意形成","単純多数決","全会一致の強制","くじ引きによる決定"],"e":"単なる数の力による多数決（多数者の専制）を防ぎ、議論を通じて互いの立場を理解し合う熟議が民主主義において重視される。"},{"id":68,"cat":"公共","sub":"合意形成と意思決定","q":"社会全体の利益にはなるが、自分の居住地域の近くにゴミ処理場や発電所などが建設されることには反対する住民心理・行動を何というか。","c":["NIMBY（ニンビー：Not In My Back Yard）","フリーライダー","モラル・ハザード","パターナリズム"],"e":"NIMBYは「総論賛成・各論反対」の地域エゴや迷惑施設立地をめぐる合意形成の難しさを表す用語である。"},{"id":69,"cat":"公共","sub":"公共財とルール","q":"警察・消防・灯台・一般道路のように、対価を払わない人の利用を排除できず（非排除性）、一人が利用しても他の人の利用分が減らない（非競合性）財を何というか。","c":["公共財（純粋公共財）","私的財","クラブ財","共有資源"],"e":"公共財は「非排除性」と「非競合性」を併せ持つため、フリーライダーが発生し市場メカニズムだけでは供給が過少になる（市場の失敗）。"},{"id":70,"cat":"公共","sub":"公共財とルール","q":"選挙において「候補者A・B・Cの3人から1人を選ぶ」場合、過半数を得る候補がいないときに「A>B」「B>C」「C>A」のように集団の選好が循環してしまう現象を何というか。","c":["コンドルセのパラドックス（投票の逆理）","シンプソンのパラドックス","アローの不可能性定理","デュヴェルジェの法則"],"e":"投票の逆理（コンドルセのパラドックス）は、個人の選好が合理的でも多数決の集計結果が循環し、一意に決まらない現象を指す。"},{"id":71,"cat":"政治","sub":"法の支配と立憲主義","q":"人の恣意的な権力支配を排し、権力者自身も法に拘束されるべきだとする、イギリスのブラクトンやクックらが確立した原理はどれか。","c":["法の支配","法治主義（形式的法治主義）","王権神授説","主権在君"],"e":"「法の支配」は正当な内容の法（人権保障）によって権力を縛る実質的原理。「法治主義」は手続通り制定された法であれば内容を問わない形式的原理。"},{"id":72,"cat":"政治","sub":"法の支配と立憲主義","q":"憲法によって国家権力を制限し、国民の基本的人権を保障しようとする近代憲法の基本思想を何というか。","c":["立憲主義","絶対主義","権威主義","国民主権"],"e":"立憲主義は、憲法を「国民が国家権力を縛るための最高法規」と位置づける思想である。"},{"id":73,"cat":"政治","sub":"日本国憲法の成立","q":"1945年7月に連合国が日本に無条件降伏を求め、ポツダム宣言受諾後に日本がとるべき民主化措置の根拠となった宣言はどれか。","c":["ポツダム宣言","カイロ宣言","大西洋憲章","ヤルタ協定"],"e":"ポツダム宣言は基本的人権の尊重・言論の自由・軍国主義の除去などを要求し、日本国憲法制定の国際的根拠となった。"},{"id":74,"cat":"政治","sub":"日本国憲法の成立","q":"日本国憲法の公布日と施行日の正しい組み合わせはどれか。","c":["1946年11月3日公布・1947年5月3日施行","1945年11月3日公布・1946年5月3日施行","1946年5月3日公布・1947年11月3日施行","1947年5月3日公布・1948年5月3日施行"],"e":"日本国憲法は1946（昭和21）年11月3日に公布され、6か月後の1947（昭和22）年5月3日に施行された。"},{"id":75,"cat":"政治","sub":"日本国憲法の基本原理","q":"日本国憲法前文および第1条に定められる三大基本原理とは、国民主権・基本的人権の尊重とあと1つは何か。","c":["平和主義","三権分立","地方自治","法の支配"],"e":"日本国憲法の三大原理は「国民主権」「基本的人権の尊重」「平和主義」である。"},{"id":76,"cat":"政治","sub":"天皇の地位と国事行為","q":"日本国憲法第1条において、天皇は「日本国の象徴であり日本国民統合の象徴」とされ、その地位は何に基づくと定められているか。","c":["主権の存する日本国民の総意","万世一系の神勅","内閣の助言と承認","国会の議決"],"e":"憲法第1条は「この地位は、主権の存する日本国民の総意に基く」と規定している。"},{"id":77,"cat":"政治","sub":"天皇の地位と国事行為","q":"天皇が国事行為を行う際に必ず必要とされる手続きはどれか。","c":["内閣の助言と承認","国会の事前の承認","最高裁判所の審査","国民投票の過半数"],"e":"憲法第3条により、天皇の国事に関するすべての行為には「内閣の助言と承認」が必要であり、内閣がその責任を負う。"},{"id":78,"cat":"政治","sub":"天皇の地位と国事行為","q":"次のうち、天皇の「国事行為」ではなく、実質的な決定権が国会や内閣にある行為はどれか。","c":["内閣総理大臣の指名","内閣総理大臣の任命","最高裁判所長官の任命","衆議院の解散"],"e":"内閣総理大臣の「指名」は国会（憲法第67条）が行い、天皇はその指名に基づいて「任命」（憲法第6条）する。最高裁長官は内閣が指名し天皇が任命する。"},{"id":79,"cat":"政治","sub":"平和主義と自衛隊","q":"日本国憲法第9条第2項が保持しないとしている「戦力」について、政府（内閣法制局）はどのような解釈をとっているか。","c":["自衛のための必要最小限度の実力は「戦力」にあたらず合憲である","自衛隊は「戦力」にあたるが憲法変遷により合憲である","いかなる実力組織も「戦力」にあたり違憲である","集団的自衛権の行使を含め一切の武力行使が合憲である"],"e":"政府見解では、憲法第9条は自衛権を否定しておらず、自衛のための必要最小限度の実力（自衛隊）は第9条第2項の「戦力」にあたらないとする。"},{"id":80,"cat":"政治","sub":"安全保障法制","q":"1960年に改定された日米安全保障条約の第5条と第6条がそれぞれ定める内容の正しい組み合わせはどれか。","c":["第5条：日本の施政下にある領域での日米共同防衛 ／ 第6条：極東の平和と安全のための米軍への施設・区域の提供","第5条：米軍への基地提供 ／ 第6条：日米経済協力の推進","第5条：事前協議制度 ／ 第6条：日本の核武装禁止","第5条：集団的自衛権の全面行使 ／ 第6条：国連平和維持活動への参加"],"e":"日米安保条約第5条は日本の施政下にある領域での共同防衛義務、第6条は極東条項（在日米軍への施設・区域提供）を定める。"},{"id":81,"cat":"政治","sub":"安全保障法制","q":"1967年に佐藤栄作首相が表明した、核兵器を「持たず・作らず・持ち込ませず」とする日本の基本方針を何というか。","c":["非核三原則","武器輸出三原則","防衛計画の大綱","専守防衛原則"],"e":"非核三原則は1967年に表明され、のちに国会決議としても採択された核政策の基本方針である。"},{"id":82,"cat":"政治","sub":"安全保障法制","q":"1992年に制定されたPKO協力法に基づき、日本の自衛隊が国連平和維持活動（PKO）に参加する際の基本条件をまとめたものはどれか。","c":["PKO参加5原則","非核三原則","防衛装備移転三原則","文民統制（シビリアン・コントロール）"],"e":"PKO参加5原則は①停戦合意の成立、②受入国の同意、③中立性の厳守、④原則が崩れた場合の撤収、⑤武器使用の最小限度、から成る。"},{"id":83,"cat":"政治","sub":"安全保障法制","q":"2014年の閣議決定および2015年成立の平和安全法制により、一定の要件（新三要件）のもとで行使が容認された権利はどれか。","c":["限定的な集団的自衛権","無制限の集団的自衛権","先制攻撃権","交戦権"],"e":"2015年の平和安全法制では、わが国の存立が脅かされる「存立危機事態」など新三要件を満たす場合に限り、限定的な集団的自衛権の行使を認めた。"},{"id":84,"cat":"政治","sub":"自衛隊と文民統制","q":"軍事力に対する政治（民主的に選ばれた文民）の優位を確保する原則を何というか。","c":["文民統制（シビリアン・コントロール）","三権分立","法の支配","国民主権"],"e":"日本では首相・防衛大臣を文民とすること（憲法第66条第2項）や、防衛予算・自衛隊出動に対する国会承認などにより文民統制が図られている。"},{"id":85,"cat":"政治","sub":"自衛隊判例","q":"米軍駐留や自衛隊の合憲性が争われた判例のうち、最高裁が「日米安保条約のような高度の政治性を有する条約は、一見極めて明白に違憲無効と認められない限り司法審査の範囲外」と判断した判決はどれか。","c":["砂川事件判決","恵庭事件判決","長沼ナイキ基地訴訟判決","百里基地訴訟判決"],"e":"砂川事件判決（1959年）は統治行為論を採用し、駐留米軍は憲法第9条第2項の「戦力」にあたらないと判示した。"},{"id":86,"cat":"政治","sub":"人権の分類","q":"日本国憲法第13条が定める「生命、自由及び幸福追求に対する国民の権利」を根拠として認められる、環境権・プライバシー権・自己決定権などの総称を何というか。","c":["新しい人権","社会権","参政権","請求権（受益権）"],"e":"憲法第13条の幸福追求権は、憲法制定当時には明文規定がなかった「新しい人権」を導き出す包括的基本権の根拠条文である。"},{"id":87,"cat":"政治","sub":"法の下の平等","q":"憲法第14条第1項が定める「法の下の平等」において、差別禁止の列挙事由に含まれていないものはどれか。","c":["年齢・資産","人種・信条","性別","社会的身分・門地"],"e":"憲法第14条第1項は「人種、信条、性別、社会的身分又は門地により、政治的、経済的又は社会的関係において、差別されない」と規定する。"},{"id":88,"cat":"政治","sub":"法の下の平等","q":"2013年の最高裁大法廷決定により、憲法第14条第1項（法の下の平等）に違反すると判断され、同年の民法改正で法定相続分が同等になった規定はどれか。","c":["非嫡出子（婚外子）の相続分差別規定","尊属殺重罰規定","女性の再婚禁止期間規定","夫婦同姓規定"],"e":"2013年最高裁決定は婚外子の相続分を嫡出子の半分とする民法規定を違憲と判断した。なお尊属殺重罰規定違憲判決は1973年である。"},{"id":89,"cat":"政治","sub":"法の下の平等","q":"2015年の最高裁大法廷判決において、当時6か月と定められていた規定のうち「100日を超える部分」が憲法第14条・第24条に違反すると判断された民法の規定はどれか。","c":["女性の再婚禁止期間","婚姻適齢（男女差）","夫婦同姓の強制","選択的夫婦別姓の不作為"],"e":"2015年最高裁判決を受け、2016年の民法改正で女性の再婚禁止期間は100日に短縮され、さらに2024年4月施行の改正民法で完全に廃止された。"},{"id":90,"cat":"政治","sub":"精神的自由権","q":"憲法第19条が保障する「思想及び良心の自由」に関して、企業の採用試験で学生の思想・信条を調査し採用を拒否しても直ちに憲法違反にはならないとした判例はどれか。","c":["三菱樹脂事件判決","朝日訴訟判決","マクリーン事件判決","全農林警職法事件判決"],"e":"三菱樹脂事件判決（1973年）は、憲法の人権規定は原則として国と個人の関係に適用され、私人間の関係には直接適用されない（間接適用説）と判示した。"},{"id":91,"cat":"政治","sub":"精神的自由権","q":"憲法第20条が定める「信教の自由」および「政教分離の原則」に関して、市が体育館の起工式を神式で行い公金を支出したことを「目的効果基準」を用いて合憲とした判例はどれか。","c":["津地鎮祭訴訟判決","愛媛玉串料訴訟判決","砂川政教分離訴訟判決","自衛官合祀訴訟判決"],"e":"津地鎮祭訴訟判決（1977年）は、行為の目的が世俗的で効果が特定の宗教の援助・圧迫にならなければ合憲とする「目的効果基準」を確立した（愛媛玉串料訴訟は違憲）。"},{"id":92,"cat":"政治","sub":"精神的自由権","q":"憲法第21条第2項が禁止している、公権力が表現行為の発表前にその内容を審査し、不適当と認めるものの発表を禁止する行為を何というか。","c":["検閲（けんえつ）","事前抑制","知る権利の制限","通信の秘密の侵害"],"e":"税関検査事件判決（1984年）では、検閲は行政権が主体となって発表前に網羅的・一般的に審査し発表を禁止することであり、憲法第21条第2項により絶対的に禁止されるとした。"},{"id":93,"cat":"政治","sub":"精神的自由権","q":"憲法第21条の「表現の自由」から導かれる「知る権利」を具体化するため、1999年に制定（2001年施行）された国の行政文書の開示を定める法律はどれか。","c":["情報公開法（行政機関情報公開法）","個人情報保護法","特定秘密保護法","公文書管理法"],"e":"情報公開法により、何人も国の行政機関に対し行政文書の開示を請求できるようになった。"},{"id":94,"cat":"政治","sub":"精神的自由権","q":"表現の自由は民主主義の維持に不可欠であるため、経済的自由権よりも厳格な基準で合憲性が審査されるべきだとする憲法学上の理論はどれか。","c":["二重の基準論","明白かつ現在の危険の基準","公共の福祉一元論","統治行為論"],"e":"二重の基準論は、精神的自由権の規制には厳格な審査基準を、経済的自由権の規制には緩やかな審査基準を適用する考え方である。"},{"id":95,"cat":"政治","sub":"精神的自由権","q":"「知る権利」や「報道の自由」に関連し、報道機関の取材源の秘匿や取材の自由は憲法第21条の精神に照らし十分尊重に値するとした判例はどれか。","c":["博多駅テレビフィルム提出命令事件決定","チャタレー事件判決","北方ジャーナル事件判決","外務省秘密漏洩事件（西山事件）決定"],"e":"博多駅事件決定（1969年）は、報道の自由は憲法第21条の保障の下にあり、取材の自由も十分尊重に値すると判示した。"},{"id":96,"cat":"政治","sub":"精神的自由権","q":"憲法第23条が保障する「学問の自由」に関して、大学が自律的に研究・教育や施設・学生を管理する権能（大学の自治）の限界が争われた判例はどれか。","c":["東大ポポロ事件判決","家永教科書訴訟判決","旭川学力テスト事件判決","麹町中学校内申書事件判決"],"e":"東大ポポロ事件判決（1963年）は、大学の自治を認めたうえで、一般市民も入場する政治的・社会的活動には大学の自治は及ばないとした。"},{"id":97,"cat":"政治","sub":"経済的自由権","q":"憲法第22条第1項が保障する「職業選択の自由」に関して、薬局の開設に距離制限を設けた薬事法の規定を、消極目的規制として違憲と判断した判例はどれか。","c":["薬局距離制限事件判決（薬事法違憲判決）","小売市場距離制限事件判決","森林法共有林分割制限事件判決","八幡製鉄政治献金事件判決"],"e":"薬局距離制限事件判決（1975年）は、国民の生命・健康を守る消極目的規制には厳格な合理性の基準が適用されるとし、距離制限を違憲とした。"},{"id":98,"cat":"政治","sub":"経済的自由権","q":"憲法第29条第3項に基づき、公共の利益のために私有財産を適法に収用・制限した場合に支払われる金銭を何というか。","c":["損失補償","国家賠償","刑事補償","損害賠償"],"e":"適法な公権力行使による特別な犠牲には「損失補償」（憲法第29条第3項）、違法な公権力行使による損害には「国家賠償」（憲法第17条）が支払われる。"},{"id":99,"cat":"政治","sub":"人身の自由","q":"憲法第31条が定める「法定手続の保障」と関連し、どのような行為が犯罪となり、どのような刑罰が科されるかをあらかじめ法律で定めておかなければならないとする近代刑法の大原則はどれか。","c":["罪刑法定主義","疑わしきは罰せず（無罪推定の原則）","一事不再理の原則","自白法則"],"e":"罪刑法定主義は遡及処罰の禁止や類推解釈の禁止を含み、国家による恣意的な刑罰権の行使を防ぐ大原則である。"},{"id":100,"cat":"政治","sub":"人身の自由","q":"憲法第33条・第35条に基づき、現行犯逮捕などを除き、逮捕や捜索・押収を行う際に必ず必要とされるものはどれか。","c":["司法官憲（裁判官）が発する令状","検察官の許可書","警察署長の命令書","国会の承認"],"e":"令状主義により、裁判官が発する令状なしに身体を拘束されたり住居等を捜索・押収されたりしない権利が保障されている。"},{"id":101,"cat":"政治","sub":"人身の自由","q":"憲法第38条が定める「黙秘権」および「自白の証拠能力の制限」に関して、有罪の唯一となる証拠が本人の自白である場合に有罪とすることを禁じる原則を何というか。","c":["自白の補強法則（補強証拠の原則）","一事不再理の原則","三審制","公開裁判の原則"],"e":"憲法第38条第3項は「何人も、自己に不利益な唯一の証拠が本人の自白である場合には、有罪とされ、又は刑罰を科せられない」と規定する。"},{"id":102,"cat":"政治","sub":"人身の自由","q":"憲法第39条が定める原則のうち、一度確定判決が下された事件について、同一の被告人を再び刑事裁判にかけて審理・処罰することを禁じる原則はどれか。","c":["一事不再理の原則（二重の危険の禁止）","遡及処罰の禁止","罪刑法定主義","迅速な裁判の保障"],"e":"憲法第39条後段は「既に無罪とされた行為については、刑事上の責任を問はれない。又、同一の犯罪について、重ねて刑事上の責任を問はれない」と規定する。"},{"id":103,"cat":"政治","sub":"社会権","q":"憲法第25条第1項が定める「すべて国民は、健康で文化的な最低限度の生活を営む権利を有する」という権利を何というか。","c":["生存権","教育を受ける権利","勤労の権利","幸福追求権"],"e":"憲法第25条はワイマール憲法に由来する社会権の中核規定であり、国の社会保障義務を定めている。"},{"id":104,"cat":"政治","sub":"社会権","q":"憲法第25条の生存権の法的性格について、「国の努力目標を示したにすぎず、国民が直接に具体的権利を裁判で請求できるものではない」とする学説はどれか。","c":["プログラム規定説","抽象的権利説","具体的権利説","自然権説"],"e":"朝日訴訟判決（1967年）や堀木訴訟判決（1982年）では、プログラム規定説に近い立場から厚生大臣や立法府の広い裁量を認めた。"},{"id":105,"cat":"政治","sub":"社会権","q":"憲法第26条が定める「教育を受ける権利」に関して、教科書検定制度の合憲性が争われ、最高裁が「国にも教育内容に必要かつ相当な範囲で関与する権能がある」として合憲とした訴訟はどれか。","c":["家永教科書訴訟判決","旭川学力テスト事件判決","堀木訴訟判決","麹町中学校内申書事件判決"],"e":"家永教科書訴訟（第三次訴訟・1993年最高裁判決）は教科書検定制度自体を合憲とした。旭川学力テスト事件（1976年）は全国一斉学力調査の適法性が争われた事件。"},{"id":106,"cat":"政治","sub":"社会権","q":"憲法第28条が保障する「労働三権（勤労者の団結権・団体交渉権・団体行動権）」について、国家公務員に対する一律の争議行為禁止を合憲とした判例はどれか。","c":["全農林警職法事件判決","全逓東京中郵事件判決","三菱樹脂事件判決","日産自動車事件判決"],"e":"全農林警職法事件判決（1973年）は、公務員の地位の特殊性と職務の公共性を理由に、一律の争議権制限・罰則を合憲とした。"},{"id":107,"cat":"政治","sub":"参政権・請求権","q":"2005年の最高裁大法廷判決において、海外に居住する日本国民に国政選挙の選挙権を認めない公職選挙法の規定は憲法第15条等に違反すると判断された訴訟はどれか。","c":["在外邦人選挙権訴訟判決","一票の格差訴訟判決","成年被後見人選挙権訴訟判決","戸別訪問禁止事件判決"],"e":"2005年の最高裁判決を受け、2006年の公職選挙法改正で在外選挙制度の対象が選挙区選挙にも拡大された。"},{"id":108,"cat":"政治","sub":"請求権","q":"憲法第17条に基づき、公務員の違法な職務行為によって損害を受けた国民が、国または公共団体に対して損害賠償を求める制度を定める法律はどれか。","c":["国家賠償法","行政不服審査法","刑事補償法","行政事件訴訟法"],"e":"憲法第17条を具体化する法律が国家賠償法である。一方、無罪判決を受けた抑留・拘禁者への補償は憲法第40条に基づく刑事補償法による。"},{"id":109,"cat":"政治","sub":"新しい人権","q":"1970年の「四日市ぜんそく訴訟」などを契機に主張されるようになった、良好な環境を享受し支配する権利として憲法第13条・第25条を根拠に唱えられる権利はどれか。","c":["環境権","アクセス権","肖像権","忘れられる権利"],"e":"環境権は憲法第13条（幸福追求権）と第25条（生存権）を根拠とする新しい人権の一つであるが、最高裁判例ではまだ具体的な私法上の権利としては確立していない。"},{"id":110,"cat":"政治","sub":"新しい人権","q":"マスメディアに対して、一般市民が反論の掲載や意見表明の機会を求める権利を何というか。","c":["アクセス権","知る権利","報道の自由","検閲の禁止"],"e":"アクセス権は巨大化したマスメディアに国民が参加・反論する権利として主張される新しい人権の一つである。"},{"id":111,"cat":"政治","sub":"国会","q":"日本国憲法第41条における国会の地位の表現として正しいものはどれか。","c":["国権の最高機関であって、国の唯一の立法機関である","行政権の最高機関であって、国の唯一の立法機関である","司法権と並ぶ最高機関であって、国の立法機関である","主権の存する機関であって、国の唯一の立法機関である"],"e":"憲法第41条は「国会は、国権の最高機関であつて、国の唯一の立法機関である」と規定する（政治的美称説が通説）。"},{"id":112,"cat":"政治","sub":"国会","q":"衆議院と参議院の議員定数と任期の組み合わせとして正しいものはどれか（2026年現在）。","c":["衆議院：定数465・任期4年（解散あり） ／ 参議院：定数248・任期6年（3年ごとに半数改選・解散なし）","衆議院：定数465・任期6年（解散あり） ／ 参議院：定数248・任期4年（3年ごとに半数改選・解散なし）","衆議院：定数475・任期4年（解散あり） ／ 参議院：定数242・任期6年（半数改選・解散なし）","衆議院：定数480・任期4年（解散あり） ／ 参議院：定数245・任期6年（半数改選・解散なし）"],"e":"現在の定数は衆議院465（小選挙区289・比例代表176）、参議院248（選挙区148・比例代表100）である。"},{"id":113,"cat":"政治","sub":"国会","q":"衆議院議員と参議院議員の被選挙権年齢の正しい組み合わせはどれか。","c":["衆議院：満25歳以上 ／ 参議院：満30歳以上","衆議院：満18歳以上 ／ 参議院：満25歳以上","衆議院：満30歳以上 ／ 参議院：満35歳以上","衆議院：満20歳以上 ／ 参議院：満30歳以上"],"e":"選挙権は満18歳以上だが、被選挙権は衆議院議員・市町村長・地方議会議員が満25歳以上、参議院議員・都道府県知事が満30歳以上である。"},{"id":114,"cat":"政治","sub":"国会","q":"国会の種類のうち、毎年1回1月中に召集され、会期が150日間で次年度予算などを審議する国会はどれか。","c":["常会（通常国会）","臨時会（臨時国会）","特別会（特別国会）","参議院の緊急集会"],"e":"常会は毎年1回召集され会期は150日（延長は1回まで）。特別会は衆議院解散による総選挙の日から30日以内に召集され、内閣総理大臣の指名などを行う。"},{"id":115,"cat":"政治","sub":"国会","q":"総選挙（衆議院解散による総選挙）の日から30日以内に召集され、最初に内閣総理大臣の指名を行う国会はどれか。","c":["特別会（特別国会）","常会（通常国会）","臨時会（臨時国会）","参議院の緊急集会"],"e":"憲法第54条第1項により、衆議院が解散されたときは解散の日から40日以内に総選挙を行い、その選挙の日から30日以内に特別会を召集する。"},{"id":116,"cat":"政治","sub":"国会","q":"臨時会（臨時国会）の召集を内閣に要求するために必要な要件はどれか。","c":["いずれかの議院の総議員の4分の1以上の要求","いずれかの議院の出席議員の3分の1以上の要求","両議院の総議員の過半数の要求","内閣総理大臣の単独の決断のみ"],"e":"憲法第53条により、内閣は臨時会の召集を決定できるほか、いずれかの議院の総議員の4分の1以上の要求があれば召集を決定しなければならない。"},{"id":117,"cat":"政治","sub":"国会","q":"衆議院の解散中に国に緊急の必要があるとき、内閣が求めることができる制度と、次の国会開会後何日以内に衆議院の同意がなければ効力を失うかの組み合わせはどれか。","c":["参議院の緊急集会 ／ 10日以内","参議院の緊急集会 ／ 30日以内","臨時会の召集 ／ 10日以内","両院協議会 ／ 20日以内"],"e":"憲法第54条第2項・第3項により、参議院の緊急集会でとられた措置は臨時のものとし、次の国会開会後10日以内に衆議院の同意がない場合は効力を失う。"},{"id":118,"cat":"政治","sub":"国会","q":"衆議院で可決した法律案を参議院が否決または修正したとき、衆議院が再議決して法律とするために必要な賛成要件はどれか。","c":["出席議員の3分の2以上の賛成","総議員の3分の2以上の賛成","出席議員の過半数の賛成","総議員の過半数の賛成"],"e":"法律案の再議決は「出席議員の3分の2以上」（憲法第59条第2項）。憲法改正の発議や議員の資格争訟による議席剥奪は「総議員の3分の2以上」である。"},{"id":119,"cat":"政治","sub":"国会","q":"衆議院の優越が認められる4つの事項のうち、両院の議決が異なった場合に「必ず」両院協議会を開かなければならないものはどれか。","c":["予算の議決・条約の承認・内閣総理大臣の指名","法律案の再議決のみ","予算の議決のみ","4つすべてで両院協議会の開催が義務づけられている"],"e":"予算の議決・条約の承認・首相指名では両院協議会が「必要的（必ず開く）」であるが、法律案の再議決では両院協議会の開催は「任意的（開かなくてもよい）」である。"},{"id":120,"cat":"政治","sub":"国会","q":"衆議院が予算を可決したあと、参議院が受け取ってから何日以内に議決しないとき、衆議院の議決が国会の議決となるか。","c":["30日以内","60日以内","10日以内","40日以内"],"e":"自然成立（自然承認）の期間は、予算の議決と条約の承認が「30日以内」、内閣総理大臣の指名は「10日以内」、法律案のみなし否決は「60日以内」である。"},{"id":121,"cat":"政治","sub":"国会","q":"両議院に認められた「国政調査権」（憲法第62条）の法的性格について、通説となっている考え方はどれか。","c":["補助的権能説（立法権や行政監督権などを有効に行使するための補助的権能）","独立権能説（最高機関として三権すべてに優越する独立した権能）","司法審査代行説","行政命令権説"],"e":"通説である補助的権能説によれば、国政調査権は国会の権能を実効的に行使するための補助的権能であり、司法権の独立を侵害する調査（並行調査など）は許されない。"},{"id":122,"cat":"政治","sub":"国会","q":"国会議員に認められる特権のうち、会期中に院の許諾がなければ逮捕されず、会期前に逮捕された議員も院の要求があれば会期中釈放される特権を何というか。","c":["不逮捕特権","免責特権","歳費受領権","国政調査権"],"e":"憲法第50条が定める不逮捕特権である（院外における現行犯罪の場合を除く）。議院内での演説・表決について院外で責任を問われないのは免責特権（第51条）。"},{"id":123,"cat":"政治","sub":"国会","q":"憲法第96条が定める憲法改正の手続きにおいて、国会による発議要件と国民投票の承認要件の正しい組み合わせはどれか。","c":["各議院の総議員の3分の2以上の賛成で発議 ／ 国民投票の有効投票総数の過半数の賛成で承認","各議院の出席議員の3分の2以上の賛成で発議 ／ 有権者総数の過半数の賛成で承認","各議院の総議員の過半数の賛成で発議 ／ 国民投票の有効投票総数の3分の2以上の賛成で承認","衆議院の総議員の3分の2以上の賛成のみで発議 ／ 有効投票総数の過半数の賛成で承認"],"e":"憲法第96条および国民投票法により、発議は「各議院の総議員の3分の2以上」、承認は「有効投票総数の過半数」である。"},{"id":124,"cat":"政治","sub":"内閣","q":"内閣の組織および構成に関する憲法第66条の規定として正しいものはどれか。","c":["内閣総理大臣およびその他の国務大臣はすべて文民でなければならず、国務大臣の過半数は国会議員でなければならない","内閣総理大臣は国会議員でなければならないが、その他の国務大臣はすべて民間人でもよい","内閣総理大臣およびその他の国務大臣はすべて国会議員でなければならない","内閣総理大臣は文民でなければならないが、その他の国務大臣には文民規定はない"],"e":"首相は国会議員の中から指名され、その他の国務大臣はその「過半数」が国会議員から選ばれなければならない（全員ではない）。また全員が文民である必要がある。"},{"id":125,"cat":"政治","sub":"内閣","q":"衆議院で内閣不信任決議案が可決された場合、内閣は何日以内に衆議院を解散しない限り総辞職しなければならないか。","c":["10日以内","30日以内","14日以内","7日以内"],"e":"憲法第69条により、衆議院で不信任決議案を可決し、または信任決議案を否決したときは、10日以内に衆議院が解散されない限り、内閣は総辞職しなければならない。"},{"id":126,"cat":"政治","sub":"内閣","q":"憲法第69条の不信任決議案可決による場合以外に、内閣が必ず総辞職しなければならない2つの場合はどれか。","c":["内閣総理大臣が欠けたとき ／ 衆議院議員総選挙の後に初めて国会の召集があったとき","参議院通常選挙の後に初めて国会の召集があったとき ／ 予算が年度内に成立しなかったとき","参議院で問責決議案が可決されたとき ／ 内閣支持率が20％を下回ったとき","衆議院を解散した直後 ／ 最高裁判所長官が交代したとき"],"e":"憲法第70条により、①首相が欠けたとき、②衆議院総選挙後に初めて国会が召集されたとき、の2つは必ず総辞職する（参議院選挙後や問責決議可決では総辞職義務はない）。"},{"id":127,"cat":"政治","sub":"内閣","q":"内閣が法律の規定を実施するために制定する命令を「政令」というが、政令に罰則を設けるために必要な条件はどれか。","c":["特にその法律の委任がある場合でなければ、罰則を設けることができない","内閣の閣議決定さえあれば、いつでも自由に罰則を設けられる","最高裁判所の事前審査を通過すれば罰則を設けられる","衆議院議長の同意があれば罰則を設けられる"],"e":"憲法第73条第6号ただし書により、政令には特にその法律の委任がある場合を除いては、罰則を設けることができない（罪刑法定主義の要請）。"},{"id":128,"cat":"政治","sub":"行政改革","q":"2001年の中央省庁再編により設置された、内閣総理大臣のリーダーシップを強化し経済財政政策などの基本方針を調査審議する合議制機関はどれか。","c":["経済財政諮問会議","行政改革会議","国家公安委員会","人事院"],"e":"2001年の中央省庁再編では、内閣府に経済財政諮問会議が設置され、首相主導の予算編成の基本方針（骨太の方針）策定などが強化された。"},{"id":129,"cat":"政治","sub":"行政改革","q":"国家公務員の人事行政の公正さを確保するため、内閣の所轄の下に置かれ、給与改定などの「勧告」を行う独立性の高い機関はどれか。","c":["人事院","会計検査院","公正取引委員会","中央労働委員会"],"e":"人事院は国家公務員の労働基本権制約の代償措置として人事院勧告を行う。会計検査院は内閣に対して独立した憲法上の機関である。"},{"id":130,"cat":"政治","sub":"行政監視","q":"国の収入支出の決算を毎年検査し、内閣に対して独立の地位を有する憲法上の機関はどれか。","c":["会計検査院","財務省主計局","人事院","金融庁"],"e":"憲法第90条により、国の収入支出の決算はすべて毎年会計検査院が検査し、内閣は次の年度にその検査報告とともに国会に提出する。"},{"id":131,"cat":"政治","sub":"行政監視","q":"行政機関の違法または不当な行為によって権利や利益を侵害された国民が、裁判所ではなく行政庁自身に対して見直しを求める手続きを定める法律はどれか。","c":["行政不服審査法","行政事件訴訟法","国家賠償法","行政手続法"],"e":"行政庁への不服申立て（審査請求）は「行政不服審査法」、裁判所への処分の取消訴訟等は「行政事件訴訟法」による。"},{"id":132,"cat":"政治","sub":"裁判所","q":"日本国憲法が禁止している「特別裁判所」の設置について、憲法第76条第2項が禁じているのは次のうちどれか。","c":["特別裁判所を設置すること、および行政機関が終審として裁判を行うこと","家庭裁判所や簡易裁判所を下級裁判所として設置すること","裁判員制度を導入し一般国民が刑事裁判に参加すること","最高裁判所に大法廷と小法廷を設けること"],"e":"特別裁判所（軍法会議など）は禁止され、行政機関による審判（前審）は許されるが「終審」として裁判を行うことは禁止されている。"},{"id":133,"cat":"政治","sub":"裁判所","q":"憲法第81条が裁判所に与えている「違憲審査権（違憲法令審査権）」について、日本の裁判所が採用している方式はどれか。","c":["付随的違憲審査制（具体的な訴訟事件の解決に必要な限度で合憲性を審査する）","抽象的違憲審査制（具体的な事件がなくても法令自体の合憲性を審査する）","事前審査制（法律の公布前に憲法裁判所が審査する）","国会同意審査制"],"e":"日本ではドイツやフランスの憲法裁判所のような抽象的違憲審査制ではなく、具体的事件に付随して審査する付随的違憲審査制がとられている。"},{"id":134,"cat":"政治","sub":"裁判所","q":"最高裁判所が法令・処分を違憲と判断する場合、15人の裁判官全員で構成されるどの法廷で審理・判決しなければならないか。","c":["大法廷（9人以上の出席が必要）","小法廷（5人の裁判官で構成）","高等裁判所特別部","裁判官弾劾裁判所"],"e":"裁判所法により、法令等を新たに違憲と判断する場合や従来の判例を変更する場合は、必ず15人全員で構成される大法廷で審理する。"},{"id":135,"cat":"政治","sub":"裁判所","q":"最高裁判所裁判官の国民審査が行われるタイミングとして正しいものはどれか。","c":["任命後初めて行われる衆議院議員総選挙の投票の際、およびその後10年を経過した後初めて行われる衆議院議員総選挙の際","任命後初めて行われる参議院議員通常選挙の投票の際","衆議院総選挙または参議院通常選挙のうち、いずれか早い方の選挙の際","4年ごとの統一地方選挙の投票の際"],"e":"憲法第79条第2項により、最高裁裁判官の国民審査は「衆議院議員総選挙」の投票の際に行われる（参議院選挙ではない）。"},{"id":136,"cat":"政治","sub":"裁判所","q":"司法権の独立を守るため、裁判官が罷免される場合が限定されているが、次のうち裁判官が罷免される事由として正しいものはどれか。","c":["公の弾劾裁判所による罷免 ／ 国民審査による罷免 ／ 心身の故障による職務執不能の裁判","内閣総理大臣による罷免命令","最高裁判所長官による懲戒免職処分","法務大臣の勧告と閣議決定"],"e":"憲法第78条・第79条により、裁判官は公の弾劾・国民審査・心身の故障の裁判によるほかは罷免されず、行政機関による懲戒処分も禁止される。"},{"id":137,"cat":"政治","sub":"裁判所","q":"職務上の義務違反や非行があった裁判官を罷免するかどうかを審理・決定する「裁判官弾劾裁判所」は、どこに設けられるか。","c":["国会（衆参両議院の議員で組織）","最高裁判所","法務省","内閣府"],"e":"憲法第64条により、国会は罷免の訴追を受けた裁判官を裁判するため、両議院の議員で組織する弾劾裁判所を設ける（訴追は裁判官訴追委員会）。"},{"id":138,"cat":"政治","sub":"司法制度改革","q":"2009年5月に開始された「裁判員制度」の対象となる事件はどれか。","c":["殺人・強盗致傷・放火などの重大な刑事事件の第一審（地方裁判所）","すべての民事事件および刑事事件の第一審","最高裁判所大法廷で審理される憲法訴訟","家庭裁判所で審理される少年事件"],"e":"裁判員制度は一定の重大な刑事事件（死刑または無期懲役・禁錮にあたる罪など）の地方裁判所での第一審に、有権者からくじで選ばれた裁判員が参加する制度である。"},{"id":139,"cat":"政治","sub":"司法制度改革","q":"2006年に設立された、経済的に余裕のない人への法律相談や弁護士費用の立替え（民事法律扶助）、犯罪被害者支援などを行う公的機関はどれか。","c":["日本司法支援センター（法テラス）","日本弁護士連合会（日弁連）","国民生活センター","人権擁護委員協議会"],"e":"法テラスは総合法律支援法に基づき設立された公的法人で、法的トラブル解決へのアクセスを保障する役割を担う。"},{"id":140,"cat":"政治","sub":"議院内閣制と比較政治","q":"日本やイギリスの「議院内閣制」と、アメリカの「大統領制」を比較した記述として正しいものはどれか。","c":["議院内閣制では内閣は議会の信任に基づいて存続し議会解散権をもつが、大統領制では大統領は議会に対して直接の責任を負わず議会解散権をもたない","議院内閣制では行政府の長を国民が直接選ぶが、大統領制では議会が大統領を指名する","議院内閣制でも大統領制でも、閣僚は必ず議会の議員を兼ねなければならない","大統領制では議会が内閣不信任決議を可決すれば大統領は必ず辞職しなければならない"],"e":"大統領制は厳格な三権分立をとり、大統領は議会解散権をもたず（議会も不信任決議権をもたない）、議員と閣僚の兼職も禁止される。"},{"id":141,"cat":"政治","sub":"議院内閣制と比較政治","q":"アメリカ合衆国の大統領選挙（任期4年・3選禁止）において、一般有権者の投票結果に基づき各州に割り当てられた選挙人が投票を行う方式の名称はどれか。","c":["間接選挙方式（選挙人団方式・原則勝者総取り方式）","直接単純小選挙区方式","全国一区比例代表方式","決選投票付き二回投票方式"],"e":"アメリカ大統領選挙は形式上「選挙人」を介する間接選挙であり、ほとんどの州で1票でも多く得票した候補がその州の選挙人をすべて獲得する勝者総取り方式をとる。"},{"id":142,"cat":"政治","sub":"議院内閣制と比較政治","q":"イギリスの政治制度の特徴として、成文憲法典をもたず「議会主権」の伝統をもち、与野党の二大政党制を生みやすい選挙制度はどれか。","c":["単純小選挙区制","厳正拘束名簿式比例代表制","中選挙区単記非移譲式","優先順位付投票制"],"e":"イギリス下院は単純小選挙区制を採用しており、二大政党制になりやすい傾向（デュヴェルジェの法則）がある。"},{"id":143,"cat":"政治","sub":"議院内閣制と比較政治","q":"フランスの半大統領制（第五共和制）の特徴として正しいものはどれか。","c":["国民の直接選挙で選ばれる大統領と、議会（国民議会）の信任に基づく首相の両方が存在し、大統領と議会多数派の党派が異なる「コアビタシオン（保革共存）」が生じることがある","大統領は完全に象徴的な存在であり、外交・軍事を含むすべての実権は首相にある","大統領は議会を解散する権限を一切もたない","議会は一院制であり、上院（元老院）は存在しない"],"e":"フランス第五共和制は直接公選の大統領が強い権限（外交・国防や議会解散権）をもちつつ、内政を担う首相は議会の信任に依拠する半大統領制である。"},{"id":144,"cat":"政治","sub":"議院内閣制と比較政治","q":"ドイツの連邦議会（下院）の選挙制度で、有権者が選挙区候補と政党名簿にそれぞれ1票ずつ投じ、各党の総議席数が政党得票率に比例して決まる仕組みを何というか。","c":["小選挙区比例代表併用制","小選挙区比例代表並立制","完全大選挙区制","中選挙区連記制"],"e":"ドイツは比例代表の議席配分を基準に小選挙区当選者を差し引く「併用制」（比例性が極めて高い）であり、日本の「並立制」（小選挙区と比例代表を別々に計算）とは異なる。"},{"id":145,"cat":"政治","sub":"三権の抑制と均衡","q":"日本の三権分立における抑制と均衡（チェック・アンド・バランス）の仕組みとして誤っているものはどれか。","c":["最高裁判所は内閣の助言と承認により衆議院を解散できる","内閣は衆議院の解散権をもち、衆議院は内閣不信任決議権をもつ","国会は裁判官弾劾裁判所を設けて裁判官を罷免でき、裁判所は法令の違憲審査権をもつ","内閣は最高裁判所長官を指名しその他の裁判官を任命し、裁判所は内閣の処分等の違憲審査権をもつ"],"e":"衆議院の解散権は内閣（実質的に内閣総理大臣）の助言と承認により天皇が行う国事行為であり、最高裁判所には解散権はない。"},{"id":146,"cat":"政治","sub":"選挙の基本原則","q":"近代民主主義における選挙の4大基本原則とは、普通選挙・平等選挙・直接選挙とあと1つは何か。","c":["秘密選挙（無記名投票）","制限選挙","公開選挙","義務投票制"],"e":"選挙の4大原則は「普通選挙」「平等選挙」「直接選挙」「秘密選挙」である。"},{"id":147,"cat":"政治","sub":"日本の選挙の歴史","q":"日本で「満25歳以上のすべての男子」に選挙権が与えられた1925年の普通選挙法制定に続き、「満20歳以上のすべての男女」に選挙権が拡大されたのは何年か。","c":["1945年","1946年","1947年","1950年"],"e":"1945年12月の衆議院議員選挙法改正により満20歳以上の男女普通選挙が実現し、1946年4月に初の女性参政権行使となる総選挙が行われた。"},{"id":148,"cat":"政治","sub":"日本の選挙制度","q":"現在の日本の衆議院議員選挙と参議院議員選挙の選挙制度の正しい組み合わせはどれか。","c":["衆議院：小選挙区比例代表並立制 ／ 参議院：選挙区制と比例代表制（非拘束名簿式・特定枠あり）の並立","衆議院：小選挙区比例代表併用制 ／ 参議院：全国一区大選挙区制","衆議院：中選挙区制 ／ 参議院：小選挙区制","衆議院：厳正拘束名簿式比例代表制のみ ／ 参議院：選挙区制のみ"],"e":"衆議院は小選挙区（289）と拘束名簿式比例代表（176・重複立候補可）の並立制。参議院は都道府県単位の選挙区（148・合区あり）と非拘束名簿式比例代表（100・特定枠導入）である。"},{"id":149,"cat":"政治","sub":"比例代表の計算","q":"比例代表選挙の議席配分に用いられる「ドント式」の計算手順として正しいものはどれか。","c":["各政党の得票数を1・2・3…の整数で順に割り、商の大きい順に定数まで議席を配分する","各政党の得票数を1・3・5…の奇数で順に割り、商の大きい順に議席を配分する","有効投票総数を定数で割った基数で各党の得票数を割り、整数部分だけを配分する","最も得票数の多い政党に全議席の過半数を優先配分し、残りを按分する"],"e":"ドント式は各党の得票数を1, 2, 3, 4…で割った商の大きい順に議席を割り振る方式で、比較的大政党に有利になる傾向がある。"},{"id":150,"cat":"政治","sub":"一票の格差","q":"選挙区ごとの議員1人あたりの有権者数（または人口）の格差が大きい状態を「一票の格差」というが、これが違反すると争われる憲法の条文はどれか。","c":["憲法第14条第1項（法の下の平等）","憲法第21条第1項（表現の自由）","憲法第25条第1項（生存権）","憲法第29条第1項（財産権）"],"e":"一票の格差は投票価値の平等（憲法第14条第1項）の問題として争われ、近年の最高裁判決では「違憲状態」または「合憲」の判断が示されている。"},{"id":151,"cat":"政治","sub":"選挙制度の特徴","q":"小選挙区制と比例代表制それぞれの一般的な長所・短所の組み合わせとして正しいものはどれか。","c":["小選挙区制は死票が多くなりやすいが政権交代が起きやすく、比例代表制は死票が少なく少数意見が反映されやすいが多党化しやすい","小選挙区制は死票が少なく多党化しやすいが、比例代表制は死票が多く二大政党制になりやすい","小選挙区制は少数意見が議席に結びつきやすく、比例代表制は単独安定政権が成立しやすい","小選挙区制と比例代表制のいずれも、有権者は政党名のみを書いて投票する"],"e":"小選挙区制は1選挙区から1人を選ぶため2位以下の票がすべて死票となる一方、政権選択が明確になる。比例代表制はその逆の特徴をもつ。"},{"id":152,"cat":"政治","sub":"選挙運動の規制","q":"2013年の公職選挙法改正で解禁されたインターネット選挙運動において、有権者（一般個人）には認められず、候補者や政党にのみ認められている行為はどれか。","c":["電子メールを使った選挙運動","SNS（XやFacebook等）での支持呼びかけ・拡散","動画共有サイトへの応援動画の投稿","ブログやウェブサイトでの意見表明"],"e":"一般有権者はウェブサイトやSNS等を用いた選挙運動は可能だが、電子メールを使った選挙運動は候補者・政党にのみ認められている。"},{"id":153,"cat":"政治","sub":"選挙運動の規制","q":"18歳未満の未成年者が選挙運動を行うことに関する公職選挙法の規定として正しいものはどれか。","c":["18歳未満の者は一切の選挙運動を行うことが禁止されている","18歳未満であってもSNSでの選挙運動は自由に行える","18歳未満であっても保護者の同意があれば街頭演説の応援ができる","高校生であれば18歳未満でも選挙運動員になれる"],"e":"公職選挙法第137条の2により、年齢満18年未満の者は選挙運動をすることが禁止されている（満18歳になれば高校在学中でも選挙権・選挙運動が可能）。"},{"id":154,"cat":"政治","sub":"政治資金","q":"1994年の政治改革関連法により導入された、国会議員1人あたり一定額（国民1人あたり250円）を国庫から政党に支給する制度を何というか。","c":["政党助成制度（政党交付金制度）","企業・団体献金制度","政務活動費制度","供託金制度"],"e":"企業・団体献金への依存を減らす目的で政党助成法が制定され、国会議員数や国政選挙の得票率に応じて政党交付金が交付される（日本共産党は受け取りを辞退）。"},{"id":155,"cat":"政治","sub":"政治資金","q":"政治資金規正法において、政治家個人に対する企業・団体からの献金はどのように規定されているか。","c":["政治家個人（資金管理団体を含む）への企業・団体献金は禁止されており、政党・政治資金団体への献金のみ認められている","政治家個人への企業・団体献金も上限なく認められている","政党への企業・団体献金も含め、すべての企業・団体献金が完全に禁止されている","労働組合からの献金は認められているが、株式会社からの献金は禁止されている"],"e":"政治資金規正法により、企業・団体献金の受け皿は「政党」および「政治資金団体」に限定され、政治家個人や派閥への企業・団体献金は禁止されている。"},{"id":156,"cat":"政治","sub":"政党と圧力団体","q":"政権獲得を目指して政治綱領を掲げ候補者を擁立する「政党」と異なり、特定の職業・業界・市民の利益を実現するために政党や行政に働きかける集団を何というか。","c":["圧力団体（利益団体）","シンクタンク","オンブズマン","第三セクター"],"e":"圧力団体（経団連・連合・農協・医師会など）は政権獲得そのものではなく、ロビー活動や選挙協力などを通じて政策決定に影響を与えようとする。"},{"id":157,"cat":"政治","sub":"世論とメディア","q":"マスメディアが特定のニュースを大きく取り上げることで、大衆が「その問題が重要である」と認識するようになる効果を何というか。","c":["議題設定機能（アジェンダ・セッティング）","バンドワゴン効果","アンダードッグ効果","沈黙の螺旋"],"e":"議題設定機能はメディアが「何を考えるべきか」の優先順位を設定する働き。バンドワゴン効果は勝ち馬に乗ろうとする心理効果である。"},{"id":158,"cat":"政治","sub":"世論とメディア","q":"選挙前の世論調査報道を見て「優勢と報じられた候補に投票しよう」とする心理を何というか。","c":["バンドワゴン効果","アンダードッグ効果（判官びいき）","ブーメラン効果","ハロー効果"],"e":"優勢な側に同調する心理がバンドワゴン効果、逆に劣勢と報じられた候補に同情して投票する心理がアンダードッグ効果である。"},{"id":159,"cat":"政治","sub":"投票行動","q":"選挙に立候補する際、売名目的などの泡沫候補の乱立を防ぐために法務局に預け、一定の得票数（供託金没収点）に達しないと国庫に没収されるお金を何というか。","c":["供託金","保釈金","保証金","政党交付金"],"e":"衆議院小選挙区では300万円（有効投票総数の10分の1未満で没収）、参議院選挙区では300万円（有効投票総数を議員定数で割った数の8分の1未満で没収）となっている。"},{"id":160,"cat":"政治","sub":"選挙制度改革","q":"衆議院選挙において、1つの選挙区から3〜5人を選出し、有権者が候補者1人の名前を書く方式で、1993年まで長く採用されていた選挙制度はどれか。","c":["中選挙区制（大選挙区単記非移譲式）","単純小選挙区制","小選挙区比例代表並立制","完全連記制"],"e":"1925年から1993年まで（1946年総選挙を除く）採用された中選挙区制では、同じ政党の候補者同士が選挙区内で競い合うため派閥政治や金権政治の温床と批判された。"},{"id":161,"cat":"政治","sub":"地方自治の基本","q":"憲法第92条が定める「地方自治の本旨」を構成する2つの柱はどれか。","c":["住民自治と団体自治","直接民主制と間接民主制","中央集権と地方分権","自主財源と依存財源"],"e":"「住民自治」は地域の政治を住民自身の意思と責任で行う民主主義的要素、「団体自治」は国から独立した地方公共団体が自らの事務を処理する自由主義的要素である。"},{"id":162,"cat":"政治","sub":"二元代表制","q":"日本の地方公共団体において、首長（都道府県知事・市町村長）と地方議会議員の双方を住民が直接選挙で選ぶ仕組みを何というか。","c":["二元代表制","議院内閣制","一元代表制","三権分立制"],"e":"国政が議院内閣制（首相は国会が指名）であるのに対し、地方自治では首長と議会の双方を住民が直接選挙で選ぶ二元代表制を採用している。"},{"id":163,"cat":"政治","sub":"首長と議会の関係","q":"地方議会が首長に対する不信任決議を可決するために必要な要件と、不信任決議を受けた首長が議会を解散できる期間はどれか。","c":["議員数の3分の2以上が出席し、その4分の3以上の賛成で可決 ／ 通知を受けた日から10日以内に議会を解散できる","総議員の過半数の賛成で可決 ／ 通知を受けた日から30日以内に議会を解散できる","出席議員の3分の2以上の賛成で可決 ／ 議会を解散することはできない","総議員の3分の2以上の賛成で可決 ／ 通知を受けた日から14日以内に議会を解散できる"],"e":"地方自治法第178条により、不信任議決は「議員数の2/3以上出席・出席議員の3/4以上賛成」と要件が厳しく、首長は10日以内に議会を解散できる。"},{"id":164,"cat":"政治","sub":"首長と議会の関係","q":"地方議会が議決した条例や予算などに対し、首長が異議がある場合に理由を示して議会にやり直しを求める権限を何というか。","c":["再議権（拒否権）","専決処分権","議会解散権","行政不服審査権"],"e":"再議に付された議案を議会が再び可決するには出席議員の3分の2以上の賛成が必要となる（一般的再議）。"},{"id":165,"cat":"政治","sub":"首長と議会の関係","q":"議会が成立しないときや、議会を招集する時間的余裕がない緊急時に、首長が議会に代わって議決すべき事項を自ら処分する権限を何というか。","c":["専決処分","直接請求","委任立法","行政代執行"],"e":"専決処分を行った場合、首長は次の会議で議会に報告し、その承認を求めなければならない（地方自治法第179条）。"},{"id":166,"cat":"政治","sub":"地方の条例と特別法","q":"特定の地方公共団体のみに適用される「地方自治特別法」（憲法第95条）を国会が制定する際に必ず必要となる手続きはどれか。","c":["その地方公共団体の住民の投票（住民投票）において過半数の同意を得ること","その地方公共団体の議会の3分の2以上の同意を得ること","都道府県知事の承認と総務大臣の許可を得ること","全国の有権者による国民投票で過半数の賛成を得ること"],"e":"憲法第95条により、一の地方公共団体のみに適用される特別法は、その地方公共団体の住民の投票において過半数の同意を得なければ、国会は制定できない。"},{"id":167,"cat":"政治","sub":"直接請求権","q":"地方自治法が定める住民の「直接請求権」のうち、条例の制定・改廃の請求と事務の監査請求に必要な署名数および請求先の正しい組み合わせはどれか。","c":["有権者の50分の1以上の署名 ／ 条例は首長へ請求、監査は監査委員へ請求","有権者の3分の1以上の署名 ／ 条例は議会へ請求、監査は首長へ請求","有権者の50分の1以上の署名 ／ どちらも議会へ請求","有権者の3分の1以上の署名 ／ どちらも選挙管理委員会へ請求"],"e":"「条例の制定・改廃（首長へ）」と「事務監査（監査委員へ）」は有権者の「50分の1以上」の署名で請求できる。"},{"id":168,"cat":"政治","sub":"直接請求権","q":"地方自治法が定める住民の「直接請求権」のうち、議会の解散・議員の解職（リコール）・首長の解職に必要な署名数および請求先の正しい組み合わせはどれか。","c":["有権者の3分の1以上の署名 ／ 選挙管理委員会へ請求（その後の住民投票で過半数の同意で成立）","有権者の50分の1以上の署名 ／ 首長へ請求","有権者の3分の1以上の署名 ／ 議会へ請求","有権者の過半数の署名 ／ 裁判所へ請求"],"e":"議会解散・議員解職・首長解職は有権者の「3分の1以上」の署名で選挙管理委員会へ請求し、住民投票で過半数の賛成があれば成立する（副知事・監査委員等の解職は議会へ請求し議会の議決で決定）。"},{"id":169,"cat":"政治","sub":"住民監査請求と住民訴訟","q":"自治体の財務会計上の違法・不当な行為による損害を防止・是正するため、住民が監査委員に監査を求める制度で、1人からでも請求できるものはどれか。","c":["住民監査請求","事務監査請求","条例制定請求","情報公開請求"],"e":"事務監査請求が「有権者の50分の1以上の署名」を必要とするのに対し、財務会計行為を対象とする「住民監査請求」は住民1人からでも請求でき、その結果に不服があれば「住民訴訟」を提起できる。"},{"id":170,"cat":"政治","sub":"地方分権改革","q":"2000年施行の「地方分権一括法」により廃止され、国と地方公共団体が上下・主従の関係から対等・協力の関係へと転換する契機となった従来の制度はどれか。","c":["機関委任事務制度","法定受託事務制度","自治事務制度","地方交付税制度"],"e":"機関委任事務は知事や市町村長を国の機関とみなして国の指揮監督下に置く制度であったが、2000年施行の地方分権一括法で廃止され、「自治事務」と「法定受託事務」に再編された。"},{"id":171,"cat":"政治","sub":"地方分権改革","q":"2000年の地方分権一括法施行後の地方公共団体の事務のうち、本来は国が果たすべき役割に係る事務（国政選挙の管理執行や旅券の交付など）で、法律により自治体が処理するものを何というか。","c":["法定受託事務","自治事務","機関委任事務","固有事務"],"e":"法定受託事務は国政選挙事務・戸籍事務・旅券交付などで、自治体が処理する事務全体の約2割を占める。残りの約8割は地域の判断で行う自治事務である。"},{"id":172,"cat":"政治","sub":"地方財政","q":"地方公共団体の歳入のうち、自治体が自らの権限で徴収できる「自主財源」にあたるものはどれか。","c":["地方税・分担金・使用料・手数料・繰入金","地方交付税交付金・国庫支出金・地方債","地方譲与税・地方特例交付金","国庫支出金と地方債のみ"],"e":"自主財源は地方税・使用料・手数料・財産収入・繰入金など。国から配分される地方交付税・国庫支出金や借金である地方債は「依存財源」である。"},{"id":173,"cat":"政治","sub":"地方財政","q":"自治体間の財政力格差を是正するため、国税5税（所得税・法人税・酒税・消費税・地方法人税）の一定割合を財源として、使途を制限せずに交付するお金はどれか。","c":["地方交付税交付金（一般財源）","国庫支出金（特定財源）","地方譲与税","ふるさと納税寄附金"],"e":"地方交付税交付金は使途を限定しない「一般財源」であり、自治体が自由に使える。一方、国庫支出金は道路建設や生活保護など使途を限定する「特定財源」である。"},{"id":174,"cat":"政治","sub":"地方財政","q":"国が特定の事業を指定して補助・負担するために地方公共団体に交付し、使途が限定されている資金を何というか。","c":["国庫支出金（特定財源）","地方交付税交付金（一般財源）","地方税","地方債"],"e":"国庫支出金（国庫負担金・国庫補助金・国庫委託金）は使途が限定された特定財源であるため、国の関与が強まりやすいという課題がある。"},{"id":175,"cat":"政治","sub":"地方財政","q":"地方公共団体の歳入全体のうち、地方税と地方交付税交付金を合わせた「使途が自由な財源」の割合を示す指標はどれか。","c":["一般財源比率","自主財源比率","財政力指数","経常収支比率"],"e":"「自主財源」は自分で集めるお金（地方税など）、「一般財源」は使い道が自由なお金（地方税＋地方交付税など）という区別に注意する。"},{"id":176,"cat":"政治","sub":"地方財政","q":"自治体が借金である「地方債」を発行する際のルールについて、2006年度から採用された制度はどれか。","c":["協議制（国または都道府県との事前協議制。一定の赤字団体等は許可制）","完全自由発行制（事前協議も許可も一切不要）","国会の議決承認制","総務大臣の全面許可制"],"e":"地方分権推進の一環として、2006年度から地方債発行は原則「許可制」から「協議制」へと移行した。"},{"id":177,"cat":"政治","sub":"地域振興と住民参加","q":"2004年以降に始まった、地方分権を進めるために「国庫補助負担金の削減」「税源移譲」「地方交付税の見直し」を一体的に行った改革を何というか。","c":["三位一体の改革","平成の大合併","地方創生戦略","道州制改革"],"e":"小泉内閣のもとで進められた「三位一体の改革」は、国庫補助負担金を削減し、その分所得税から個人住民税へ約3兆円の税源移譲を行った。"},{"id":178,"cat":"政治","sub":"地域振興と住民参加","q":"2008年に創設された、自分が応援したい自治体に寄附を行うことで、寄附額のうち2,000円を超える部分が所得税の還付および個人住民税の控除の対象となる制度はどれか。","c":["ふるさと納税制度","住民税均等割軽減制度","森林環境税制度","企業版メセナ制度"],"e":"ふるさと納税は生まれ故郷に限らず好きな自治体に寄附できる制度だが、返礼品競争の過熱や大都市圏の税収流出などの課題も指摘されている。"},{"id":179,"cat":"政治","sub":"地域振興と住民参加","q":"自治体独自の行政監視制度として、住民からの苦情を受け付け、中立的な立場から自治体の行政活動を調査・勧告する仕組みを何というか。","c":["オンブズマン制度（行政監察員制度）","パブリック・コメント制度","指定管理者制度","住民投票制度"],"e":"オンブズマン制度はスウェーデン発祥の行政監視制度で、日本では川崎市をはじめ多くの自治体が条例で導入している。"},{"id":180,"cat":"政治","sub":"地域振興と住民参加","q":"自治体や国の機関が重要な政策や条例・政令などを決定する前に、案を公表して広く住民・国民から意見を求め、考慮する手続きを何というか。","c":["パブリック・コメント制度（意見公募手続）","住民監査請求制度","情報公開制度","直接請求制度"],"e":"パブリック・コメントは政策形成過程の透明性を高め、住民・国民の意見を反映させる仕組みである。"},{"id":181,"cat":"経済","sub":"経済の三主体","q":"資本主義経済を構成する3つの経済主体とは、家計・企業とあと1つは何か。","c":["政府","日本銀行","商業銀行","外国（海外部門）"],"e":"経済の三主体は「家計」「企業」「政府」。家計は消費と労働・資本の提供、企業は財・サービスの生産、政府は公共サービスの提供と再分配を担う。"},{"id":182,"cat":"経済","sub":"資本主義の歴史","q":"アダム・スミスが『国富論』で唱えた、市場での自由な価格調整機能を指す言葉と、国家の役割を国防・治安などに限定する国家観の組み合わせはどれか。","c":["見えざる手 ／ 夜警国家（安価な政府）","有効需要の原理 ／ 福祉国家","比較生産費説 ／ 保護貿易国家","イノベーション ／ 計画経済"],"e":"アダム・スミスは各人が利益を追求しても市場の価格機能（「見えざる手」）により社会全体の調和が保たれるとし、政府の介入を最小限にする夜警国家を説いた。"},{"id":183,"cat":"経済","sub":"資本主義の歴史","q":"1929年の世界恐慌を背景に、ケインズが『雇用・利子および貨幣の一般理論』で提唱した、政府の財政支出によって不況を克服する理論はどれか。","c":["有効需要の原理（修正資本主義）","見えざる手（自由放任主義）","サプライサイド経済学","マネタリズム"],"e":"ケインズは不況期には民間の投資・消費が不足するため、政府が公共事業などで「有効需要」を創出し雇用を回復すべきだと説いた。"},{"id":184,"cat":"経済","sub":"需要と供給","q":"価格が変化したとき、通常の財（正常財）において「価格の上昇」そのものによって生じる変化として正しいものはどれか。","c":["需要曲線上を左上方へ移動し需要量が減少する（需要曲線自体はシフトしない）","需要曲線そのものが右へシフトする","供給曲線そのものが左へシフトする","均衡価格が自動的にさらに上昇する"],"e":"財自身の価格変化は曲線上の「点の移動（需要量・供給量の変化）」であり、所得や嗜好・技術革新など価格以外の要因の変化が「曲線のシフト」を引き起こす。"},{"id":185,"cat":"経済","sub":"需要と供給","q":"ある財の「代替財（例：コーヒーに対する紅茶）」の価格が大幅に上昇した場合、もとの財（コーヒー）の需要曲線と均衡価格はどう変化するか。","c":["需要曲線が右にシフトし、均衡価格は上昇する","需要曲線が左にシフトし、均衡価格は下落する","供給曲線が右にシフトし、均衡価格は下落する","需要曲線も供給曲線も変化しない"],"e":"紅茶が高くなると代わりにコーヒーを買う人が増えるため、コーヒーの需要曲線は右（増加方向）へシフトし、均衡価格・均衡取引量ともに上昇する。"},{"id":186,"cat":"経済","sub":"価格弾力性","q":"価格が1％変化したときに需要量が何％変化するかを表す「需要の価格弾力性」の計算式として正しいものはどれか。","c":["需要量の変化率（％） ÷ 価格の変化率（％）","価格の変化率（％） ÷ 需要量の変化率（％）","需要量の変化幅 ÷ 価格の変化幅","価格 × 需要量"],"e":"需要の価格弾力性＝|需要量の変化率 ÷ 価格の変化率|。弾力性が1より大きい（弾力的）財を値下げすると売上（価格×数量）は増加し、1未満（非弾力的）の必需品などを値下げすると売上は減少する。"},{"id":187,"cat":"経済","sub":"価格弾力性","q":"生活必需品のように「需要の価格弾力性が1より小さい（非弾力的である）」財について、企業が価格を引き上げた場合、企業の総売上（価格×販売量）はどうなるか。","c":["増加する（価格上昇率よりも需要量の減少率の方が小さいため）","減少する（価格上昇率よりも需要量の減少率の方が大きいため）","変化しない","必ずゼロになる"],"e":"弾力性＜1では、10％値上げしても販売量は10％未満しか減らないため、総売上（価格×数量）は増加する。逆に弾力性＞1の贅沢品などは値上げすると総売上が減る。"},{"id":188,"cat":"経済","sub":"費用曲線","q":"生産量を1単位追加したときに増加する総費用の増加分を何というか。","c":["限界費用（MC）","平均費用（AC）","固定費用（FC）","埋没費用（サンクコスト）"],"e":"総費用（TC）の増分を生産量の増分で割ったものが「限界費用（MC）」。総費用を生産量で割ったものは「平均費用（AC）」である。"},{"id":189,"cat":"経済","sub":"市場構造","q":"少数の大企業が市場の大部分を支配する「寡占市場」において、1社が値下げすると他社も追随し、値上げすると他社が追随しないため価格が一定水準で動かなくなる現象を何というか。","c":["価格の下方硬直性（管理価格・屈折需要曲線）","完全競争均衡","デフレスパイラル","ダンピング"],"e":"寡占市場では価格競争を避けるため価格が下がりにくくなる「価格の下方硬直性」が生じやすく、広告宣伝や品質などの非価格競争が中心となる。"},{"id":190,"cat":"経済","sub":"独占禁止法","q":"独占禁止法で原則禁止されている行為のうち、複数の企業が秘密裏に協定を結んで価格や生産数量を統一する行為を何というか。","c":["カルテル（企業連合）","トラスト（企業合同）","コンツェルン（企業集団）","ホールディング・カンパニー（持株会社）"],"e":"カルテルは独立した企業間の価格・数量協定（談合を含む）、トラストは同業種企業の合併による市場支配、コンツェルンは持株会社などを通じた異業種を含む企業集団化である。"},{"id":191,"cat":"経済","sub":"独占禁止法","q":"独占禁止法の運用を担い、違法なカルテルや談合に対して排除措置命令や課徴金納付命令を行う独立行政委員会はどれか。","c":["公正取引委員会","消費者庁","金融庁","経済産業省"],"e":"公正取引委員会は内閣府の外局として職権行使の独立性を保障された合議制の行政委員会である。"},{"id":192,"cat":"経済","sub":"市場の失敗","q":"自由な市場取引に任せた結果、効率的な資源配分が達成できない「市場の失敗」の代表例にあてはまらないものはどれか。","c":["完全競争市場における均衡価格の成立","外部不経済（公害・環境破壊）の発生","公共財（警察・消防・灯台）の供給不足","情報の非対称性（レモン市場・逆選択）"],"e":"完全競争市場での均衡価格成立は資源配分の効率性（パレート最適）が達成される理想状態であり、市場の失敗ではない。"},{"id":193,"cat":"経済","sub":"外部不経済","q":"工場のばい煙や排水のように、市場取引を通さずに第三者へ不利益（外部費用）を与える「外部不経済」を是正するため、発生源に外部費用分の税金を課す政策を何というか。","c":["ピグー税（環境税）","累進所得税","外形標準課税","消費税"],"e":"ピグー税は私的限界費用に外部限界費用を上乗せ（内部化）することで、社会的に最適な生産量まで減産させる経済的手法である。"},{"id":194,"cat":"経済","sub":"情報の非対称性","q":"保険契約や中古車市場のように、売り手と買い手の間で持っている情報量に差がある状態を何というか。","c":["情報の非対称性","比較優位","合成の誤謬","クラウディング・アウト"],"e":"情報の非対称性があると、取引前には質の悪い商品やリスクの高い人ばかりが集まる「逆選択」、取引後には保険加入者が注意を怠る「モラル・ハザード」が起きやすくなる。"},{"id":195,"cat":"経済","sub":"株式会社の仕組み","q":"株式会社の出資者である株主が負う「有限責任制」の内容として正しいものはどれか。","c":["会社が倒産した場合でも、株主は自分が出資した株式の購入金額を限度として責任を負い、それ以上の個人財産で弁済する義務はない","会社が倒産した場合、株主は会社の全負債を連帯して無限に弁済する責任を負う","株主は毎年必ず一定額の配当を受け取る権利が法律で保障されている","株主は1株でも保有していれば、会社の日常業務を直接執行する権限をもつ"],"e":"有限責任制により投資家のリスクが出資額に限定されるため、多数の投資家から巨額の資本を集めることが可能になった。"},{"id":196,"cat":"経済","sub":"株式会社の機関","q":"株式会社における最高意思決定機関であり、取締役の選任・解任や定款変更、合併などの重要事項を決定する機関はどれか。","c":["株主総会","取締役会","監査役会","執行役員会"],"e":"株主総会は「1株1議決権」の原則に基づく最高意思決定機関である（1人1票ではない点に注意）。"},{"id":197,"cat":"経済","sub":"企業の資金調達","q":"企業が資金を調達する方法のうち、株式の発行や社債（事業債）の発行によって金融市場から直接資金を調達する方法を何というか。","c":["直接金融","間接金融","内部留保","信用創造"],"e":"株式・社債の発行は「直接金融」、銀行などの金融機関からの借入れは「間接金融」。また減価償却費や利益剰余金など企業内部の資金は「自己金融（内部資金）」という。"},{"id":198,"cat":"経済","sub":"コーポレート・ガバナンス","q":"企業の経営陣が株主や社会全体の利益に反する不正や独断を行わないよう、社外取締役の導入や監査体制の強化などによって経営を監視・規律づける仕組みを何というか。","c":["コーポレート・ガバナンス（企業統治）","コンプライアンス（法令遵守）","CSR（企業の社会的責任）","M&A（企業の合併・買収）"],"e":"コーポレート・ガバナンスは企業経営の透明性と健全性を高める統治の仕組み。コンプライアンスは法令や社会規範の遵守を指す。"},{"id":199,"cat":"経済","sub":"中小企業とベンチャー","q":"日本の全企業数に占める中小企業の割合と、中小企業の全従業者数に占める割合の目安として正しいものはどれか。","c":["企業数では約99.7％を占め、従業者数では約7割を占める","企業数では約50％を占め、従業者数では約2割を占める","企業数では約80％を占め、従業者数では約95％を占める","企業数では約30％を占め、従業者数では約5割を占める"],"e":"中小企業基本法に基づく中小企業は、日本の企業数の約99.7％、雇用の約7割を支えており、大企業との賃金・生産性格差（二重構造）の改善が課題となっている。"},{"id":200,"cat":"経済","sub":"農業・食料問題","q":"国内で消費される食料のうち、国内生産でまかなわれている割合を示す「食料自給率」の2つの計算基準はどれか。","c":["カロリーベース（供給熱量ベース）と生産額ベース","重量ベースと面積ベース","輸入額ベースと輸出額ベース","農家戸数ベースと作付面積ベース"],"e":"日本の食料自給率（2020年代前半）はカロリーベースで約38％前後と先進国中で最低水準である一方、単価の高い野菜・果物等が反映される生産額ベースでは約60％前後となる。"},{"id":201,"cat":"経済","sub":"消費者物価と指標","q":"家計が購入する財やサービスの価格の総合的な動きを示す指標で、総務省が毎月公表し、実質賃金の計算などに用いられる指標はどれか。","c":["消費者物価指数（CPI）","企業物価指数（CGPI）","GDPデフレーター","日銀短観（業況判断DI）"],"e":"消費者物価指数（CPI）は家計が購入する消費財・サービスの価格変動（輸入品を含む）を測る指標。GDPデフレーターは国内で生産された付加価値の価格変動を測る指標である。"},{"id":202,"cat":"経済","sub":"GDPとGNI","q":"「国内総生産（GDP）」と「国民総所得（GNI）」の関係を表す計算式として正しいものはどれか。","c":["GNI ＝ GDP ＋ 海外からの所得の純受取（受取 − 支払）","GNI ＝ GDP − 固定資本減耗","GDP ＝ GNI ＋ 海外からの所得の純受取","GNI ＝ GDP ＋ 輸出 − 輸入"],"e":"GDPは「国内（属地主義）」で生み出された付加価値、GNIは「居住者（属人主義）」が国内外から得た所得であり、GNI＝GDP＋海外からの所得の純受取となる。"},{"id":203,"cat":"経済","sub":"GDPの概念","q":"国内総生産（GDP）から固定資本減耗（設備の減価償却費）を差し引いたものを何というか。","c":["国内純生産（NDP）","国民所得（NI）","国民総所得（GNI）","可処分所得"],"e":"GDP − 固定資本減耗 ＝ NDP（国内純生産）。さらにNDPから間接税を引き補助金を加えると（要素費用表示の）国内純生産となり、海外からの所得純受取を加えると国民所得（NI）になる。"},{"id":204,"cat":"経済","sub":"三面等価の原則","q":"一国の経済において「生産面から見たGDP」「分配面から見たGDP」「支出面から見たGDP」が事後的に必ず等しくなる原則を何というか。","c":["三面等価の原則","一物一価の法則","セイの法則","比較生産費説"],"e":"生産された付加価値はすべて誰かの所得（賃金・利潤等）として分配され、最終的に支出（消費・投資・政府支出・純輸出）されるため、3つの値は一致する。"},{"id":205,"cat":"経済","sub":"実質と名目","q":"「GDPデフレーター」と「実質GDP」を求める計算式の正しい組み合わせはどれか。","c":["GDPデフレーター ＝ 名目GDP ÷ 実質GDP × 100 ／ 実質GDP ＝ 名目GDP ÷ GDPデフレーター × 100","GDPデフレーター ＝ 実質GDP ÷ 名目GDP × 100 ／ 実質GDP ＝ 名目GDP × GDPデフレーター","GDPデフレーター ＝ 名目GDP − 実質GDP ／ 実質GDP ＝ 名目GDP ＋ 消費者物価指数","GDPデフレーター ＝ 消費者物価指数 ÷ 名目GDP × 100 ／ 実質GDP ＝ 名目GDP ÷ 100"],"e":"「実質＝名目÷物価指数×100」「物価指数（デフレーター）＝名目÷実質×100」の分母・分子を正確に固定する。"},{"id":206,"cat":"経済","sub":"貨幣の機能","q":"貨幣が果たす3つの基本的機能とは、「価値の尺度」「交換（流通）の媒介」とあと1つは何か。","c":["価値の貯蔵（蓄蔵）","所得の再分配","信用の創造","物価の安定"],"e":"貨幣の三大機能は①価値の尺度、②交換（流通）の媒介、③価値の貯蔵である。"},{"id":207,"cat":"経済","sub":"マネー指標","q":"日本銀行が世の中に直接供給する通貨量（現金通貨＋日銀当座預金）を指す「マネタリーベース」と、金融機関から企業・個人など経済全体に出回る通貨量を指す指標の名称の組み合わせはどれか。","c":["マネタリーベース（資金供給量） ／ マネーストック（通貨供給量）","マネーストック ／ マネタリーベース","法定準備金 ／ 超過準備金","名目貨幣量 ／ 実質貨幣量"],"e":"マネタリーベースは「現金通貨＋日銀当座預金」、マネーストックは「現金通貨＋預金通貨等（金融機関や中央政府が保有する分は除く）」である。"},{"id":208,"cat":"経済","sub":"信用創造","q":"本源的預金が1,000万円、支払準備率（預金準備率）が10％（0.1）のとき、銀行組織全体で新たに生み出される派生的預金の総額および預金通貨の総増加額はいくらか。","c":["派生的預金：9,000万円 ／ 預金通貨の総増加額：1億円","派生的預金：1億円 ／ 預金通貨の総増加額：1億1,000万円","派生的預金：1,000万円 ／ 預金通貨の総増加額：2,000万円","派生的預金：900万円 ／ 預金通貨の総増加額：1,000万円"],"e":"預金総額の増加＝本源的預金÷準備率＝1,000万÷0.1＝1億円。そのうち最初の本源的預金1,000万円を除いた派生的預金は9,000万円である。"},{"id":209,"cat":"経済","sub":"日本銀行の役割","q":"日本銀行が果たす3つの役割とは、「発券銀行（唯一の中央銀行券発行）」「銀行の銀行」とあと1つは何か。","c":["政府の銀行","企業の銀行","外国為替専門銀行","開発投資銀行"],"e":"日本銀行は①発券銀行、②銀行の銀行（預金受入れ・貸出し・決済）、③政府の銀行（国庫金の出納・国債事務）の3つの顔をもつ。"},{"id":210,"cat":"経済","sub":"金融政策（公開市場操作）","q":"不況期（デフレ期）に日本銀行が行う金融緩和政策としての公開市場操作（オペレーション）の内容はどれか。","c":["買いオペレーション（金融機関から国債等を買い入れ、市場の資金量を増やして金利を低下させる）","売りオペレーション（金融機関へ国債等を売却し、市場の資金量を減らして金利を上昇させる）","預金準備率の引上げ","基準割引率および基準貸付利率の大幅引上げ"],"e":"不況期は市場にお金を流すため、日銀が国債を「買って」代金（日銀当座預金）を市中に供給する「買いオペ」を行う。好況・インフレ期は「売りオペ」を行う。"},{"id":211,"cat":"経済","sub":"債券価格と利回り","q":"額面100円・毎年受け取る利息（クーポン）が2円の既発債券を、市場で「80円」で購入した場合の直接利回りは何％か。","c":["2.5％（2円 ÷ 80円 × 100）","2.0％（2円 ÷ 100円 × 100）","1.6％（80円 × 2％）","4.0％（80円 ÷ 20円）"],"e":"直接利回り（％）＝年間受取利息 ÷ 購入価格 × 100。したがって2÷80×100＝2.5％。債券価格が下がると利回りは上昇する（逆相関）。"},{"id":212,"cat":"経済","sub":"債券価格と利回り","q":"市場金利が上昇したとき、すでに発行されている固定利付国債の市場価格（債券価格）はどう変化するか。","c":["下落する（債券価格と市場金利は逆方向に動く）","上昇する（債券価格と市場金利は同方向に動く）","まったく変化しない","必ず額面金額と等しくなる"],"e":"新規発行債券の金利が上がると、低い利息しかつかない既発債券の魅力が下がるため、既発債券の市場価格は下落する。"},{"id":213,"cat":"経済","sub":"非伝統的金融政策","q":"ゼロ金利政策のもとでもデフレが続く場合に、日銀が金利ではなく「日銀当座預金残高（マネタリーベース）」を操作目標として大量の国債買い入れなどを行う政策を何というか。","c":["量的金融緩和政策","預金準備率操作","窓口指導（貸出増加額規制）","デノミネーション"],"e":"2001年や2013年以降（異次元緩和）に日銀が採用した量的・質的金融緩和は、マネタリーベースの拡大を通じて期待インフレ率や資産価格に働きかける政策である。"},{"id":214,"cat":"経済","sub":"日銀の独立性","q":"1998年施行の改正日本銀行法において、日本銀行の政策委員会が金融政策を決定する際の基本理念として明記された2つの柱はどれか。","c":["自主性（独立性）の尊重と透明性の確保","政府への従属と秘密主義の徹底","財政赤字の直接引受けと雇用義務","為替レートの固定維持と輸出促進"],"e":"1998年施行の改正日銀法は、金融政策の「自主性（独立性）」を高めるとともに、議事要旨の公開など「透明性」を確保することを柱とした。"},{"id":215,"cat":"経済","sub":"景気循環の4つの波","q":"景気循環の4つの波の名称と周期・主な要因の組み合わせとして正しいものはどれか。","c":["キチンの波（約3〜4年・在庫投資）／ ジュグラーの波（約7〜10年・設備投資）／ クズネッツの波（約20年・建設投資）／ コンドラチェフの波（約50年・技術革新）","キチンの波（約50年・技術革新）／ コンドラチェフの波（約3〜4年・在庫投資）","ジュグラーの波（約20年・建設投資）／ クズネッツの波（約7〜10年・設備投資）","キチンの波（約10年・設備投資）／ コンドラチェフの波（約20年・在庫投資）"],"e":"短い順に「キチン（3〜4年：在庫）」「ジュグラー（7〜10年：設備）」「クズネッツ（20年：建設）」「コンドラチェフ（50年：技術革新）」と整理する。"},{"id":216,"cat":"経済","sub":"インフレとデフレ","q":"不況による需要不足ではなく、原油価格や輸入原材料価格の高騰、賃金上昇など生産コストの増加によって引き起こされるインフレーションを何というか。","c":["コスト・プッシュ・インフレーション","ディマンド・プル・インフレーション","ハイパー・インフレーション","クリーピング・インフレーション"],"e":"総需要の拡大による物価上昇がディマンド・プル・インフレ、生産費用の高騰による物価上昇がコスト・プッシュ・インフレである。"},{"id":217,"cat":"経済","sub":"スタグフレーション","q":"景気後退（不況・失業率上昇）とインフレーション（物価上昇）が同時に進行する現象で、1970年代の石油危機の際に先進国で深刻化した状態を何というか。","c":["スタグフレーション","デフレスパイラル","バブル経済","流動性の罠"],"e":"スタグネーション（停滞）とインフレーションの合成語。コスト・プッシュ要因が強いときに発生しやすい。"},{"id":218,"cat":"経済","sub":"インフレ・デフレの損得","q":"予想を上回るインフレーション（物価上昇・貨幣価値の下落）が進行したとき、経済的に有利になる（得をする）立場はどれか。","c":["お金を借りている債務者（借金の実質的な負担が軽くなるため）","お金を貸している債権者","現金や定額預金を多く保有している人","一定額の年金のみで生活している人"],"e":"インフレでは貨幣価値が下がるため、借金（債務）の実質価値が目減りする債務者が有利になり、債権者や定額年金生活者は実質購買力が低下し不利になる。"},{"id":219,"cat":"経済","sub":"実質賃金","q":"名目賃金指数が102、消費者物価指数（CPI）が105のとき、実質賃金指数の計算式と前年（ともに100）からの変化として正しいものはどれか。","c":["102 ÷ 105 × 100 ≒ 97.1（前年より低下した）","105 ÷ 102 × 100 ≒ 102.9（前年より上昇した）","102 × 105 ÷ 100 ＝ 107.1（前年より上昇した）","102 − 105 ＋ 100 ＝ 97.0（前年より上昇した）"],"e":"実質賃金指数＝名目賃金指数÷消費者物価指数×100。物価の上昇率（5％）が名目賃金の上昇率（2％）を上回っているため、実質賃金は低下する。"},{"id":220,"cat":"経済","sub":"金融システム","q":"銀行などが経営破綻した場合に、預金者の預金を保護するため、1金融機関ごとに預金者1人あたり元本1,000万円までとその利息を保護する制度を何というか。","c":["ペイオフ（預金保険制度）","BIS規制（自己資本比率規制）","デリバティブ取引","フィンテック"],"e":"預金保険機構によるペイオフは、決済用預金（無利息・要求払い・決済サービス提供）は全額保護され、一般の定期預金や普通預金は元本1,000万円までとその利息が保護される。"},{"id":221,"cat":"経済","sub":"BIS規制","q":"国際業務を行う銀行の経営健全性を保ち金融危機を防ぐため、国際決済銀行（BIS）のバーゼル銀行監督委員会が定めた、リスク資産に対する自己資本比率の最低基準は何％か。","c":["8％以上","4％以上","15％以上","20％以上"],"e":"国際統一基準（BIS規制）では総自己資本比率8％以上が義務づけられている（国内基準行は4％以上）。"},{"id":222,"cat":"経済","sub":"日本の戦後経済史","q":"1949年にGHQの経済顧問ドッジの指導のもと実施された、超均衡予算の編成や単一為替レート（1ドル＝360円）の設定を柱とするインフレ収束策を何というか。","c":["ドッジ・ライン","傾斜生産方式","所得倍増計画","シャウプ勧告"],"e":"ドッジ・ラインは戦後の激しいインフレを急速に収束させたが、深刻な不況（安定恐慌）をもたらし、1950年の朝鮮戦争による特需景気で脱却した。"},{"id":223,"cat":"経済","sub":"日本の戦後経済史","q":"1955年から1973年までの日本の高度経済成長期における好景気の名称を年代順に並べたものとして正しいものはどれか。","c":["神武景気 → 岩戸景気 → オリンピック景気 → いざなぎ景気","岩戸景気 → 神武景気 → いざなぎ景気 → バブル景気","特需景気 → いざなぎ景気 → 神武景気 → 平成景気","神武景気 → オリンピック景気 → 岩戸景気 → 列島改造ブーム"],"e":"高度経済成長期の四大好況は、神武景気（1954〜57）→岩戸景気（1958〜61）→オリンピック景気（1962〜64）→いざなぎ景気（1965〜70）の順である。"},{"id":224,"cat":"経済","sub":"日本の戦後経済史","q":"1973年と1979年の2度の石油危機を経て、日本経済が高度経済成長から安定成長へ移行する過程で、企業が人件費・設備・借入金を減らして効率化した経営方針を何というか。","c":["減量経営","護送船団方式","終身雇用制の拡大","傾斜生産方式"],"e":"第一次石油危機後の1974年、日本は戦後初のマイナス成長を記録し、企業は「減量経営」と省エネ・技術革新（ME化）によって国際競争力を高めた。"},{"id":225,"cat":"経済","sub":"日本の戦後経済史","q":"1985年のプラザ合意による急激な円高不況対策として日銀が超低金利政策を続けた結果、土地や株価が異常高騰したバブル経済が崩壊した主な時期はいつか。","c":["1990年代初め（1990年の株価暴落・1991年以降の地価下落）","1973年〜1974年","1985年直後","2008年のリーマン・ショック直後"],"e":"1980年代後半のバブル経済は1990年初頭の株価暴落と日銀の金融引き締め・総量規制を機に崩壊し、不良債権問題と「失われた20年・30年」と呼ばれる長期停滞につながった。"},{"id":226,"cat":"経済","sub":"金融自由化","q":"1996年に橋本龍太郎内閣が打ち出し、「フリー・フェア・グローバル」を原則として銀行・証券・保険の垣根を取り払い金融市場を自由化した改革を何というか。","c":["日本版金融ビッグバン","護送船団方式の確立","ペイオフの完全廃止","新円切替え"],"e":"日本版金融ビッグバンにより、外国為替取引の自由化（1998年）、株式売買委託手数料の自由化、銀行・証券・保険の相互参入などが進められた。"},{"id":227,"cat":"経済","sub":"フィンテックと決済","q":"暗号資産（仮想通貨）などの基盤技術として使われ、取引記録を分散型ネットワーク上で鎖のようにつないで管理し改ざんを極めて困難にする技術を何というか。","c":["ブロックチェーン（分散型台帳技術）","クラウドファンディング","クラウドソーシング","ビッグデータ"],"e":"ブロックチェーンは中央管理者を置かずに取引履歴の改ざん防止と透明性を確保する技術である。"},{"id":228,"cat":"経済","sub":"景気指標","q":"日本銀行が四半期ごとに全国の企業約1万社を対象に実施する調査で、景況感が「良い」と答えた企業の割合から「悪い」と答えた企業の割合を引いて算出される指標はどれか。","c":["業況判断DI（日銀短観）","景気動向指数（CI・DI）","消費者態度指数","GDPギャップ"],"e":"日銀短観の業況判断DIは「良い（％）−悪い（％）」で算出されるため、プラスなら「良い」が多いことを示す。"},{"id":229,"cat":"経済","sub":"経済成長率","q":"一国の実質GDPが前年より増加した割合を示す指標であり、経済規模の拡大スピードを測る基本指標を何というか。","c":["実質経済成長率","名目経済成長率","潜在成長率","完全雇用成長率"],"e":"実質経済成長率＝（当年の実質GDP − 前年の実質GDP）÷ 前年の実質GDP × 100 で計算される。"},{"id":230,"cat":"経済","sub":"インフレターゲット","q":"中央銀行が物価の安定を図るため、あらかじめ具体的な物価上昇率の目標（日本では消費者物価の前年比上昇率2％）を掲げて金融政策を運営する枠組みを何というか。","c":["インフレターゲット（物価安定目標）","プライマリー・バランス目標","総量規制","固定相場制"],"e":"日銀は2013年1月の政府との共同声明で「消費者物価の前年比上昇率2％」の物価安定目標を導入した。"},{"id":231,"cat":"経済","sub":"財政の3つの機能","q":"財政が果たす3つの基本的機能とは、「資源配分機能」「所得再分配機能」とあと1つは何か。","c":["経済の安定化機能（景気調整機能）","通貨の発行機能","為替レートの固定機能","貿易黒字の拡大機能"],"e":"財政の三大機能は①資源配分機能（公共財の供給）、②所得再分配機能（累進課税と社会保障）、③経済の安定化機能（景気調整）である。"},{"id":232,"cat":"経済","sub":"自動安定化装置","q":"不況期には税収が自動的に減り失業給付が増え、好況期には税収が自動的に増えることで、政府が新たな政策を発動しなくても景気の波を和らげる財政の仕組みを何というか。","c":["自動安定化装置（ビルト・イン・スタビライザー）","裁量的財政政策（フィスカル・ポリシー）","クラウディング・アウト","トリクルダウン効果"],"e":"累進所得税・法人税や雇用保険制度などが代表的なビルト・イン・スタビライザーである。これに対し公共事業の追加や減税など政府の意図的な政策発動をフィスカル・ポリシーという。"},{"id":233,"cat":"経済","sub":"クラウディング・アウト","q":"政府が景気対策のために大量の国債を発行して資金を調達すると、市場金利が上昇して民間の設備投資や住宅投資が抑制されてしまう現象を何というか。","c":["クラウディング・アウト（押しのけ効果）","流動性の罠","乗数効果","合成の誤謬"],"e":"財政政策の有効性を弱める要因の一つがクラウディング・アウトである。"},{"id":234,"cat":"経済","sub":"乗数効果","q":"政府が公共事業などで一定額の財政支出を増やすと、それが所得増→消費増へと連鎖し、最終的に最初の支出額の何倍ものGDP増加をもたらす効果を何というか。","c":["乗数効果","クラウディング・アウト","アナウンスメント効果","ラッファー曲線効果"],"e":"限界消費性向（所得の増加分のうち消費に回る割合）が大きいほど、乗数（1 ÷ (1 − 限界消費性向)）も大きくなる。"},{"id":235,"cat":"経済","sub":"日本の予算制度","q":"日本の国の会計年度および予算の成立手続きに関する記述として正しいものはどれか。","c":["会計年度は毎年4月1日から翌年3月31日までで、予算は内閣が作成して必ず最初に衆議院に提出する（衆議院の予算先議権）","会計年度は毎年1月1日から12月31日までで、予算は衆議院・参議院のどちらに先に提出してもよい","会計年度は毎年4月1日から翌年3月31日までで、予算は参議院に先に提出される","予算の提出権は内閣だけでなく国会議員にも認められている"],"e":"憲法第60条第1項により予算は必ず衆議院に先に提出される（予算先議権）。また予算の作成・提出権は内閣のみにある（憲法第73条・第86条）。"},{"id":236,"cat":"経済","sub":"暫定予算と補正予算","q":"年度開始（4月1日）までに本予算が成立しない場合に、成立するまでの一定期間の必要最小限の経費をまかなうために編成される予算を何というか。","c":["暫定予算","補正予算","特別会計予算","財政投融資計画"],"e":"本予算成立までのつなぎが「暫定予算」、年度途中の災害対策や景気対策などで本予算の内容を変更・追加するのが「補正予算」である。"},{"id":237,"cat":"経済","sub":"日本の税制","q":"税金を納める義務のある人（納税義務者）と、実際に税金を負担する人（担税者）が一致する「直接税」と、一致しない「間接税」の正しい組み合わせはどれか。","c":["直接税：所得税・法人税・相続税・住民税 ／ 間接税：消費税・酒税・たばこ税・揮発油税","直接税：消費税・所得税 ／ 間接税：法人税・相続税","直接税：酒税・相続税 ／ 間接税：所得税・住民税","直接税：固定資産税・消費税 ／ 間接税：法人税・自動車税"],"e":"直接税は所得や資産に直接課税され納税者と負担者が一致し、間接税は商品やサービスの価格に上乗せされて消費者が実質的に負担する。"},{"id":238,"cat":"経済","sub":"直間比率","q":"日本の国税収入における直接税と間接税の割合（直間比率）の推移として正しいものはどれか。","c":["高度経済成長期は直接税の割合が約7割と高かったが、1989年の消費税導入やその後の税率引上げ・所得税減税により直接税の比率は低下した","戦後から現在まで一貫して間接税が9割以上を占めている","1989年の消費税導入以降、直接税の比率が9割まで急上昇した","現在では直接税は廃止され、すべての国税が間接税となっている"],"e":"少子高齢化に伴う労働力人口の減少に対応し、現役世代に偏りがちな直接税から幅広く薄く負担する間接税（消費税）へ比重を移す「直間比率の是正」が進められた。"},{"id":239,"cat":"経済","sub":"税の公平性","q":"同じ経済力（担税力）をもつ人には等しい税負担を求める「水平的公平」に対し、経済力が高い人ほどより多くの税負担を求める考え方を何というか。","c":["垂直的公平","逆進的負担","応益原則","一律課税原則"],"e":"累進所得税は「垂直的公平」を実現する代表的な税制である。"},{"id":240,"cat":"経済","sub":"国債の種類","q":"財政法第4条で原則禁止されている赤字国債（特例公債）を発行するために、政府が毎年（または複数年度にわたり）国会で成立させる必要がある法律はどれか。","c":["特例公債法（公債発行特例法）","財政再建法","日本銀行法","会計法"],"e":"財政法第4条第1項は公共事業費・出資金・貸付金の財源に充てる「建設国債」のみを例外的に認めているため、歳入不足を補う「赤字国債（特例国債）」の発行には特別の法律（特例公債法）が必要となる。"},{"id":241,"cat":"経済","sub":"国債の消化","q":"財政法第5条で原則として禁止されている国債の発行方法はどれか。","c":["日本銀行による国債の直接引受け（日銀引受け）","銀行・証券会社などの市中金融機関による消化（市中消化の原則）","個人向け国債としての一般個人への販売","外国政府や海外投資家による購入"],"e":"中央銀行が政府から国債を直接引き受けると、歯止めのない通貨発行によりハイパーインフレを招く危険があるため、財政法第5条で原則禁止されている（国会の議決を経た特別の事由がある場合を除く）。"},{"id":242,"cat":"経済","sub":"基礎的財政収支","q":"国の財政健全性を測る指標である「基礎的財政収支（プライマリー・バランス）」の計算式として正しいものはどれか。","c":["（国債発行収入を除いた税収等の歳入） − （国債費［元利払い費］を除いた政策的経費の歳出）","（国債発行収入を含む総歳入） − （国債費を含む総歳出）","（所得税収＋法人税収） − （社会保障関係費）","（名目GDP） − （国債残高総額）"],"e":"プライマリー・バランスが黒字であれば、過去の借金の元利払い（国債費）を除いたその年の行政サービスを、その年の税収等でまかなえていることを意味する。"},{"id":243,"cat":"経済","sub":"日本の歳出構造","q":"近年の日本の一般会計歳出において、最も大きな割合（約3分の1）を占めている経費はどれか。","c":["社会保障関係費","国債費","地方交付税交付金等","防衛関係費"],"e":"高齢化の進展に伴い、一般会計歳出の約33〜34％を社会保障関係費が占め、次いで国債費（約24〜25％）、地方交付税交付金等（約15〜16％）が続く。"},{"id":244,"cat":"経済","sub":"財政投融資","q":"国債（財投債）の発行などにより集めた資金を、社会資本整備や中小企業支援、奨学金事業などの政策金融機関・独立行政法人に融資・投資する「第二の予算」と呼ばれる仕組みを何というか。","c":["財政投融資","特別会計","一般会計","外貨準備特別枠"],"e":"財政投融資はかつて郵便貯金や年金積立金が全額預託されていたが、2001年の改革で預託義務が廃止され、財投債の発行等による市場調達へ転換した。"},{"id":245,"cat":"経済","sub":"租税法律主義","q":"憲法第84条が定める「あらたに租税を課し、又は現行の租税を変更するには、法律又は法律の定める条件によることを必要とする」という原則を何というか。","c":["租税法律主義","租税回避禁止原則","応能負担原則","予算単年度主義"],"e":"租税法律主義は国民の代表である国会の議決（法律）なしに政府が勝手に課税できないとする民主主義・立憲主義の重要原則である。"},{"id":246,"cat":"経済","sub":"シャウプ勧告","q":"1949年〜1950年にアメリカの税制使節団の勧告に基づき実施された、所得税中心の直接税重視・累進課税強化を柱とする戦後日本の税制改革の基軸となった勧告はどれか。","c":["シャウプ勧告","ドッジ・ライン","前川リポート","骨太の方針"],"e":"シャウプ勧告により、所得税を中心とした直接税中心主義と青色申告制度などの戦後日本の税制の基本枠組みが確立した。"},{"id":247,"cat":"経済","sub":"消費税の仕組み","q":"日本の消費税のように、事業者が納税義務者でありながら、税負担は商品の価格に転嫁されて最終消費者が負担し、所得が低い人ほど所得に対する税負担率が高くなる性質を何というか。","c":["逆進性","累進性","比例性","中立性"],"e":"消費税は所得水準にかかわらず一律の税率（標準税率10％・軽減税率8％）がかかるため、所得に占める消費支出の割合が高い低所得者ほど負担率が重くなる「逆進性」をもつ。"},{"id":248,"cat":"経済","sub":"インボイス制度","q":"2023年10月に開始された、売り手が買い手に対して正確な適用税率や消費税額等を伝えるために登録番号などを記載する「適格請求書等保存方式」の通称はどれか。","c":["インボイス制度","マイナンバー制度","源泉徴収制度","ふるさと納税制度"],"e":"インボイス制度では、課税事業者が仕入税額控除を受けるために適格請求書発行事業者が発行するインボイスの保存が原則必要となる。"},{"id":249,"cat":"経済","sub":"財政政策のラグ","q":"裁量的財政政策（フィスカル・ポリシー）を実施する際に、景気悪化を認識してから実際に予算が成立し効果が現れるまでに時間差が生じる問題を何というか。","c":["タイム・ラグ（政策の遅れ：認知ラグ・決定ラグ・効果ラグ）","クラウディング・アウト","ビルト・イン・スタビライザー","モラル・ハザード"],"e":"景気対策がタイミングを誤ると、景気が回復した後に財政支出の効果が出てかえって景気を過熱させることがある。"},{"id":250,"cat":"経済","sub":"国債残高","q":"日本の国の一般会計における新規国債発行額のうち、公共事業費以外の歳出（社会保障費や人件費など）の財源に充てるために発行される国債を何というか。","c":["特例国債（赤字国債）","建設国債","財投債","復興債"],"e":"1965年度補正予算で戦後初の赤字国債が発行され、1975年度以降は特例公債法に基づく赤字国債の発行が常態化した。"},{"id":251,"cat":"経済","sub":"地方税と国税","q":"次の税目のうち、国税ではなく「地方税（都道府県税または市町村税）」に分類されるものはどれか。","c":["固定資産税・住民税・事業税・自動車税","所得税・法人税・相続税・贈与税","消費税・酒税・関税・印紙税","揮発油税・たばこ税（国税分）・航空機燃料税"],"e":"固定資産税（市町村税）、住民税（都道府県民税・市町村民税）、事業税・自動車税（都道府県税）は地方税である。"},{"id":252,"cat":"経済","sub":"所得再分配効果","q":"税制や社会保障制度による「所得再分配効果」を測る際、当初所得のジニ係数と再分配所得のジニ係数を比べるとどのような変化が見られるか。","c":["再分配所得のジニ係数の方が当初所得のジニ係数よりも小さくなる（格差が縮小する）","再分配所得のジニ係数の方が当初所得のジニ係数よりも大きくなる","当初所得と再分配所得のジニ係数は常に1.0で一致する","税制による再分配効果の方が社会保障（現物・現金給付）による再分配効果よりも圧倒的に大きい"],"e":"日本の再分配では、近年の税制のフラット化により、税制よりも社会保障（特に年金・医療・介護などの現物給付を含む）によるジニ係数改善効果の方が大きくなっている。"},{"id":253,"cat":"経済","sub":"国民負担率","q":"租税負担率（国税・地方税の対国民所得比）と社会保障負担率（社会保険料の対国民所得比）を合計した指標を何というか。","c":["国民負担率（これに財政赤字を加えたものが潜在的国民負担率）","エンゲル係数","労働分配率","実効税率"],"e":"国民負担率＝（租税負担＋社会保障負担）÷国民所得×100。将来の増税や負担増につながる財政赤字を加えたものが「潜在的国民負担率」である。"},{"id":254,"cat":"経済","sub":"小さな政府と大きな政府","q":"1980年代にアメリカのレーガン政権、イギリスのサッチャー政権、日本の中曽根政権などが推し進めた、規制緩和・民営化・減税を柱とする経済政策の思想はどれか。","c":["新自由主義（ネオリベラリズム／小さな政府）","ケインズ主義（大きな政府）","社会民主主義","重商主義"],"e":"1970年代のスタグフレーションを背景にケインズ政策が批判され、市場原理と小さな政府を重視する新自由主義的改革（国鉄・電電・専売の民営化など）が進められた。"},{"id":255,"cat":"経済","sub":"経済政策の思想","q":"M.フリードマンらが唱えた、裁量的な財政・金融政策を批判し、中央銀行がマネーサプライ（通貨供給量）を一定の割合で安定的に増加させるべきだとする学派はどれか。","c":["マネタリズム","ケインズ経済学","マルクス経済学","制度派経済学"],"e":"マネタリズムは「インフレはいつでもどこでも貨幣的現象である」とし、政府の裁量介入よりも通貨供給量の安定管理（k％ルール）を重視した。"},{"id":256,"cat":"経済","sub":"労働指標の計算","q":"総務省「労働力調査」における「完全失業率」の計算式として正しいものはどれか。","c":["完全失業者数 ÷ 労働力人口 × 100","完全失業者数 ÷ 15歳以上人口 × 100","完全失業者数 ÷ 就業者数 × 100","非労働力人口 ÷ 15歳以上人口 × 100"],"e":"15歳以上人口は「労働力人口（就業者＋完全失業者）」と「非労働力人口（専業主婦・学生・年金生活者など求職していない人）」に分かれ、完全失業率の分母は「労働力人口」である。"},{"id":257,"cat":"経済","sub":"雇用指標","q":"ハローワーク（公共職業安定所）における「有効求人数 ÷ 有効求職者数」で算出され、1倍を上回ると人手不足（求人が求職より多い）を示す指標はどれか。","c":["有効求人倍率","完全失業率","労働力率","新規求人倍率"],"e":"有効求人倍率は厚生労働省が毎月公表する雇用指標で、1倍を超えると求職者1人に対して1件以上の求人があることを示す。"},{"id":258,"cat":"経済","sub":"失業の分類","q":"景気後退による需要不足ではなく、産業構造の変化や求められる技能・勤務地・年齢などの条件が合わないことで生じる失業を何というか。","c":["構造的・摩擦的失業（ミスマッチによる失業）","循環的失業（需要不足失業）","季節的失業","潜在的失業"],"e":"景気循環に伴う需要不足による失業が「循環的失業」、転職時の情報探索や技能のミスマッチによる失業が「構造的・摩擦的失業」である。"},{"id":259,"cat":"経済","sub":"労働基準法","q":"労働基準法が定める原則的な法定労働時間の上限として正しいものはどれか。","c":["1日8時間・1週間40時間","1日7時間・1週間35時間","1日8時間・1週間48時間","1日9時間・1週間45時間"],"e":"労働基準法第32条により、法定労働時間は1日8時間・週40時間が原則であり、これを超える時間外労働（残業）には労使協定（36協定）の締結と届出が必要となる。"},{"id":260,"cat":"経済","sub":"36協定と働き方改革","q":"2019年施行の働き方改革関連法により、時間外労働（残業）の上限規制が罰則付きで法律に規定されたが、原則の上限時間はどれか。","c":["月45時間・年360時間（臨時的な特別の事情がある場合でも年720時間未満等）","月60時間・年500時間","月30時間・年240時間","月100時間・年1,000時間"],"e":"労働基準法第36条に基づく「36（サブロク）協定」を結んだ場合でも、時間外労働は原則「月45時間・年360時間」が上限となった。"},{"id":261,"cat":"経済","sub":"最低賃金法","q":"最低賃金法に基づき都道府県ごとに定められる「地域別最低賃金」について、使用者が最低賃金額未満の賃金しか支払わなかった場合の効力として正しいものはどれか。","c":["労働者の合意があってもその部分は無効となり、最低賃金額と同様の定めをしたものとみなされる（差額の支払義務と罰則がある）","労働者が契約書に署名していれば有効となる","パート・アルバイトには適用されず正社員にのみ適用される","努力義務であり罰則はない"],"e":"最低賃金法は強行法規であり、正社員・パート・アルバイト・高校生を問わずすべての労働者に適用され、合意があっても最低賃金未満の契約は無効となる。"},{"id":262,"cat":"経済","sub":"労働組合法","q":"労働組合法が禁止している、使用者による労働組合の結成・運営への妨害行為（正当な組合活動を理由とする解雇、正当な理由のない団体交渉拒否、支配介入など）を何というか。","c":["不当労働行為","不法行為","債務不履行","権利の濫用"],"e":"不当労働行為を受けた労働者や労働組合は、都道府県労働委員会や中央労働委員会に救済を申し立てることができる。"},{"id":263,"cat":"経済","sub":"労働組合組織率","q":"日本の雇用者全体に占める労働組合員の割合（推定組織率）の長期的な推移として正しいものはどれか。","c":["1940年代後半には50％を超えていたが、サービス産業化や非正規雇用の増加などにより長期低下し、近年は16％台で推移している","高度経済成長期から現在まで一貫して50％前後を維持している","2000年代以降に急上昇し、現在は約40％に達している","1970年代に10％を下回ったが、現在は30％まで回復している"],"e":"日本の労働組合は企業別組合が中心であり、非正規雇用比率の上昇（現在約37％）や産業構造の変化に伴い組織率は約16％台まで低下している。"},{"id":264,"cat":"経済","sub":"育児・介護休業法","q":"2022年10月に施行された改正育児・介護休業法により創設された、子の出生後8週間以内に通算4週間（28日）まで2回に分割して取得できる制度の通称はどれか。","c":["産後パパ育休（出生時育児休業）","育児短時間勤務制度","子の看護休暇制度","フレックスタイム制"],"e":"男性の育児休業取得を促進するため「産後パパ育休」が創設され、さらに2024年改正法（2025年4月・10月段階施行）では柔軟な働き方の措置や子の看護等休暇の対象拡大等が盛り込まれた。"},{"id":265,"cat":"経済","sub":"日本の社会保険5種","q":"日本の社会保険制度を構成する5つの保険の種類として正しい組み合わせはどれか。","c":["医療保険・年金保険・介護保険・雇用保険・労働者災害補償保険（労災保険）","医療保険・年金保険・生活保護・児童手当・介護保険","国民健康保険・生命保険・自動車保険・雇用保険・労災保険","年金保険・介護保険・雇用保険・障害者福祉・公衆衛生"],"e":"社会保険の5種は「医療保険」「年金保険」「介護保険」「雇用保険」「労災保険」である。このうち労災保険の保険料は全額事業主負担である。"},{"id":266,"cat":"経済","sub":"労災保険の保険料","q":"日本の5つの社会保険のうち、保険料を「全額事業主（企業）」が負担し、労働者本人の保険料負担がないものはどれか。","c":["労働者災害補償保険（労災保険）","雇用保険","厚生年金保険","介護保険"],"e":"労災保険は業務上や通勤途上の負傷・疾病等を補償する制度で、使用者の無過失賠償責任に基づくため保険料は全額事業主が負担する。"},{"id":267,"cat":"経済","sub":"公的年金制度","q":"日本の公的年金制度の「2階建て構造」について、20歳以上60歳未満のすべての国内居住者が加入する1階部分の基礎年金と、会社員・公務員が上乗せで加入する2階部分の年金の組み合わせはどれか。","c":["1階：国民年金（基礎年金） ／ 2階：厚生年金","1階：厚生年金 ／ 2階：国民年金","1階：企業年金 ／ 2階：国民年金","1階：介護保険 ／ 2階：厚生年金"],"e":"2015年に共済年金が厚生年金に一元化され、1階が全国民共通の国民年金（基礎年金）、2階が会社員・公務員向けの厚生年金となっている。"},{"id":268,"cat":"経済","sub":"年金の財政方式","q":"現在働いている現役世代が支払う保険料を、その時々の高齢者世代の年金給付に充てる、現在の日本の公的年金の基本となっている財政方式はどれか。","c":["賦課方式（ふかほうしき）","積立方式","確定拠出方式","完全税方式"],"e":"「賦課方式」は世代間扶養の仕組みであるため少子高齢化の影響を強く受ける。「積立方式」は自分が将来受け取る年金を現役時代に積み立てておく方式だが、インフレによる目減りリスクがある。"},{"id":269,"cat":"経済","sub":"マクロ経済スライド","q":"2004年の年金制度改革で導入された、現役世代の人口減少や平均余命の伸びに合わせて年金の給付水準（改定率）を自動的に調整し、制度の持続可能性を高める仕組みを何というか。","c":["マクロ経済スライド","物価スライド制","所得代替率固定制","基礎年金全額税方式"],"e":"マクロ経済スライドは、賃金や物価が上昇しても、その上昇率から「公的年金被保険者数の減少率」と「平均余命の伸び率」を差し引いて年金額の伸びを抑える仕組みである。"},{"id":270,"cat":"経済","sub":"医療保険制度","q":"日本の公的医療保険制度において、自営業者や無職の人・年金受給者（75歳未満）などが加入する医療保険はどれか。","c":["国民健康保険（市町村等が運営）","健康保険（協会けんぽ・組合健保）","共済組合","後期高齢者医療制度"],"e":"1961年に「国民皆保険」が達成された。75歳以上（一定障害者は65歳以上）はすべて「後期高齢者医療制度」に移行する。"},{"id":271,"cat":"経済","sub":"介護保険制度","q":"2000年に施行された介護保険制度において、保険者（運営主体）となっているのはどこであり、保険料を負担する被保険者は何歳以上の人か。","c":["保険者：市町村および特別区 ／ 被保険者：40歳以上の人（65歳以上が第1号、40〜64歳が第2号）","保険者：都道府県 ／ 被保険者：20歳以上のすべての国民","保険者：国（厚生労働省） ／ 被保険者：65歳以上の人のみ","保険者：全国健康保険協会 ／ 被保険者：60歳以上の人"],"e":"介護保険は市町村・特別区が保険者となり、40歳以上の人が保険料を納める（40〜64歳は医療保険料と一体徴収、65歳以上は原則年金から天引き）。"},{"id":272,"cat":"経済","sub":"公的扶助（生活保護）","q":"憲法第25条の生存権の理念に基づき、資産や能力などすべてを活用してもなお生活に困窮する人に対して、最低限度の生活を保障し自立を助長する公的扶助の根拠法はどれか。","c":["生活保護法","生活困窮者自立支援法","社会福祉法","国民健康保険法"],"e":"生活保護は保険料ではなく全額公費（国3/4・自治体1/4）でまかなわれ、無差別平等・最低生活保障・補足性の原理に基づき実施される（8種類の扶助がある）。"},{"id":273,"cat":"経済","sub":"貧困と格差の指標","q":"全人口を等価可処分所得の順に並べたとき、その「中央値の半分（50％）」に満たない所得しか得ていない人の割合を示す指標を何というか。","c":["相対的貧困率","絶対的貧困率","ジニ係数","エンゲル係数"],"e":"相対的貧困線は「等価可処分所得の中央値の半分」である（平均値ではない点に注意）。日本の相対的貧困率は約15％前後で推移している。"},{"id":274,"cat":"経済","sub":"ジニ係数","q":"所得分配の不平等度（格差の大きさ）をローレンツ曲線から求める指標であり、0から1までの値をとり、1に近いほど格差が大きいことを示す指標はどれか。","c":["ジニ係数","エンゲル係数","ベヴァリッジ指標","限界消費性向"],"e":"ローレンツ曲線が均等分布線（45度線）と一致する完全平等のときジニ係数は0、1人が全所得を独占する完全不平等のとき1となる。"},{"id":275,"cat":"経済","sub":"ワーク・ライフ・バランス","q":"仕事と生活の調和（ワーク・ライフ・バランス）を推進するため、出社・退社の時刻を労働者自身が一定の範囲内で自由に決められる労働時間制度を何というか。","c":["フレックスタイム制","裁量労働制","変形労働時間制","年俸制"],"e":"フレックスタイム制は総労働時間の枠内で始業・終業時刻を労働者が決定できる制度である。"},{"id":276,"cat":"経済","sub":"少子高齢化","q":"一人の女性が一生の間に産む子どもの数の平均を示す指標で、人口を維持するのに必要な水準（人口置換水準）は約2.07とされる指標はどれか。","c":["合計特殊出生率","粗出生率","自然増加率","老年人口指数"],"e":"合計特殊出生率は15〜49歳までの女性の年齢別出生率を合計したもので、日本では2023年に1.20（2024年は1.15）と過去最低を更新し少子化が深刻化している。"},{"id":277,"cat":"経済","sub":"人口構成の推移","q":"総人口に占める65歳以上人口（老年人口）の割合が7％を超えると「高齢化社会」、14％を超えると「高齢社会」、21％を超えると何と呼ばれるか。","c":["超高齢社会","人口ボーナス期","少子化社会","限界集落"],"e":"7％超で高齢化社会、14％超で高齢社会、21％超で超高齢社会。日本は2007年に21％を超えて超高齢社会に突入し、現在は約29％台に達している。"},{"id":278,"cat":"経済","sub":"労働分配率","q":"企業や一国が新たに生み出した付加価値（国民所得など）のうち、労働者の賃金・報酬として分配された割合を示す指標を何というか。","c":["労働分配率","資本装備率","労働生産性","限界消費性向"],"e":"労働分配率＝人件費（雇用者報酬）÷付加価値額（国民所得）×100。日本の大企業では近年、内部留保が増える一方で労働分配率が低下傾向にある点が議論されている。"},{"id":279,"cat":"経済","sub":"男女共同参画・雇用","q":"1985年に制定（1986年施行）され、募集・採用・配置・昇進など雇用における男女差別を禁止し、のちに間接差別の禁止やセクハラ・マタハラ防止措置も盛り込まれた法律はどれか。","c":["男女雇用機会均等法","男女共同参画社会基本法","女性活躍推進法","パートタイム・有期雇用労働法"],"e":"男女雇用機会均等法は1985年の女子差別撤廃条約批准に伴い制定され、1997年・2006年の改正等を経て差別禁止規定が強化された。"},{"id":280,"cat":"経済","sub":"障害者雇用","q":"障害者雇用促進法に基づき、民間企業や国・自治体に対して一定割合以上の障害者を雇用することを義務づける制度を何というか。","c":["障害者法定雇用率制度","最低賃金制度","労働者派遣制度","ハローワーク紹介義務"],"e":"法定雇用率を達成できない企業（常用労働者100人超）からは障害者雇用納付金が徴収され、達成企業へ調整金や報奨金が支給される。"},{"id":281,"cat":"経済","sub":"公害対策と環境法","q":"1967年に制定された公害対策基本法を引き継ぎ、地球環境問題や循環型社会への対応を含めて1993年に制定された日本の環境政策の基本となる法律はどれか。","c":["環境基本法","循環型社会形成推進基本法","環境影響評価法（環境アセスメント法）","容器包装リサイクル法"],"e":"環境基本法（1993年）は環境基本計画の策定や環境基準の設定、環境影響評価の推進などを定めている。"},{"id":282,"cat":"経済","sub":"環境アセスメント","q":"大規模な道路・ダム・発電所などの開発事業を実施する前に、事業者が環境への影響を調査・予測・評価し、住民や自治体の意見を聞いて環境保全策を講じる制度を何というか。","c":["環境影響評価（環境アセスメント）","排出量取引制度","拡大生産者責任","カーボン・オフセット"],"e":"環境影響評価法（1997年制定・1999年施行）により、大規模開発事業における事前評価と住民参加の手続きが法制化された。"},{"id":283,"cat":"経済","sub":"循環型社会","q":"3R（リデュース・リユース・リサイクル）を推進するため、生産者が製品の設計・製造段階だけでなく、使用後に廃棄物となった後の回収やリサイクルにも一定の責任を負う考え方を何というか。","c":["拡大生産者責任（EPR）","汚染者負担の原則（PPP）","予防原則","製造物責任（PL）"],"e":"拡大生産者責任（EPR）の考え方に基づき、容器包装リサイクル法・家電リサイクル法・自動車リサイクル法などが整備された。"},{"id":284,"cat":"経済","sub":"再生可能エネルギー","q":"電力会社に対し、太陽光・風力・水力・地熱・バイオマスなどの再生可能エネルギーで発電された電気を、国が定める価格で一定期間買い取ることを義務づける制度を何というか。","c":["固定価格買取制度（FIT制度）","排出量取引制度","炭素税制度","スマートグリッド制度"],"e":"2012年に導入されたFIT制度により太陽光発電などが急増した一方、電気料金に上乗せされる再エネ賦課金の負担増が課題となり、市場価格連動のFIP制度への移行も進められている。"},{"id":285,"cat":"経済","sub":"企業会計・経営指標","q":"企業の収益性を測る指標で、株主が出資した自己資本を使ってどれだけ効率的に利益（当期純利益）を上げたかを示す指標はどれか。","c":["ROE（自己資本利益率）","ROA（総資産利益率）","PER（株価収益率）","PBR（株価純資産倍率）"],"e":"ROE＝当期純利益÷自己資本×100。日本企業は欧米企業に比べROEが低い傾向があり、近年は資本効率や株主還元の改善が求められている。"},{"id":286,"cat":"経済","sub":"消費者行動・効用","q":"財の消費量を増やすにつれて、追加1単位の消費から得られる満足度の増加分（限界効用）が次第に小さくなっていく法則を何というか。","c":["限界効用逓減の法則","収穫逓増の法則","グレシャムの法則","エンゲルの法則"],"e":"喉が渇いたときの1杯目の水は極めて満足度（限界効用）が高いが、2杯目・3杯目と飲むにつれて追加的満足度が減っていく法則である。"},{"id":287,"cat":"経済","sub":"エンゲルの法則","q":"家計の消費支出全体に占める食料費の割合を示す「エンゲル係数」について、一般に所得水準が上昇するにつれてエンゲル係数が低下する傾向を何というか。","c":["エンゲルの法則","ワグナーの法則","セイの法則","ペティ＝クラークの法則"],"e":"食料費は生活必需的であるため所得が増えても一定水準以上には増えにくく、所得が高い世帯ほどエンゲル係数は低くなる（近年は物価高や外食・中食増による上昇要因もある）。"},{"id":288,"cat":"経済","sub":"産業構造の変化","q":"一国の経済発展に伴い、労働力や所得の比重が第一次産業（農林水産業）から第二次産業（製造業等）、さらに第三次産業（サービス業等）へと移っていく経験則を何というか。","c":["ペティ＝クラークの法則","エンゲルの法則","限界生産力逓減の法則","比較生産費説"],"e":"経済発展とともに第一次産業→第二次産業→第三次産業へと産業構造が高度化する法則である。"},{"id":289,"cat":"経済","sub":"イノベーション","q":"シュンペーターが『経済発展の理論』で提唱した、新製品の開発・新生産方法の導入・新市場の開拓など「新結合」によって経済発展を生み出す原動力はどれか。","c":["イノベーション（技術革新・新結合）","見えざる手","有効需要","比較優位"],"e":"シュンペーターは企業家によるイノベーション（創造的破壊）が資本主義経済のダイナミックな発展を生み出すと論じた。"},{"id":290,"cat":"経済","sub":"日本的雇用慣行","q":"高度経済成長期に日本の大企業を中心に定着した「日本的雇用慣行」の三種の神器と呼ばれる3つの特徴はどれか。","c":["終身雇用制・年功序列型賃金・企業別労働組合","成果主義賃金・ジョブ型雇用・産業別労働組合","派遣労働制・フレックスタイム制・職能給","裁量労働制・年俸制・地域別最低賃金"],"e":"日本的雇用慣行は長期雇用を前提とした企業内教育や帰属意識の高さにつながった一方、転職市場の未発達や長時間労働、非正規雇用との格差の要因ともなった。"},{"id":291,"cat":"経済","sub":"ジョブ型雇用とメンバーシップ型","q":"職務内容（ジョブ・ディスクリプション）や勤務地・労働時間を明確に限定して採用・処遇する欧米型の雇用システムを何というか。","c":["ジョブ型雇用","メンバーシップ型雇用","年功序列型雇用","派遣型雇用"],"e":"日本企業に多い総合職一括採用（職務や転勤を限定せず「会社への帰属」を重視するメンバーシップ型雇用）に対し、専門性や職務基準を明確にするジョブ型雇用の導入が進みつつある。"},{"id":292,"cat":"経済","sub":"非正規雇用の問題","q":"労働者派遣法に基づき、派遣元（人材派遣会社）と雇用契約を結び、派遣先企業の指揮命令を受けて働く雇用形態を何というか。","c":["派遣労働（間接雇用）","請負労働","出向","パートタイム労働"],"e":"派遣労働では「雇用関係（賃金支払・社会保険加入）」は派遣元会社にあり、「指揮命令関係」は派遣先企業にあるという分離が特徴である。"},{"id":293,"cat":"経済","sub":"労働三権と争議行為","q":"労働組合が行う争議行為（ストライキなど）に対抗して、使用者側が作業所を閉鎖し労働者の就労を拒否して賃金支払義務を免れる対抗手段を何というか。","c":["ロックアウト（作業所閉鎖）","サボタージュ（怠業）","ピケッティング","ボイコット"],"e":"ストライキ（同盟罷業）・サボタージュ（怠業）・ピケッティング（見張り・説得）は労働者側の争議行為、ロックアウトは使用者側の対抗行為である。"},{"id":294,"cat":"経済","sub":"労働委員会","q":"不当労働行為の審査・救済命令や、労働争議のあっせん・調停・仲裁を行うため、公益委員・労働者委員・使用者委員の三者構成で設置される行政機関はどれか。","c":["労働委員会（中央労働委員会・都道府県労働委員会）","労働基準監督署","ハローワーク（公共職業安定所）","人事院"],"e":"労働基準監督署が労働基準法違反の監督・指導を行うのに対し、労働委員会は労使紛争（集団的労使関係）の調整や不当労働行為の救済を担う。"},{"id":295,"cat":"経済","sub":"少子化対策・こども政策","q":"2023年4月に内閣府の外局として発足し、児童手当の拡充や保育・幼児教育、虐待防止、ヤングケアラー支援など子ども・子育て政策を一元的に担う行政機関はどれか。","c":["こども家庭庁","厚生労働省子ども局","文部科学省初等中等教育局","内閣官房少子化対策室"],"e":"縦割り行政を解消し「こどもまんなか社会」を実現するため、2023年4月にこども家庭庁が設置され、2024年10月からは児童手当の所得制限撤廃・高校生年代までの延長等が実施された。"},{"id":296,"cat":"経済","sub":"社会保障と少子高齢化","q":"社会保障給付費（年金・医療・福祉その他）の部門別内訳において、現在最も大きな割合を占めている給付はどれか。","c":["年金（約4割強）","医療（約3割強）","福祉その他（介護・生活保護・児童手当等、約2割強）","雇用保険（約1割）"],"e":"社会保障給付費（総額約130〜140兆円規模）の内訳は、おおむね「年金：約43％」「医療：約32％」「福祉その他：約25％」の構成となっている。"},{"id":297,"cat":"経済","sub":"介護離職とヤングケアラー","q":"本来大人が担うと想定されている家事や家族の世話（介護・看護・感情面のサポート等）を日常的に行っている18歳未満の子どもを何というか。","c":["ヤングケアラー","ニート（NEET）","フリーター","ダブルケアラー"],"e":"2024年改正子ども・若者育成支援推進法では、ヤングケアラーが国・自治体の支援対象として初めて法律上に明記された。"},{"id":298,"cat":"経済","sub":"最低生活保障とナショナル・ミニマム","q":"イギリスの経済学者ウェッブ夫妻が提唱し、戦後のベヴァリッジ報告（「ゆりかごから墓場まで」）でも重視された、国家がすべての国民に保障すべき最低限の生活水準を何というか。","c":["ナショナル・ミニマム","シビル・ミニマム","ベーシック・インカム","リビング・ウェイジ"],"e":"国が保障する最低水準が「ナショナル・ミニマム」、自治体が住民に保障する都市生活の最低基準が「シビル・ミニマム」（松下圭一が提唱）である。"},{"id":299,"cat":"経済","sub":"ベーシック・インカム","q":"政府がすべての国民に対して、年齢・性別・所得・就労の有無にかかわらず、最低限の生活を送るのに必要な一定額の現金を無条件で定期的に支給する構想を何というか。","c":["ベーシック・インカム（最低所得保障）","負の所得税","生活保護制度","児童手当制度"],"e":"貧困対策や行政コスト削減につながる利点がある一方、巨額の財源確保や就労意欲への影響などが議論されている。"},{"id":300,"cat":"経済","sub":"医療費の自己負担と高額療養費","q":"日本の公的医療保険において、1か月（同じ月内）に医療機関の窓口で支払った自己負担額が一定の上限額を超えた場合に、超えた分が後から払い戻される制度を何というか。","c":["高額療養費制度","傷病手当金制度","出産育児一時金制度","先進医療特約"],"e":"高額療養費制度により、重い病気や手術で医療費が高額になっても、所得に応じた月額上限を超える負担が軽減される。"},{"id":301,"cat":"経済","sub":"過疎・過密と地方創生","q":"大都市圏への人口・経済の過度な集中（東京一極集中）を是正し、地方の人口減少に歯止めをかけて地域経済を活性化するため、2014年に制定された法律はどれか。","c":["まち・ひと・しごと創生法","国土総合開発法","新産業都市建設促進法","過疎地域自立促進特別措置法"],"e":"2014年のまち・ひと・しごと創生法に基づき、地方版総合戦略の策定や移住・起業支援などの地方創生施策が進められた。"},{"id":302,"cat":"経済","sub":"第三セクターとPFI","q":"国や地方公共団体と民間企業が共同出資して設立する事業体を「第三セクター」というが、公共施設の建設・維持管理・運営を民間の資金や経営ノウハウを活用して行う手法を何というか。","c":["PFI（プライベート・ファイナンス・イニシアティブ）","ODA（政府開発援助）","BOT方式のみ","公営企業方式"],"e":"PFIは1999年制定のPFI法に基づき、病院・学校・図書館・空港などの整備・運営に民間活力を導入する手法である。"},{"id":303,"cat":"経済","sub":"デジタル・トランスフォーメーション","q":"AI・IoT・クラウド・ビッグデータなどのデジタル技術を活用して、企業のビジネスモデルや行政サービス、社会の仕組みそのものを変革することを何というか。","c":["DX（デジタル・トランスフォーメーション）","GX（グリーン・トランスフォーメーション）","SX（サステナビリティ・トランスフォーメーション）","BPO（ビジネス・プロセス・アウトソーシング）"],"e":"行政のDX推進の司令塔として2021年9月に「デジタル庁」が設置された。脱炭素社会への産業・社会構造変革はGXと呼ばれる。"},{"id":304,"cat":"経済","sub":"シェアリング・エコノミー","q":"インターネット上のプラットフォームを介して、個人や企業が保有する遊休資産（空き部屋・車・スキル・時間など）を他者と共有・貸借する経済形態を何というか。","c":["シェアリング・エコノミー（共有経済）","サーキュラー・エコノミー（循環経済）","ギグ・エコノミー","サブスクリプション"],"e":"民泊やカーシェアリングなどが代表例である。単発の仕事をネット経由で請け負う働き方はギグ・エコノミーと呼ばれる。"},{"id":305,"cat":"経済","sub":"サーキュラー・エコノミー","q":"従来の「大量生産・大量消費・大量廃棄」のリニア（直線型）経済から脱却し、製品設計の段階から資源の回収・再利用・再製造を組み込んで廃棄物を出さない経済システムを何というか。","c":["サーキュラー・エコノミー（循環経済）","シェアリング・エコノミー","スケール・エコノミー（規模の経済）","アグロ・エコノミー"],"e":"リサイクルだけでなく、製品寿命の延長・修理可能性・サービス化（モノからコトへ）を通じて資源価値を循環させ続ける経済モデルである。"},{"id":306,"cat":"経済","sub":"日本のエネルギー構成","q":"2011年の東日本大震災・福島第一原発事故以降、日本の電源構成（発電電力量の割合）において最も高い割合（約7割前後）を占めてきた発電方法はどれか。","c":["火力発電（LNG・石炭・石油など）","原子力発電","水力発電","風力・地熱発電"],"e":"原発の稼働停止に伴い火力発電の割合が急増し、化石燃料の輸入増による貿易赤字やCO2排出増が課題となったため、再生可能エネルギーの主力電源化（2020年代前半で約2割超）が進められている。"},{"id":307,"cat":"経済","sub":"株主資本主義とステークホルダー","q":"企業が利益最大化の対象を株主だけでなく、従業員・顧客・取引先・地域社会・環境などすべての利害関係者（ステークホルダー）に広げて経営すべきだとする考え方はどれか。","c":["ステークホルダー資本主義","株主至上主義（シェアホルダー資本主義）","国家資本主義","重商主義"],"e":"短期的な株主利益だけでなく、中長期的な持続可能性や社会的価値の創造を重視するステークホルダー資本主義や人的資本経営が注目されている。"},{"id":308,"cat":"経済","sub":"景気対策の乗数計算","q":"限界消費性向が0.8（所得が1増えると0.8を消費に回し、0.2を貯蓄する）の経済において、政府が公共投資を10兆円増やしたとき、理論上の国民所得（GDP）の総増加額はいくらか（単純なケインズ型乗数モデル）。","c":["50兆円（10兆円 ÷ (1 − 0.8) ＝ 50兆円）","18兆円（10兆円 ＋ 8兆円）","12.5兆円（10兆円 ÷ 0.8）","80兆円（10兆円 × 8）"],"e":"政府支出乗数＝1 ÷ (1 − 限界消費性向)＝1 ÷ (1 − 0.8)＝5。したがって10兆円 × 5 ＝ 50兆円のGDP増加となる。"},{"id":309,"cat":"経済","sub":"税金・財政の乗数比較","q":"同じ10兆円の景気刺激策を行う場合、政府が直接財・サービスを購入する「政府支出の増加（10兆円）」と、家計への「減税（10兆円）」では、理論上どちらのGDP押し上げ効果（乗数効果）が大きいか。","c":["政府支出の増加の方が大きい（減税分の一部は貯蓄に回り、最初のラウンドで全額が消費支出にならないため）","減税の方が大きい（すべての減税額が2倍になって消費されるため）","政府支出の増加と減税の乗数効果は常に完全に等しい","減税の乗数は常にゼロである"],"e":"政府支出乗数は 1/(1−c) であるのに対し、租税乗数は −c/(1−c) であり、絶対値で比べると政府支出乗数の方が「1」だけ大きくなる。"},{"id":310,"cat":"経済","sub":"金融緩和の限界（流動性の罠）","q":"名目金利がすでにほぼゼロ％まで低下している状況では、中央銀行がさらに通貨供給量を増やしても人々が債券ではなく現金のまま保有しようとし、金利がそれ以上下がらず投資が増えない現象を何というか。","c":["流動性の罠（リクイディティ・トラップ）","クラウディング・アウト","合成の誤謬","見えざる手"],"e":"ケインズが指摘した「流動性の罠」のもとでは、伝統的な金融緩和政策の効果が弱まり、財政政策の役割が重視される。"},{"id":311,"cat":"国際・環境","sub":"国際連盟と国際連合","q":"第一次世界大戦後に設立された「国際連盟」と、第二次世界大戦後の1945年に設立された「国際連合」の意思決定方式の違いとして正しいものはどれか。","c":["国際連盟は総会・理事会ともに原則「全会一致」であったが、国際連合は総会が「多数決」、安全保障理事会が「常任理事国の拒否権付き多数決」を採用した","国際連盟は多数決であったが、国際連合は総会・安保理ともに全会一致を採用した","国際連盟にはアメリカ・ソ連が最初から加盟し、国際連合には当初加盟しなかった","国際連盟も国際連合も、常任理事国に拒否権を与えていた"],"e":"国際連盟は全会一致原則のため迅速な制裁ができず、大国（米国不参加など）を欠いていた反省から、国連では多数決と大国一致（拒否権）が導入された。"},{"id":312,"cat":"国際・環境","sub":"国際連合の主要機関","q":"国連憲章が定める国際連合の6つの主要機関とは、総会・安全保障理事会・経済社会理事会・信託統治理事会・国際司法裁判所とあと1つは何か。","c":["事務局（事務総長が統括）","ユネスコ（UNESCO）","世界保健機関（WHO）","国際刑事裁判所（ICC）"],"e":"国連の6主要機関は「総会」「安全保障理事会」「経済社会理事会」「信託統治理事会（1994年パラオ独立で活動停止）」「国際司法裁判所」「事務局」である。ユネスコやWHOは専門機関、ICCは国連とは別個の独立国際機関。"},{"id":313,"cat":"国際・環境","sub":"安全保障理事会","q":"国連安全保障理事会の構成（理事国数・任期）と、非手続事項（実質事項）の採択要件として正しいものはどれか。","c":["常任理事国5か国＋非常任理事国10か国（任期2年・半数改選）の計15か国 ／ 拒否権をもつ常任理事国すべての同意（棄権・欠席は拒否権行使とみなさない）を含む9か国以上の賛成","常任理事国5か国＋非常任理事国10か国（任期3年）の計15か国 ／ 全15か国の全会一致","常任理事国6か国＋非常任理事国9か国の計15か国 ／ 過半数（8か国以上）の賛成","常任理事国5か国＋非常任理事国15か国の計20か国 ／ 常任理事国の過半数を含む12か国以上の賛成"],"e":"安保理の非手続事項は15か国中9か国以上の賛成が必要で、常任理事国（米・英・仏・露・中）が1か国でも「反対票」を投じると否決される（棄権や欠席は慣行上拒否権にあたらない）。"},{"id":314,"cat":"国際・環境","sub":"国連総会の権限","q":"国連総会の議決方式および権限として正しいものはどれか。","c":["加盟国は1国1票の平等な投票権をもち、重要事項は出席・投票国の3分の2以上、その他は過半数で決定するが、総会決議には原則として法的拘束力はない（勧告的効力）","加盟国の人口と分担金に応じた加重投票制をとり、総会決議はすべての加盟国に法的拘束力をもつ","常任理事国は総会でも拒否権を行使できる","安保理の軍事制裁はすべて総会の3分の2以上の賛成で直接発動される"],"e":"安保理の決定（国連憲章第7章に基づく強制措置）には法的拘束力があるのに対し、総会決議は原則として「勧告」であり法的拘束力をもたない。"},{"id":315,"cat":"国際・環境","sub":"国連加盟手続き","q":"新規に国際連合への加盟を希望する国が加盟を承認されるために必要な手続きはどれか。","c":["安全保障理事会の勧告に基づき、国連総会の出席・投票国の3分の2以上の賛成で決定する","国連総会の単純過半数の賛成のみで決定する","安全保障理事会の9か国以上の賛成のみで決定する","国際司法裁判所の承認と事務総長の任命で決定する"],"e":"国連加盟（憲章第4条）は「安保理の勧告（常任理事国の拒否権対象）」＋「総会の3分の2以上の賛成」の双方が必要である。"},{"id":316,"cat":"国際・環境","sub":"集団安全保障","q":"ある国が武力侵略を行った場合、国際社会の全加盟国が団結して侵略国に経済制裁や軍事制裁を加えることで平和を維持する仕組みを何というか。","c":["集団安全保障","勢力均衡（バランス・オブ・パワー）","集団的自衛権","武装中立"],"e":"特定の仮想敵国に対抗する「軍事同盟（集団的自衛権）」とは異なり、「集団安全保障」はすべての国を内包する体制の中で、ルールを破った国に対して全員で制裁を加える仕組み（国連憲章第7章）である。"},{"id":317,"cat":"国際・環境","sub":"平和のための結集決議","q":"1950年の朝鮮戦争の際、ソ連の拒否権行使によって安全保障理事会が機能不全に陥ったことを受け、総会が平和維持のための勧告を行えるように採択された決議を何というか。","c":["平和のための結集決議","敵国条項削除決議","人権理事会創設決議","ミレニアム宣言"],"e":"「平和のための結集決議」により、安保理が拒否権で機能しない場合、安保理の7か国（現在は9か国）以上の要請または総会過半数の要請で24時間以内に緊急特別総会を招集できるようになった。"},{"id":318,"cat":"国際・環境","sub":"国連平和維持活動","q":"冷戦後の1992年にガリ国連事務総長が『平和への課題』で提唱した、停戦合意や受入国の同意がなくても武装解除などの強制行動をとれるPKOの構想はどれか。","c":["平和執行部隊","予防外交","人間の安全保障","保護する責任"],"e":"ガリ事務総長は重装備の「平和執行部隊」を構想したが、ソマリアでの失敗などを経て従来の同意・中立原則へ回帰した。"},{"id":319,"cat":"国際・環境","sub":"国際司法裁判所（ICJ）","q":"オランダのハーグに置かれた「国際司法裁判所（ICJ）」の裁判管轄に関する記述として正しいものはどれか。","c":["紛争当事国となるのは「国家」のみであり、裁判を行うには原則として紛争当事国双方の同意（管轄権の受諾）が必要である","個人の戦争犯罪や人道に対する罪を裁く裁判所であり、当事国の同意なしに強制捜査できる","国家だけでなく個人やNGOも原告・被告として提訴できる","判決に不服がある場合は国連総会に上訴できる"],"e":"ICJは国家間の法律的紛争を扱い、原則として当事国双方の同意が必要である（一審制で判決には法的拘束力がある）。"},{"id":320,"cat":"国際・環境","sub":"国際刑事裁判所（ICC）","q":"2002年のローマ規程発効によりハーグに設立された「国際刑事裁判所（ICC）」の対象となる犯罪と被告人の組み合わせとして正しいものはどれか。","c":["集団殺害罪（ジェノサイド）・人道に対する罪・戦争犯罪・侵略犯罪を犯した「個人」を裁く","国家間の領土紛争や条約解釈をめぐる「国家」の責任を裁く","国際商取引における多国籍企業の独占禁止法違反を裁く","第二次世界大戦中の枢軸国の指導者のみを裁く臨時法廷である"],"e":"ICJが「国家」を裁くのに対し、ICCは重大な国際犯罪を犯した「個人」を訴追・処罰する常設の国際刑事法廷である（締約国の領域内または締約国民の犯罪に管轄権をもつ）。"},{"id":321,"cat":"国際・環境","sub":"国際人権保障","q":"1948年に国連総会で採択された「世界人権宣言」に法的拘束力をもたせるため、1966年に国連総会で採択（1976年発効）された2つの条約の総称はどれか。","c":["国際人権規約（A規約：社会権規約、B規約：自由権規約）","女子差別撤廃条約","子どもの権利条約","難民条約"],"e":"世界人権宣言（1948年）は宣言であり法的拘束力がなかったため、1966年に法的拘束力をもつ「国際人権規約」が採択された（日本は1979年批准）。"},{"id":322,"cat":"国際・環境","sub":"難民条約とノン・ルフールマン","q":"難民条約が定める最重要原則で、迫害を受けるおそれのある領域の境界へ難民を追放または送還してはならないとする原則を何というか。","c":["ノン・ルフールマン原則（追放・送還禁止原則）","内政不干渉の原則","最恵国待遇の原則","予防原則"],"e":"難民条約（1951年採択）は人種・宗教・国籍・特定の社会的集団・政治的意見による迫害のおそれがある人々を保護し、危険な母国等への強制送還を禁じている。"},{"id":323,"cat":"国際・環境","sub":"国際法の父","q":"17世紀に『戦争と平和の法』を著し、国家間の自然法と合意（条約）に基づく国際秩序を体系化して「国際法の父」と呼ばれるオランダの法学者は誰か。","c":["グロティウス","モンテスキュー","サン・ピエール","カント"],"e":"グロティウスは三十年戦争の惨禍を背景に『戦争と平和の法』（1625年）や『自由海論』を著した。"},{"id":324,"cat":"国際・環境","sub":"人間の安全保障","q":"従来の「国家の安全保障（領土や主権の防衛）」に対し、一人ひとりの人間を恐怖と欠乏から守り、尊厳ある生存を確保すべきだとする理念を何というか。","c":["人間の安全保障","集団安全保障","勢力均衡","核抑止論"],"e":"1994年の国連開発計画（UNDP）人間開発報告書で提唱され、日本政府もODA大綱や国連での推進に積極的な役割を果たしてきた。"},{"id":325,"cat":"国際・環境","sub":"保護する責任","q":"ある国家が自国民に対するジェノサイドや民族浄化を防ぐ能力や意思を欠く場合、国際社会が人道的介入を含めて保護する責任を負うとする2005年国連サミットで採択された概念はどれか。","c":["保護する責任（R2P）","主権免除の原則","内政不干渉の絶対化","非同盟中立主義"],"e":"主権を「他国から干渉されない権利」から「自国民を保護する責任」として再定義した概念である。"},{"id":326,"cat":"国際・環境","sub":"国連専門機関","q":"世界の労働条件の改善や労働基本権の擁護を目的とし、政府・使用者・労働者の「三者構成主義」を特徴とする国連専門機関はどれか。","c":["ILO（国際労働機関）","WHO（世界保健機関）","UNESCO（国連教育科学文化機関）","FAO（国連食糧農業機関）"],"e":"ILOは1919年のベルサイユ条約により設立され、のちに国連最初の専門機関となった。政・労・使の三者構成が特徴。"},{"id":327,"cat":"国際・環境","sub":"ODAとDAC","q":"政府開発援助（ODA）の国際基準における「贈与（無償資金協力・技術協力）」の割合や条件の緩やかさを示す指標を何というか。","c":["グラント・エレメント（贈与相当分）","ジニ係数","外貨準備高","経常収支比率"],"e":"ODAとして認められるには、供与条件が一定以上緩やか（グラント・エレメント25％以上など）で、開発途上国の経済開発や福祉向上を主目的とする必要がある。"},{"id":328,"cat":"国際・環境","sub":"主権国家体制","q":"1648年の三十年戦争の講和条約を機に成立した、一定の領土と国民をもち、他国の干渉を受けない主権国家が並立する近代国際社会の枠組みを何というか。","c":["ウェストファリア体制","ウィーン体制","ベルサイユ体制","ヤルタ体制"],"e":"ウェストファリア条約（1648年）により、主権国家の平等・内政不干渉を基本とする近代国際法秩序の基礎が築かれた。"},{"id":329,"cat":"国際・環境","sub":"核軍縮条約","q":"1968年署名・1970年発効の「核兵器不拡散条約（NPT）」において、核兵器の保有が認められている5つの核兵器国はどれか。","c":["アメリカ・ロシア（旧ソ連）・イギリス・フランス・中国（国連安保理常任理事国と同じ5か国）","アメリカ・ロシア・イギリス・フランス・インド","アメリカ・ロシア・中国・北朝鮮・イスラエル","すべての国連加盟国に核保有を禁止している"],"e":"NPTは1967年1月1日以前に核実験を行った5か国（米・露・英・仏・中）のみを核兵器国と認め、それ以外の非核兵器国への拡散防止と核軍縮交渉義務（第6条）を定めている。"},{"id":330,"cat":"国際・環境","sub":"核軍縮条約（発効状況）","q":"1996年に国連総会で採択された「包括的核実験禁止条約（CTBT）」と、2017年に国連会議で採択された「核兵器禁止条約（TPNW）」のそれぞれの発効状況として正しいものはどれか（2026年現在）。","c":["CTBTは発効要件国（44か国）の批准が揃わず「未発効」であり、核兵器禁止条約は50か国以上の批准により2021年1月に「発効済み」である","CTBTも核兵器禁止条約も、ともにすでに発効している","CTBTはすでに発効しているが、核兵器禁止条約はまだ発効していない","CTBTも核兵器禁止条約も、ともに未発効である"],"e":"CTBTはアメリカ・中国・インド・パキスタン・北朝鮮などの未批准・未署名により未発効。核兵器禁止条約は2021年1月22日に発効したが、核兵器国および日本は参加していない。"},{"id":331,"cat":"国際・環境","sub":"冷戦の始まり","q":"1947年にアメリカのトルーマン大統領が議会で行った、共産主義の封じ込め政策を宣言した演説と、同年発表されたヨーロッパ経済復興援助計画の組み合わせはどれか。","c":["トルーマン・ドクトリン ／ マーシャル・プラン","モンロー宣言 ／ ニューディール政策","ニクソン・ドクトリン ／ ドッジ・ライン","アイゼンハワー・ドクトリン ／ コメコン（経済相互援助会議）"],"e":"1947年のトルーマン・ドクトリン（封じ込め政策）とマーシャル・プラン（欧州復興計画）に対し、ソ連側はコミンフォルム結成やコメコン設立で対抗し冷戦が本格化した。"},{"id":332,"cat":"国際・環境","sub":"冷戦期の軍事同盟","q":"1949年に西側諸国が結成した集団防衛機構（NATO）に対抗し、1955年にソ連と東欧諸国が結成した軍事同盟はどれか。","c":["ワルシャワ条約機構（WTO）","SEATO（東南アジア条約機構）","ANZUS（太平洋安全保障条約）","OSCE（欧州安全保障協力機構）"],"e":"1955年の西ドイツのNATO加盟に反発し、ソ連・東欧諸国がワルシャワ条約機構を結成した（1991年解体）。"},{"id":333,"cat":"国際・環境","sub":"第三世界の台頭","q":"1955年にインドネシアのバンドンで開催され、植民地主義反対や平和十原則を採択し、その後の非同盟諸国首脳会議（1961年〜）につながった会議はどれか。","c":["アジア・アフリカ会議（バンドン会議）","サンフランシスコ講和会議","ジュネーブ会議","ヘルシンキ会議"],"e":"バンドン会議（1955年）では周恩来・ネルー・スカルノらが指導的役割を果たし、冷戦の二大陣営に属さない第三世界の連帯を示した。"},{"id":334,"cat":"国際・環境","sub":"キューバ危機とデタント","q":"1962年のキューバ危機で米ソが核戦争寸前に直面したことを契機に、米ソ首脳間の直通通信線（ホットライン）設置とともに1963年に米英ソ3か国で調印された条約はどれか。","c":["部分的核実験禁止条約（PTBT：大気圏内・宇宙空間・水中での核実験を禁止）","包括的核実験禁止条約（CTBT：地下を含むすべての核実験を禁止）","戦略兵器削減条約（START I）","中距離核戦力（INF）全廃条約"],"e":"1963年のPTBTでは「地下核実験」が禁止対象から除外されていたため、1996年に地下を含むすべての核実験を禁じるCTBTが採択された。"},{"id":335,"cat":"国際・環境","sub":"冷戦の終結","q":"1989年11月のベルリンの壁崩壊に続き、同年12月にアメリカのブッシュ（父）大統領とソ連のゴルバチョフ書記長が冷戦の終結を宣言した会談はどれか。","c":["マルタ会談","ヤルタ会談","レイキャビク会談","キャンプ・デービッド会談"],"e":"1989年12月のマルタ会談で冷戦終結が宣言され、1990年10月のドイツ再統一、1991年12月のソ連邦解体へと続いた。"},{"id":336,"cat":"国際・環境","sub":"戦後日本外交","q":"1951年9月に調印（1952年4月発効）され、日本が主権を回復したサンフランシスコ平和条約において、ソ連・ポーランド・チェコスロバキアがとった行動はどれか。","c":["会議には出席したが、条約内容に反対して調印を拒否した","会議に招請されず欠席した","条約に調印したが、のちに批准を取り消した","すべての連合国とともに条約に調印・批准した"],"e":"サンフランシスコ平和条約では48か国が調印したが、ソ連など3か国は調印を拒否し、中華人民共和国と中華民国（台湾）は招請されなかった。"},{"id":337,"cat":"国際・環境","sub":"戦後日本外交（日ソ・日中・日韓）","q":"戦後日本が国交回復・正常化を果たした年次の正しい組み合わせはどれか。","c":["日ソ共同宣言：1956年 ／ 日韓基本条約：1965年 ／ 日中共同声明：1972年","日ソ共同宣言：1951年 ／ 日韓基本条約：1972年 ／ 日中共同声明：1978年","日ソ共同宣言：1965年 ／ 日韓基本条約：1956年 ／ 日中共同声明：1972年","日ソ共同宣言：1956年 ／ 日韓基本条約：1960年 ／ 日中共同声明：1971年"],"e":"1956年日ソ共同宣言（これにより同年日本の国連加盟が実現）→1965年日韓基本条約→1972年日中共同声明（1978年日中平和友好条約）の順である。"},{"id":338,"cat":"国際・環境","sub":"沖縄返還と北方領土","q":"1971年に沖縄返還協定が調印され、沖縄の施政権がアメリカから日本へ返還されたのは何年か。","c":["1972年5月15日","1968年6月26日","1978年8月12日","1989年1月7日"],"e":"1968年に小笠原諸島が返還され、1972年5月15日に沖縄の本土復帰（「核抜き・本土並み」）が実現した。"},{"id":339,"cat":"国際・環境","sub":"欧州統合（EU）","q":"1992年調印・1993年発効のマーストリヒト条約により発足した欧州連合（EU）において、共通通貨ユーロの流通が開始された年と、2020年1月末にEUから正式離脱（ブレグジット）した国の組み合わせはどれか。","c":["ユーロ流通開始：2002年（1999年導入） ／ 離脱国：イギリス","ユーロ流通開始：1993年 ／ 離脱国：ギリシャ","ユーロ流通開始：2008年 ／ 離脱国：スイス","ユーロ流通開始：1999年流通開始 ／ 離脱国：ノルウェー"],"e":"ユーロは1999年に決済通貨として導入され2002年に現金流通が開始された。イギリスは2016年の国民投票を経て2020年1月31日にEUを離脱した。"},{"id":340,"cat":"国際・環境","sub":"ASEANとアジアの地域協力","q":"1967年にバンコク宣言により結成された東南アジア諸国連合（ASEAN）の現在の加盟国数（2026年現在、東ティモールの原則加盟承認後の状況を含む）として、従来の正式加盟10か国に新たに加わった国はどこか。","c":["東ティモール（2025年の正式加盟合意により11か国体制へ）","パプアニューギニア","スリランカ","モンゴル"],"e":"ASEANは長らく原加盟5か国（タイ・インドネシア・マレーシア・フィリピン・シンガポール）＋ブルネイ・ベトナム・ラオス・ミャンマー・カンボジアの10か国体制であり、東ティモールが11か国目として加わる。"},{"id":341,"cat":"国際・環境","sub":"ASEAN関連の枠組み","q":"ASEAN10か国に日本・中国・韓国を加えた枠組みは「ASEAN＋3」であるが、さらにオーストラリア・ニュージーランド・インド・アメリカ・ロシアを加えた18か国の首脳会議はどれか。","c":["東アジア首脳会議（EAS）","アジア太平洋経済協力（APEC）","アジア欧州会合（ASEM）","環太平洋パートナーシップ協定（TPP）"],"e":"ASEAN＋3は13か国、東アジア首脳会議（EAS）はそれに豪・NZ・印・米・露を加えた18か国で構成される。"},{"id":342,"cat":"国際・環境","sub":"中東問題","q":"1993年にイスラエルとパレスチナ解放機構（PLO）が相互承認し、ガザ地区とヨルダン川西岸でのパレスチナ暫定自治を認めた歴史的合意はどれか。","c":["オスロ合意","キャンプ・デービッド合意","サイクス・ピコ協定","バルフォア宣言"],"e":"1993年のオスロ合意によりパレスチナ自治政府が発足したが、その後も入植地問題やガザ紛争などにより和平プロセスは難航している。"},{"id":343,"cat":"国際・環境","sub":"新興国の台頭","q":"ブラジル・ロシア・インド・中国・南アフリカの5か国に、2024年以降エジプト・エチオピア・イラン・アラブ首長国連邦（UAE）・インドネシアなどが加わった新興経済国の枠組みはどれか。","c":["BRICS（ブリックス）","G7（主要7か国）","OECD（経済協力開発機構）","OPEC（石油輸出国機構）"],"e":"BRICSは新興国の経済協力・発言力拡大の枠組みとして新開発銀行（NDB）を設立し、2024年以降加盟国を拡大した。"},{"id":344,"cat":"国際・環境","sub":"軍備管理","q":"1987年にアメリカのレーガン大統領とソ連のゴルバチョフ書記長が調印し、射程500〜5,500kmの地上発射ミサイルを全廃した史上初の核兵器削減条約（2019年に米露が失効）はどれか。","c":["中距離核戦力（INF）全廃条約","第二次戦略兵器制限交渉（SALT II）","対弾道ミサイル（ABM）制限条約","クラスター弾禁止条約"],"e":"INF全廃条約は核兵器の「制限」ではなく特定カテゴリーの「全廃」を実現した画期的条約であったが、2019年に米国の離脱宣言により失効した。"},{"id":345,"cat":"国際・環境","sub":"非人道的兵器の禁止","q":"対人地雷全面禁止条約（オタワ条約・1997年）やクラスター弾禁止条約（オスロ条約・2008年）の成立において、国際世論の形成や条約採択に大きな役割を果たした主体はどれか。","c":["非政府組織（NGO）と有志国（ミドルパワー諸国）の連携","国連安全保障理事会の常任理事国5か国","国際通貨基金（IMF）と世界銀行","北大西洋条約機構（NATO）の軍事委員会"],"e":"地雷禁止国際キャンペーン（ICBL）などのNGOとカナダ・ノルウェー等の有志国が連携して条約成立を実現した（日本も両条約を締結している）。"},{"id":346,"cat":"国際・環境","sub":"現代の紛争と領土","q":"日本が現在「固有の領土」として領有権を主張している領域のうち、ロシアが不法に占拠している歯舞群島・色丹島・国後島・択捉島の総称と、韓国が不法に占拠している島の組み合わせはどれか。","c":["北方領土 ／ 竹島","尖閣諸島 ／ 沖ノ鳥島","北方領土 ／ 南鳥島","千島列島全島 ／ 対馬"],"e":"北方四島はロシアが実効支配し、竹島は韓国が実効支配している。尖閣諸島は歴史的にも国際法上も日本固有の領土であり日本が有効に支配している（領有権問題は存在しないというのが日本政府の立場）。"},{"id":347,"cat":"国際・環境","sub":"海洋法","q":"1982年採択・1994年発効の「国連海洋法条約」が定める「領海」と「排他的経済水域（EEZ）」の沿岸基線からの幅の正しい組み合わせはどれか。","c":["領海：12海里 ／ 排他的経済水域（EEZ）：200海里","領海：200海里 ／ 排他的経済水域（EEZ）：12海里","領海：3海里 ／ 排他的経済水域（EEZ）：100海里","領海：24海里 ／ 排他的経済水域（EEZ）：350海里"],"e":"領海は12海里（主権が及ぶ領域）、接続水域は24海里、EEZは200海里（水産資源や鉱物資源の探査・開発に関する主権的権利が及ぶ水域）である。"},{"id":348,"cat":"国際・環境","sub":"南北問題と南南問題","q":"先進国と発展途上国の経済格差を指す「南北問題」に対し、1970年代の石油危機以降に産油国・新興工業国と後発開発途上国（LDC）の間で拡大した途上国同士の格差を何というか。","c":["南南問題","東西問題","デジタル・デバイド","北北問題"],"e":"資源をもつ産油国や急速に工業化したNIEs（新興工業経済地域）が成長する一方、資源に乏しい後発開発途上国（LDC）が取り残される格差を「南南問題」という。"},{"id":349,"cat":"国際・環境","sub":"NIEs（新興工業経済地域）","q":"1970〜80年代に輸出志向型工業化によって急速な経済成長を遂げ、「アジアNIEs」と呼ばれた4つの国・地域の組み合わせはどれか。","c":["韓国・台湾・香港・シンガポール","タイ・マレーシア・インドネシア・フィリピン","中国・インド・ベトナム・ミャンマー","ブラジル・メキシコ・アルゼンチン・チリ"],"e":"アジアNIEs（韓国・台湾・香港・シンガポール）の成功に続き、タイ・マレーシア・インドネシア・フィリピンがASEAN4として急成長した。"},{"id":350,"cat":"国際・環境","sub":"G7とG20","q":"1975年のランブイエ会議を起源とする「G7（主要7か国）」と、リーマン・ショック後の2008年から首脳会議が開催されている「G20」の参加メンバーの違いとして正しいものはどれか。","c":["G7は日・米・英・仏・独・伊・加の先進7か国（＋EU）であり、G20はG7に中国・インド・ロシア・ブラジル・韓国・サウジアラビアなどの新興国を加えた20か国・地域である","G7には中国とロシアが含まれ、G20はヨーロッパ諸国のみで構成される","G7は国連安保理常任理事国5か国に日本とドイツを加えた枠組みである","G20はアジア・太平洋地域の国のみで構成される"],"e":"国際経済の重心変化に伴い、世界GDPの約8割を占める新興国を含めたG20が国際経済協調の主要フォーラムとなっている。"},{"id":351,"cat":"国際・環境","sub":"外国為替と円高・円安","q":"外国為替相場が「1ドル＝150円」から「1ドル＝120円」に変化したときの呼び方と、日本の輸出・輸入への一般的な影響として正しいものはどれか。","c":["円高ドル安 ／ 日本の輸出企業には不利（外貨建て価格上昇・円換算手取り減少）となり、輸入品は円建てで安くなるため輸入には有利になる","円安ドル高 ／ 日本の輸出企業に有利となり、輸入品が高くなる","円高ドル安 ／ 日本の輸出企業に有利となり、輸入品が高くなる","円安ドル高 ／ 日本の輸出企業に不利となり、輸入品が安くなる"],"e":"1ドルを買うのに必要な円の量が150円→120円に減るため円の価値が上がった「円高」。円高は輸出に不利・輸入（および海外旅行）に有利となる。"},{"id":352,"cat":"国際・環境","sub":"クロスレート計算","q":"東京外国為替市場で「1ドル＝150円」、ロンドン市場で「1ポンド＝1.30ドル」であるとき、1ポンドあたりの円相場（クロスレート）はいくらか。","c":["1ポンド＝195円（150円 × 1.30）","1ポンド＝115.4円（150円 ÷ 1.30）","1ポンド＝151.3円（150円 ＋ 1.30）","1ポンド＝148.7円（150円 − 1.30）"],"e":"1ポンド＝1.30ドル＝1.30×150円＝195円。単位（円/ドル × ドル/ポンド ＝ 円/ポンド）を掛け合わせると間違えない。"},{"id":353,"cat":"国際・環境","sub":"戦後国際通貨体制","q":"1944年のブレトンウッズ会議で設立が決定された2つの国際機関（ブレトンウッズ機構）と、当時の固定相場制の仕組みの組み合わせはどれか。","c":["国際通貨基金（IMF）と国際復興開発銀行（IBRD：世界銀行） ／ 金1オンス＝35ドルで金とドルの交換を保証し、各国通貨はドルに固定する金・ドル本位制","世界貿易機関（WTO）と国際決済銀行（BIS） ／ 完全変動相場制","経済協力開発機構（OECD）とアジア開発銀行（ADB） ／ ユーロ中心の固定相場制","国際通貨基金（IMF）と関税および貿易に関する一般協定（GATT） ／ 銀本位制"],"e":"1944年のブレトンウッズ協定によりIMF（為替安定・短期融資）とIBRD（戦後復興・開発融資）が設立され、金1オンス＝35ドルの固定相場制が築かれた。"},{"id":354,"cat":"国際・環境","sub":"ブレトンウッズ体制の崩壊","q":"1971年8月にアメリカのニクソン大統領が発表した「金とドルの交換停止（ニクソン・ショック）」の背景と、その後の為替制度の推移として正しいものはどれか。","c":["ベトナム戦争の戦費拡大や貿易赤字によるアメリカの金準備減少が背景であり、1971年末のスミソニアン協定（1ドル＝308円）を経て、1973年に主要国は変動相場制へ移行した","アメリカの巨額の貿易黒字が背景であり、1971年に1ドル＝360円の固定相場制が新たに開始された","リーマン・ショックが背景であり、すべての通貨が金本位制に復帰した","プラザ合意が背景であり、1985年に変動相場制から固定相場制へ戻った"],"e":"1971年8月ニクソン・ショック → 1971年12月スミソニアン合意（1ドル＝308円へ切り上げ） → 1973年2〜3月主要国が変動相場制へ移行、という流れを押さえる。"},{"id":355,"cat":"国際・環境","sub":"プラザ合意とルーブル合意","q":"1985年9月にニューヨークのプラザホテルで開かれたG5蔵相・中央銀行総裁会議の合意（プラザ合意）の目的と結果として正しいものはどれか。","c":["アメリカの巨額の貿易赤字（双子の赤字）を是正するため、ドル高を是正（円高・マルク高へ誘導）することで合意し、その後急激な円高が進行した","急激な円高を止めるため、ドル高・円安へ誘導することで合意した","原油価格を引き下げるため、OPECに増産を要請することで合意した","共通通貨ユーロの導入時期を前倒しすることで合意した"],"e":"1985年のプラザ合意で急激なドル安・円高（1ドル240円台→120円台）が進みすぎたため、1987年には為替相場の安定を図る「ルーブル合意」が結ばれた。"},{"id":356,"cat":"国際・環境","sub":"国際収支統計の構造","q":"現行の国際収支統計（IMF国際収支マニュアル第6版準拠）において、「経常収支」を構成する4つの項目として正しいものはどれか。","c":["貿易収支・サービス収支・第一次所得収支・第二次所得収支","貿易収支・資本移転等収支・金融収支・外貨準備増減","貿易収支・旅行収支・直接投資・証券投資","輸出収支・輸入収支・財政収支・金融収支"],"e":"経常収支＝「貿易収支」＋「サービス収支（輸送・旅行・知的財産権使用料等）」＋「第一次所得収支（利子・配当等の投資収益）」＋「第二次所得収支（無償資金協力・個人送金等）」。"},{"id":357,"cat":"国際・環境","sub":"日本の経常収支の特徴","q":"近年の日本の経常収支の構造的特徴として正しいものはどれか。","c":["貿易収支は赤字となる年もある一方、過去の対外純資産から生じる利子・配当などの「第一次所得収支」が巨額の黒字を計上し、経常収支全体の黒字を支えている","貿易収支が毎年100兆円以上の黒字を出し、第一次所得収支は大幅な赤字である","サービス収支（特にデジタル関連や旅行）が最大の黒字項目である","日本は世界最大の対外純債務国であり、経常収支は30年以上連続で赤字である"],"e":"日本は成熟した債権国段階に移行しており、貿易収支に代わって「第一次所得収支」の黒字が経常収支黒字の主役となっている（サービス収支は訪日外国人増で旅行収支が黒字化する一方、デジタル赤字により全体では赤字傾向）。"},{"id":358,"cat":"国際・環境","sub":"金融収支の符号定義","q":"現行の国際収支統計（2014年改定以降）における「金融収支（直接投資・証券投資など）」のプラス・マイナスの意味として正しいものはどれか。","c":["対外資産の増加（海外への投資・資金流出）がプラス、対外負債の増加（海外からの投資受入れ・資金流入）がマイナスで表されるため、「経常収支＋資本移転等収支−金融収支＋誤差脱漏＝0」となる","海外からの資金流入がプラス、海外への資金流出がマイナスで表されるため、「経常収支＋金融収支＝0」となる","金融収支は常に貿易収支と等しい値になる","金融収支のプラスは外貨準備の減少のみを意味する"],"e":"現行統計では「資金の出ていく投資（資産増）」がプラス表示となっているため、経常収支が黒字（＋）のときは、稼いだ外貨を海外投資に回すため金融収支もプラス（＋）になる。"},{"id":359,"cat":"国際・環境","sub":"比較生産費説","q":"リカードが提唱した「比較生産費説（比較優位の理論）」の主張として正しいものはどれか。","c":["ある国がすべての財の生産において他国より絶対的に劣っていても、自国内で相対的に生産効率が高い（機会費用が小さい）財に特化して貿易を行えば、双方の国が利益を得られる","すべての財の生産コストが他国より絶対的に優れている国だけが貿易で利益を得られる","各国は自給自足を目指し、関税を高くして輸入を禁止すべきである","工業製品のみを輸出し、農産物は一切輸入しない場合にのみ貿易利益が生じる"],"e":"絶対優位ではなく「機会費用（1単位作るのに諦める他財の生産量）が小さい財＝比較優位財」に特化して交易条件の範囲内で交換すれば、双方の消費可能領域が拡大する。"},{"id":360,"cat":"国際・環境","sub":"比較優位の計算","q":"A国は1単位のパソコン生産に労働4時間・自動車1台に労働8時間かかり、B国はパソコン1単位に労働6時間・自動車1台に労働18時間かかる。このときA国とB国がそれぞれ比較優位をもつ財の組み合わせはどれか。","c":["A国：自動車（機会費用：パソコン2単位 ＜ B国の3単位） ／ B国：パソコン（機会費用：自動車1/3台 ＜ A国の1/2台）","A国：パソコン ／ B国：自動車","A国：両方 ／ B国：なし","A国：なし ／ B国：両方"],"e":"A国の自動車1台の機会費用は8÷4＝パソコン2単位、B国は18÷6＝パソコン3単位なので、機会費用が小さいA国が自動車に比較優位をもち、B国がパソコンに比較優位をもつ。"},{"id":361,"cat":"国際・環境","sub":"GATTとWTO","q":"1948年に発足した「関税および貿易に関する一般協定（GATT）」を発展的に解消し、1995年に設立された「世界貿易機関（WTO）」の特徴として正しいものはどれか。","c":["モノの貿易だけでなくサービス貿易や知的財産権（TRIPS協定）も対象とし、紛争処理手続き（二審制・ネガティブコンセンサス方式）が強化された","農産物と鉱工業製品のみを対象とし、紛争解決の権限はもたない","GATTには法人格があったが、WTOは暫定的な協定にすぎない","多国間交渉（ラウンド）を廃止し、二国間協定のみを扱う機関となった"],"e":"1986〜94年のウルグアイ・ラウンドの合意により1995年1月にWTOが発足し、サービス貿易（GATS）や知的財産権（TRIPS）も規律対象となった。"},{"id":362,"cat":"国際・環境","sub":"WTOの基本原則","q":"WTO（およびGATT）の基本原則のうち、ある加盟国に与えた最も有利な貿易条件を他のすべての加盟国にも無条件で与えなければならないとする原則を何というか。","c":["最恵国待遇の原則","内国民待遇の原則","数量制限廃止の原則","相互主義の原則"],"e":"「最恵国待遇」は他国どうしの差別を禁じる原則（すべての加盟国を一番有利な国と同じに扱う）、「内国民待遇」は輸入品と自国産品を国内税や規則で差別しない原則である。"},{"id":363,"cat":"国際・環境","sub":"FTAとEPA","q":"加盟国間の関税や輸入数量制限を撤廃する「自由貿易協定（FTA）」に対し、関税撤廃に加えて投資ルール・知的財産保護・人の移動・ビジネス環境整備など幅広い経済連携を含む協定を何というか。","c":["経済連携協定（EPA）","関税同盟（共通関税の設定）","最恵国待遇協定","通貨同盟"],"e":"日本は関税撤廃だけでなく幅広い経済ルールの協調を目指すEPA（日EU・EPAやRCEP、CPTPPなど）を中心に推進してきた。"},{"id":364,"cat":"国際・環境","sub":"CPTPPとRCEP","q":"アメリカ離脱後に残る11か国（のちにイギリスも加盟）で2018年12月に発効したメガFTAは「CPTPP（TPP11）」であるが、2022年1月に発効した日中韓・ASEAN・豪・NZの15か国が参加する地域的な包括的経済連携協定はどれか。","c":["RCEP（アールセップ）","USMCA（米国・メキシコ・カナダ協定）","MERCOSUR（メルコスール）","EFTA（欧州自由貿易連合）"],"e":"RCEP（東アジア地域包括的経済連携）は世界のGDP・人口の約3割を占める大型EPAであり、日本にとって中国・韓国双方と結ぶ初の経済連携協定となった。"},{"id":365,"cat":"国際・環境","sub":"非関税障壁","q":"輸入品に対する関税そのものではなく、輸入数量制限、過度に厳しい安全・衛生基準、複雑な通関手続きなどによって事実上輸入を制限する措置を何というか。","c":["非関税障壁","従量関税","セーフガード（緊急輸入制限）","アンチダンピング関税"],"e":"GATT/WTOの交渉で関税率が引き下げられた結果、各国の独自規制や商慣行などの「非関税障壁」の削減が重要な貿易交渉テーマとなった。"},{"id":366,"cat":"国際・環境","sub":"セーフガード","q":"特定の外国産品の輸入が急増し、国内の競合産業に重大な損害を与えるおそれがある場合に、WTOルールに基づき緊急避難的に関税引上げや輸入数量制限を行う措置を何というか。","c":["セーフガード（緊急輸入制限措置）","報復関税","輸出自主規制","最恵国待遇"],"e":"セーフガードは相手国の不公正貿易がなくても「輸入急増による国内産業の重大な損害」があれば発動できる緊急措置（発動には補償協議や期間制限がある）。"},{"id":367,"cat":"国際・環境","sub":"多国籍企業と移転価格","q":"世界各国に子会社や生産・販売拠点を展開する「多国籍企業」が、グループ企業間の取引価格を操作して税率の高い国から低い国（タックス・ヘイブン等）へ利益を移し、課税を逃れる問題に対処する税制はどれか。","c":["移転価格税制（およびグローバル・ミニマム課税）","源泉徴収税制","ふるさと納税制度","外形標準課税"],"e":"多国籍企業の租税回避を防ぐため、独立企業間価格で課税する移転価格税制や、OECD/G20で合意された法人税の最低税率（15％）を導入するグローバル・ミニマム課税が進められている。"},{"id":368,"cat":"国際・環境","sub":"累積債務問題とIMF","q":"1980年代に中南米などの発展途上国が対外債務を返済できなくなった「累積債務問題」において、IMFや世界銀行が融資を行う条件として途上国に求めた経済改革（緊縮財政・国営企業民営化・貿易自由化など）を何というか。","c":["構造調整プログラム（コンディショナリティ）","マーシャル・プラン","重債務貧困国（HIPC）債務免除","インフレターゲット"],"e":"IMFの融資条件（コンディショナリティ）に基づく構造調整政策は、財政緊縮による教育・医療予算削減や失業増を招き途上国の貧困を悪化させたとの批判も受けた。"},{"id":369,"cat":"国際・環境","sub":"フェアトレード","q":"開発途上国の生産者や労働者の生活改善・自立を支援するため、適正な価格で継続的に農産物や雑貨を取引する貿易の仕組みを何というか。","c":["フェアトレード（公正貿易）","自由放任貿易","管理貿易","ダンピング貿易"],"e":"国際価格の乱高下から小規模農家を守り、環境保全や児童労働禁止などの基準を満たす商品を適正価格で購入する取り組みである。"},{"id":370,"cat":"国際・環境","sub":"リーマン・ショック","q":"2008年9月にアメリカの投資銀行リーマン・ブラザーズが経営破綻したことで世界同時金融危機が発生したが、その直接の引き金となったアメリカの低所得者向け高金利住宅ローンの名称はどれか。","c":["サブプライムローン","消費者金融ローン","つなぎ融資","シンジケートローン"],"e":"サブプライムローンの焦げ付きが証券化商品（MBS・CDO）を通じて世界の金融機関へ波及し、2008年のリーマン・ショックを引き起こした。"},{"id":371,"cat":"国際・環境","sub":"ユーロ危機","q":"2009年秋にギリシャの巨額の財政赤字隠しが発覚したことを契機に、南欧諸国（PIIGS）の国債暴落や金融不安へと広がった危機を何というか。","c":["欧州債務危機（ユーロ危機）","アジア通貨危機","ニクソン・ショック","オイル・ショック"],"e":"共通通貨ユーロ圏では各国が独自の金融政策（通貨切り下げ等）をとれないため、財政規律の緩みが信用不安と債務危機に直結した。"},{"id":372,"cat":"国際・環境","sub":"アジア通貨危機","q":"1997年7月にタイの通貨バーツの急落から始まり、韓国・インドネシアなど東アジア諸国へ波及した金融・通貨危機を何というか。","c":["アジア通貨危機","ラテンアメリカ債務危機","サブプライム危機","ルーブル危機"],"e":"ドルペッグ制（事実上のドル連動固定相場）と短期外資への依存が背景にあり、その後アジア域内での外貨融通枠組み（チェンマイ・イニシアティブ）創設につながった。"},{"id":373,"cat":"国際・環境","sub":"Jカーブ効果","q":"為替相場が円安（自国通貨安）になった直後は、既存の輸出入契約の価格変化が数量変化より先に現れるため、一時的に貿易収支が悪化し、その後輸出数量が増えて貿易収支が改善する現象を何というか。","c":["Jカーブ効果","ピグー効果","フィッシャー効果","クラウディング・アウト効果"],"e":"貿易収支の動きをグラフに描くとアルファベットの「J」の字のように一旦下がってから上昇するためJカーブ効果と呼ばれる。"},{"id":374,"cat":"国際・環境","sub":"購買力平価","q":"同じ商品バスケットがどの国でも同じ価格になるように為替レートが決まるという考え方（一物一価の法則の応用）に基づく為替水準の指標を何というか。","c":["購買力平価（PPP）","名目実効為替レート","利子平価","外貨準備率"],"e":"ビッグマック指数などで知られる購買力平価は、長期的な為替レートの均衡水準を測る目安として用いられる。"},{"id":375,"cat":"国際・環境","sub":"政府開発援助（ODA）の形態","q":"日本のODA（政府開発援助）のうち、二国間援助の3つの形態として正しい組み合わせはどれか。","c":["無償資金協力・有償資金協力（円借款）・技術協力","軍事援助・食糧援助・直接投資","輸出補助金・関税免除・輸出信用","民間ボランティア派遣・NGO助成・貿易保険"],"e":"二国間ODAは返済不要の「無償資金協力」、低利・長期で貸し付ける「有償資金協力（円借款）」、人材育成や技術移転を行う「技術協力（JICAが実施）」の3形態と、国際機関への出資・拠出からなる。"},{"id":376,"cat":"国際・環境","sub":"経済安全保障","q":"半導体やレアアースなどの重要物資のサプライチェーン強靭化や基幹インフラの安全性確保、先端技術流出防止などを目的として2022年に日本で成立した法律はどれか。","c":["経済安全保障推進法","外為法（外国為替及び外国貿易法）","特定秘密保護法","国家安全保障基本法"],"e":"2022年成立の経済安全保障推進法は①重要物資の安定供給確保、②基幹インフラ役務の安定提供、③先端的重要技術の開発支援、④特許出願の非公開の4本柱からなる。"},{"id":377,"cat":"国際・環境","sub":"資源・エネルギー","q":"石油輸出国機構（OPEC）の加盟国と、ロシアなど非OPECの主要産油国が協調して原油の生産量調整などを行う枠組みを何というか。","c":["OPECプラス（OPEC＋）","IEA（国際エネルギー機関）","IAEA（国際原子力機関）","IRENA（国際再生可能エネルギー機関）"],"e":"IEA（国際エネルギー機関）が1974年に石油消費国（先進国）側によって設立されたのに対し、OPECプラスは産油国側の協調枠組みである。"},{"id":378,"cat":"国際・環境","sub":"食料とバイオ燃料","q":"トウモロコシやサトウキビなどの農作物を原料として生産されるバイオエタノールなどの普及が、世界の食料問題に与えた負の影響として指摘されている点はどれか。","c":["食料用農作物と燃料用農作物の競合や農地転用により、国際的な穀物価格の高騰を招き途上国の食料不足を深刻化させるおそれがある","二酸化炭素の排出量が石炭火力発電の10倍以上に増加する","すべての国で穀物価格が暴落し農家が破産する","遺伝子組み換え作物の栽培が世界中で全面禁止される"],"e":"バイオ燃料はカーボンニュートラルな代替エネルギーとして期待される一方、食料との競合（フード・vs・フューエル問題）や熱帯林伐採による農地拡大が課題となっている。"},{"id":379,"cat":"国際・環境","sub":"日本の貿易構造","q":"戦後から現在にかけての日本の貿易構造の変化として正しいものはどれか。","c":["1950〜60年代は繊維製品や雑貨が主力だったが、その後鉄鋼・船舶・自動車・電気機器へと高度化し、近年は製品輸入比率が約6〜7割に達している","現在も生糸・綿織物などの軽工業品が輸出の過半数を占めている","日本は原材料を輸入し製品を輸出する加工貿易国であるため、製品輸入比率は10％未満である","最大の貿易相手国は1950年代から現在まで一貫してイギリスである"],"e":"円高と日本企業の海外現地生産化（水平分業の進展）に伴い、日本の製品輸入比率は大きく上昇し約6〜7割となっている。"},{"id":380,"cat":"国際・環境","sub":"自由貿易と保護貿易","q":"自国の幼稚産業を育成するために関税などで外国製品から国内産業を守るべきだとする「幼稚産業保護論」を19世紀に体系化したドイツの経済学者は誰か。","c":["フリードリヒ・リスト","アダム・スミス","デヴィッド・リカード","ジョン・メイナード・ケインズ"],"e":"リストは『政治経済学の国民的体系』で、先進工業国イギリスに対抗して後発国ドイツの工業を育てるため、一時的な保護関税の必要性を説いた。"},{"id":381,"cat":"国際・環境","sub":"持続可能な開発","q":"1987年に国連の「環境と開発に関する世界委員会（ブルントラント委員会）」が報告書『われら共有の未来』で提唱した、将来世代のニーズを損なうことなく現代世代のニーズを満たす開発の理念を何というか。","c":["持続可能な開発（サステナブル・ディベロップメント）","ゼロ成長論","人間中心主義的開発","グリーン・ニューディール"],"e":"「持続可能な開発」の概念は1992年の地球サミット（リオ宣言）や2015年のSDGs（持続可能な開発目標）へと引き継がれた。"},{"id":382,"cat":"国際・環境","sub":"環境会議の歴史","q":"1972年にスウェーデンのストックホルムで「かけがえのない地球」をスローガンに開催された初の本格的な国際環境会議と、その結果設立された国連機関の組み合わせはどれか。","c":["国連人間環境会議 ／ 国連環境計画（UNEP）","国連環境開発会議（地球サミット） ／ 国連開発計画（UNDP）","持続可能な開発に関する世界首脳会議 ／ 世界気象機関（WMO）","気候変動枠組条約第21回締約国会議（COP21） ／ 気候変動に関する政府間パネル（IPCC）"],"e":"1972年ストックホルム会議（国連人間環境会議）→人間環境宣言採択とUNEP（本部：ナイロビ）設立。1992年リオ会議（地球サミット）と混同しないよう注意する。"},{"id":383,"cat":"国際・環境","sub":"地球サミット（1992年）","q":"1992年にブラジルのリオデジャネイロで開催された国連環境開発会議（地球サミット）で採択された行動計画および署名された2つの条約の正しい組み合わせはどれか。","c":["行動計画：アジェンダ21 ／ 条約：気候変動枠組条約・生物多様性条約","行動計画：京都議定書 ／ 条約：ワシントン条約・ラムサール条約","行動計画：パリ協定 ／ 条約：ウィーン条約・モントリオール議定書","行動計画：SDGs ／ 条約：バーゼル条約・砂漠化対処条約"],"e":"1992年地球サミットでは「リオ宣言」「アジェンダ21」「森林原則声明」が採択され、「気候変動枠組条約」と「生物多様性条約」の署名が開始された。"},{"id":384,"cat":"国際・環境","sub":"オゾン層保護","q":"オゾン層を破壊するフロンガスなどの規制に関する国際的枠組みとして、1985年に採択された枠組み条約と、1987年に採択され具体的な削減スケジュールを定めた議定書の組み合わせはどれか。","c":["ウィーン条約 ／ モントリオール議定書","気候変動枠組条約 ／ 京都議定書","バーゼル条約 ／ カルタヘナ議定書","生物多様性条約 ／ 名古屋議定書"],"e":"オゾン層保護は「ウィーン条約（1985）→モントリオール議定書（1987）」、地球温暖化対策は「気候変動枠組条約（1992）→京都議定書（1997）→パリ協定（2015）」である。"},{"id":385,"cat":"国際・環境","sub":"京都議定書（1997年）","q":"1997年のCOP3で採択（2005年発効）された「京都議定書」の最大の特徴として正しいものはどれか。","c":["先進国のみに法的拘束力のある温室効果ガス削減数値目標（2008〜2012年に1990年比で先進国全体約5％、日本6％削減など）を課し、途上国には削減義務を課さなかった","先進国と発展途上国のすべての締約国に一律の削減数値目標を課した","アメリカと中国が最後まで批准し、削減義務を完全に達成した","削減目標はすべて各国の自主的な努力目標であり、法的拘束力は一切なかった"],"e":"京都議定書は「共通だが差異ある責任」に基づき先進国のみに削減義務を課したため、最大の排出国となった中国やインドに義務がなく、アメリカも2001年に離脱した。"},{"id":386,"cat":"国際・環境","sub":"京都メカニズム","q":"京都議定書で導入された、市場原理を活用して柔軟に温室効果ガス削減目標を達成するための3つの仕組み（京都メカニズム）はどれか。","c":["排出量取引（ET）・共同実施（JI）・クリーン開発メカニズム（CDM）","炭素税・固定価格買取制度（FIT）・環境アセスメント","拡大生産者責任・汚染者負担原則・予防原則","カーボン・ニュートラル・SDGs・ESG投資"],"e":"先進国間で削減枠を売買する「排出量取引」、先進国同士で共同事業を行う「共同実施（JI）」、先進国が途上国に技術・資金支援して削減分を自国の削減枠に算入する「クリーン開発メカニズム（CDM）」の3つである。"},{"id":387,"cat":"国際・環境","sub":"パリ協定（2015年）","q":"2015年のCOP21で採択（2016年発効）された「パリ協定」の内容として正しいものはどれか。","c":["先進国・途上国を問わずすべての締約国が削減目標（NDC）を提出・更新し、産業革命前からの世界の平均気温上昇を2℃より十分低く保ち、1.5℃に抑える努力を追求することを定めた","先進国のみに削減義務を課し、途上国は削減目標の提出を免除された","産業革命前からの気温上昇を5℃以内に抑えることを目標とした","条約採択後、いまだに発効要件を満たしておらず未発効である"],"e":"パリ協定は京都議定書と異なり、途上国を含むすべての締約国が削減目標（NDC）を作成・報告し5年ごとに見直す枠組みを採用した。"},{"id":388,"cat":"国際・環境","sub":"ワシントン条約とラムサール条約","q":"絶滅のおそれのある野生動植物の「国際取引（輸出入）」を規制する条約と、特に水鳥の生息地として国際的に重要な「湿地」の保全を目的とする条約の正しい組み合わせはどれか。","c":["国際取引規制：ワシントン条約（CITES・1973年） ／ 湿地保全：ラムサール条約（1971年）","国際取引規制：ラムサール条約 ／ 湿地保全：ワシントン条約","国際取引規制：バーゼル条約 ／ 湿地保全：ウィーン条約","国際取引規制：モントリオール議定書 ／ 湿地保全：カルタヘナ議定書"],"e":"ワシントン条約（1973年採択）は希少野生動植物の商業取引規制、ラムサール条約（1971年採択）は湿地とその動植物の保全・賢明な利用（ワイズユース）を目的とする。"},{"id":389,"cat":"国際・環境","sub":"バーゼル条約","q":"1989年に採択（1992年発効）された「バーゼル条約」が規制対象としているものはどれか。","c":["有害廃棄物（産業廃棄物や電子ごみ等）の国境を越える移動およびその処分の規制","オゾン層破壊物質（特定フロン）の生産・消費の禁止","海洋へのプラスチックごみの投棄の全面禁止","遺伝子組み換え生物（LMO）の国際取引規制"],"e":"先進国から環境規制の緩い発展途上国へ有害廃棄物が不法輸出される問題を防止するため、事前通告・同意制度などを定めた条約である（遺伝子組み換え生物の国境移動はカルタヘナ議定書）。"},{"id":390,"cat":"国際・環境","sub":"生物多様性条約と議定書","q":"生物多様性条約（1992年）に基づき、遺伝資源の利用から生じる利益を原産国（多くは途上国）と利用国で公正かつ衡平に配分することを定めた2010年採択の議定書はどれか。","c":["名古屋議定書（ABS議定書）","カルタヘナ議定書","モントリオール議定書","京都議定書"],"e":"2010年に名古屋市で開かれたCOP10では「名古屋議定書」と2020年までの世界目標「愛知目標」が採択された。遺伝子組み換え生物の安全管理は「カルタヘナ議定書（2000年採択）」。"},{"id":391,"cat":"国際・環境","sub":"水俣条約","q":"水銀による地球規模の環境汚染と健康被害を防止するため、水銀の採掘・輸出入・製造・使用・排出を規制する目的で2013年に採択（2017年発効）された条約の名称はどれか。","c":["水銀に関する水俣条約","ストックホルム条約（POPs条約）","バーゼル条約","ロンドン条約"],"e":"日本の水俣病の経験と教訓を世界に共有し、水銀のライフサイクル全体を管理するために熊本県で採択された国際条約である。"},{"id":392,"cat":"国際・環境","sub":"SDGs（持続可能な開発目標）","q":"2015年9月の国連サミットで全会一致で採択された「持続可能な開発目標（SDGs）」の目標年・ゴール数・基本理念の組み合わせとして正しいものはどれか。","c":["目標年：2030年 ／ ゴール数：17の目標と169のターゲット ／ 基本理念：「誰一人取り残さない（Leave No One Behind）」","目標年：2025年 ／ ゴール数：8の目標 ／ 基本理念：「途上国のみの貧困撲滅」","目標年：2050年 ／ ゴール数：20の目標 ／ 基本理念：「経済成長の最大化」","目標年：2030年 ／ ゴール数：10の目標 ／ 基本理念：「先進国のみへの法的義務」"],"e":"SDGsはMDGs（ミレニアム開発目標：2000〜2015年、8目標）の後継として、先進国・途上国を問わずすべての国が取り組む2030年までの17目標を掲げている。"},{"id":393,"cat":"国際・環境","sub":"ESG投資","q":"機関投資家が企業の財務情報だけでなく、環境（Environment）・社会（Social）・企業統治（Governance）への取り組みを重視して投資先を選ぶ投資手法を何というか。","c":["ESG投資","投機的短期売買（デイトレード）","インサイダー取引","ジャンク債投資"],"e":"長期的な企業価値向上と持続可能な社会形成を両立させる投資手法として、世界の年金基金や機関投資家の間で拡大している。"},{"id":394,"cat":"国際・環境","sub":"カーボン・ニュートラル","q":"温室効果ガスの「排出量」から、森林吸収やCO2回収技術などによる「吸収量・除去量」を差し引いて、合計を実質的にゼロにすることを何というか。","c":["カーボン・ニュートラル（脱炭素社会）","カーボン・プライシング","フロン排出抑制","ヒートアイランド現象"],"e":"日本政府は2020年10月に「2050年までに温室効果ガスの排出を全体としてゼロにする（カーボン・ニュートラル）」目標を宣言した。"},{"id":395,"cat":"国際・環境","sub":"カーボン・プライシング","q":"二酸化炭素（CO2）の排出に価格をつけ、排出者の行動変容を促す政策手法の総称であり、代表的なものに「炭素税」と「排出量取引制度」がある仕組みを何というか。","c":["カーボン・プライシング（炭素の価格付け）","バーチャル・ウォーター","フード・マイレージ","エコロジカル・フットプリント"],"e":"CO2排出という外部不経済を市場価格に反映（内部化）させる経済的手法がカーボン・プライシングである。"},{"id":396,"cat":"国際・環境","sub":"バーチャル・ウォーター","q":"食料や工業製品を輸入している国が、もしそれらの財を自国で生産したとしたら必要になったであろう水の量を推定した指標を何というか。","c":["バーチャル・ウォーター（仮想水）","フード・マイレージ","カーボン・フットプリント","水資源賦存量"],"e":"大量の穀物や畜産物を輸入している日本は、海外の水資源を間接的に大量消費していることを示す指標として用いられる。"},{"id":397,"cat":"国際・環境","sub":"フード・マイレージ","q":"食料の「輸送量（重さ） × 輸送距離」で算出され、数値が大きいほど輸送に伴う二酸化炭素排出量が多く環境負荷が高いことを示す指標（地産地消の意義を示す指標）はどれか。","c":["フード・マイレージ","バーチャル・ウォーター","エンゲル係数","食料自給率"],"e":"日本は遠方から大量の食料を輸入しているため、フード・マイレージが極めて高い水準にある。"},{"id":398,"cat":"国際・環境","sub":"砂漠化・森林破壊","q":"過放牧・森林伐採・不適切な灌漑などによる乾燥地域の土地劣化を防ぐ「砂漠化対処条約（1994年採択）」と関連し、過度の灌漑によって地下水位が上昇し地表に塩分が蓄積して作物が育たなくなる現象を何というか。","c":["塩害（塩類集積）","富栄養化","酸性雨","土壌液状化"],"e":"乾燥地での過剰な灌漑は水分蒸発後に土壌表面に塩類を残し、深刻な塩害（砂漠化の一因）を引き起こす。"},{"id":399,"cat":"国際・環境","sub":"国際環境協力の原則","q":"1992年のリオ宣言で確認された、地球環境問題に対してすべての国が責任を共有しつつ、歴史的排出量や経済・技術力の違いに応じて先進国がより大きな責任を負うべきだとする原則はどれか。","c":["共通だが差異ある責任（CBDR）の原則","汚染者負担の原則（PPP）","主権平等・一律負担の原則","最恵国待遇の原則"],"e":"気候変動枠組条約やパリ協定の基本原則として位置づけられており、先進国から途上国への資金・技術支援の根拠となっている。"},{"id":400,"cat":"国際・環境","sub":"海洋プラスチック問題","q":"海洋に流出したプラスチックごみが紫外線や波の力で5mm以下の微細な粒子となり、生態系や食物連鎖への悪影響が懸念されている物質を何というか。","c":["マイクロプラスチック","フロンガス","ダイオキシン","アスベスト（石綿）"],"e":"G20大阪サミット（2019年）では、2050年までに海洋プラスチックごみによる新たな汚染をゼロにすることを目指す「大阪ブルー・オーシャン・ビジョン」が共有された。"}];
+    const STORAGE_KEY = "kokyo_seikei_400_v1";
+
+    // State: status[id] = 'ok' | 'ng', stars[id] = true
+    let state = {
+      status: {},
+      stars: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (saved && typeof saved === "object") {
+        state.status = saved.status || {};
+        state.stars = saved.stars || {};
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateGlobalCounters();
+    }
+
+    function pad3(n) {
+      return String(n).padStart(3, "0");
+    }
+
+    function updateGlobalCounters() {
+      const okCount = Object.values(state.status).filter(v => v === "ok").length;
+      const ngCount = Object.values(state.status).filter(v => v === "ng").length;
+      const starCount = Object.keys(state.stars).filter(k => state.stars[k]).length;
+
+      document.getElementById("headerProgress").textContent = `習得 ${okCount} / ${QUESTIONS.length}`;
+      document.getElementById("statMastered").textContent = okCount;
+      document.getElementById("statWrong").textContent = ngCount;
+      document.getElementById("statStar").textContent = starCount;
+
+      const cats = [
+        { key: "ALL", label: "全分野", total: 400 },
+        { key: "公共", label: "第1分野：公共", total: 70 },
+        { key: "政治", label: "第2分野：政治", total: 110 },
+        { key: "経済", label: "第3分野：経済", total: 130 },
+        { key: "国際・環境", label: "第4分野：国際・環境", total: 90 }
+      ];
+
+      let barsHtml = "";
+      cats.forEach(c => {
+        const list = c.key === "ALL" ? QUESTIONS : QUESTIONS.filter(q => q.cat === c.key);
+        const ok = list.filter(q => state.status[q.id] === "ok").length;
+        const pct = Math.round((ok / list.length) * 100);
+        const metaEl = document.getElementById("meta-" + c.key);
+        if (metaEl) {
+          metaEl.textContent = `${list.length}問中 ${ok}問習得 (${pct}%)`;
+        }
+        barsHtml += `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:3px;">
+              <span>${c.label}</span>
+              <span>${ok} / ${list.length} (${pct}%)</span>
+            </div>
+            <div class="progress-bar-wrap" style="margin-bottom:0;">
+              <div class="progress-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById("catProgressBars").innerHTML = barsHtml;
+    }
+
+    // Home Options
+    let optCat = "ALL";
+    let optFilter = "ALL";
+    let optCount = 20;
+    let optOrder = "SHUFFLE";
+
+    function selectCat(cat) {
+      optCat = cat;
+      document.querySelectorAll("#catSelector .cat-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+    }
+
+    function selectFilter(f) {
+      optFilter = f;
+      document.querySelectorAll("#filterSelector .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === f);
+      });
+    }
+
+    function selectCount(n) {
+      optCount = n;
+      document.querySelectorAll("#countSelector .pill").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.count) === n);
+      });
+    }
+
+    function selectOrder(o) {
+      optOrder = o;
+      document.querySelectorAll("#orderSelector .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.order === o);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Quiz Session State
+    let sessionQueue = [];
+    let sessionIdx = 0;
+    let sessionLog = []; // { q, chosenText, correctText, isCorrect }
+    let currentAnswered = false;
+    let currentShuffledChoices = [];
+
+    function startMorning20() {
+      // Prioritize wrong -> unattempted -> mastered, 20 questions balanced across categories
+      const wrong = shuffleArray(QUESTIONS.filter(q => state.status[q.id] === "ng"));
+      const unattempted = shuffleArray(QUESTIONS.filter(q => !state.status[q.id]));
+      const mastered = shuffleArray(QUESTIONS.filter(q => state.status[q.id] === "ok"));
+      const pool = [...wrong, ...unattempted, ...mastered].slice(0, 20);
+      launchQuiz(shuffleArray(pool));
+    }
+
+    function startCustomQuiz() {
+      let pool = QUESTIONS.slice();
+      if (optCat !== "ALL") {
+        pool = pool.filter(q => q.cat === optCat);
+      }
+      const rStart = parseInt(document.getElementById("rangeStart").value, 10);
+      const rEnd = parseInt(document.getElementById("rangeEnd").value, 10);
+      if (!isNaN(rStart)) pool = pool.filter(q => q.id >= rStart);
+      if (!isNaN(rEnd)) pool = pool.filter(q => q.id <= rEnd);
+
+      if (optFilter === "UNMASTERED") {
+        pool = pool.filter(q => state.status[q.id] !== "ok");
+      } else if (optFilter === "WRONG") {
+        pool = pool.filter(q => state.status[q.id] === "ng");
+      } else if (optFilter === "STAR") {
+        pool = pool.filter(q => !!state.stars[q.id]);
+      }
+
+      if (pool.length === 0) {
+        alert("該当する問題がありません。フィルター条件を「すべて」に戻してお試しください。");
+        return;
+      }
+
+      if (optOrder === "SHUFFLE") {
+        pool = shuffleArray(pool);
+      }
+      if (optCount > 0 && pool.length > optCount) {
+        pool = pool.slice(0, optCount);
+      }
+      launchQuiz(pool);
+    }
+
+    function launchQuiz(pool) {
+      sessionQueue = pool;
+      sessionIdx = 0;
+      sessionLog = [];
+      showSection("viewQuiz");
+      renderQuestion();
+    }
+
+    function exitQuiz() {
+      if (sessionLog.length > 0 && sessionIdx < sessionQueue.length) {
+        if (!confirm("演習を中断してトップに戻りますか？（回答済みの記録は保存されています）")) return;
+      }
+      switchTab("home");
+    }
+
+    function renderQuestion() {
+      const q = sessionQueue[sessionIdx];
+      currentAnswered = false;
+
+      document.getElementById("quizCounter").textContent = `${sessionIdx + 1} / ${sessionQueue.length}`;
+      const pct = Math.round((sessionIdx / sessionQueue.length) * 100);
+      document.getElementById("quizProgressBar").style.width = pct + "%";
+
+      document.getElementById("qIdTag").textContent = "Q" + pad3(q.id);
+      document.getElementById("qCatTag").textContent = q.cat;
+      document.getElementById("qSubTag").textContent = q.sub;
+      document.getElementById("qText").textContent = q.q;
+
+      updateQuizStarBtn(q.id);
+
+      // Reset explanation & next button
+      const expBox = document.getElementById("expBox");
+      const badge = document.getElementById("expResultBadge");
+      expBox.classList.add("hidden");
+      badge.classList.add("hidden");
+      document.getElementById("expBody").textContent = q.e;
+      document.getElementById("peekBtn").textContent = "💡 解説を見る";
+      document.getElementById("nextBtn").classList.add("hidden");
+      document.getElementById("nextBtn").textContent =
+        sessionIdx === sessionQueue.length - 1 ? "結果と全問解説を見る →" : "次の問題へ →";
+
+      // Shuffle 4 choices while tracking index 0 as correct
+      const indexed = q.c.map((text, idx) => ({ text, isCorrect: idx === 0 }));
+      currentShuffledChoices = shuffleArray(indexed);
+
+      const labels = ["ア", "イ", "ウ", "エ"];
+      const container = document.getElementById("choicesContainer");
+      container.innerHTML = "";
+
+      currentShuffledChoices.forEach((ch, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-label">${labels[i]}</span><span>${escapeHtml(ch.text)}</span>`;
+        btn.onclick = () => handleAnswer(i);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(chosenIdx) {
+      if (currentAnswered) return;
+      currentAnswered = true;
+
+      const q = sessionQueue[sessionIdx];
+      const chosen = currentShuffledChoices[chosenIdx];
+      const buttons = document.querySelectorAll("#choicesContainer .choice-btn");
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (currentShuffledChoices[i].isCorrect) {
+          btn.classList.add("correct");
+        } else if (i === chosenIdx && !chosen.isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      // Update saved mastery
+      state.status[q.id] = chosen.isCorrect ? "ok" : "ng";
+      saveState();
+
+      sessionLog.push({
+        q: q,
+        chosenText: chosen.text,
+        correctText: q.c[0],
+        isCorrect: chosen.isCorrect
+      });
+
+      // Show explanation immediately with result badge
+      const expBox = document.getElementById("expBox");
+      const badge = document.getElementById("expResultBadge");
+      expBox.classList.remove("hidden");
+      badge.classList.remove("hidden");
+      if (chosen.isCorrect) {
+        badge.className = "exp-result-badge ok";
+        badge.textContent = "⭕ 正解！";
+      } else {
+        badge.className = "exp-result-badge ng";
+        badge.textContent = "❌ 不正解";
+      }
+
+      document.getElementById("nextBtn").classList.remove("hidden");
+      // Smooth scroll slightly if needed on small screens
+      setTimeout(() => {
+        expBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
+    }
+
+    function togglePeek() {
+      const expBox = document.getElementById("expBox");
+      const btn = document.getElementById("peekBtn");
+      const isHidden = expBox.classList.contains("hidden");
+      if (isHidden) {
+        expBox.classList.remove("hidden");
+        btn.textContent = "💡 解説を隠す";
+      } else if (!currentAnswered) {
+        expBox.classList.add("hidden");
+        btn.textContent = "💡 解説を見る";
+      }
+    }
+
+    function nextQuestion() {
+      sessionIdx++;
+      if (sessionIdx < sessionQueue.length) {
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      showSection("viewResult");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const total = sessionLog.length;
+      const ok = sessionLog.filter(x => x.isCorrect).length;
+      const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+
+      document.getElementById("resultScore").textContent = `${ok} / ${total} 問正解`;
+      document.getElementById("resultRate").textContent = `正答率 ${pct}%`;
+
+      const wrongItems = sessionLog.filter(x => !x.isCorrect);
+      const retryBtn = document.getElementById("retryWrongBtn");
+      retryBtn.classList.toggle("hidden", wrongItems.length === 0);
+
+      const listEl = document.getElementById("resultReviewList");
+      listEl.innerHTML = sessionLog.map(item => `
+        <div class="study-item" style="border-left: 5px solid ${item.isCorrect ? 'var(--ok-border)' : 'var(--ng-border)'};">
+          <div class="q-tags">
+            <span class="tag">Q${pad3(item.q.id)}</span>
+            <span class="tag tag-sub">${escapeHtml(item.q.cat)} / ${escapeHtml(item.q.sub)}</span>
+            <span class="exp-result-badge ${item.isCorrect ? 'ok' : 'ng'}" style="margin-left:auto;">
+              ${item.isCorrect ? '⭕ 正解' : '❌ 不正解'}
+            </span>
+          </div>
+          <div class="study-q">${escapeHtml(item.q.q)}</div>
+          ${!item.isCorrect ? `<div style="font-size:13px; color:#991b1b; margin-bottom:6px;">あなたの回答：${escapeHtml(item.chosenText)}</div>` : ""}
+          <div class="study-ans">正解：${escapeHtml(item.correctText)}</div>
+          <div class="study-exp"><strong>【解説】</strong>${escapeHtml(item.q.e)}</div>
+        </div>
+      `).join("");
+    }
+
+    function retrySessionWrong() {
+      const wrongQs = sessionLog.filter(x => !x.isCorrect).map(x => x.q);
+      if (wrongQs.length > 0) {
+        launchQuiz(shuffleArray(wrongQs));
+      }
+    }
+
+    function updateQuizStarBtn(id) {
+      const btn = document.getElementById("quizStarBtn");
+      const starred = !!state.stars[id];
+      btn.classList.toggle("starred", starred);
+      btn.textContent = starred ? "★ 付箋済" : "☆ 付箋";
+    }
+
+    function toggleCurrentStar() {
+      const q = sessionQueue[sessionIdx];
+      if (state.stars[q.id]) {
+        delete state.stars[q.id];
+      } else {
+        state.stars[q.id] = true;
+      }
+      saveState();
+      updateQuizStarBtn(q.id);
+    }
+
+    // Browse Mode
+    let browseCat = "ALL";
+    let browseStatus = "ALL";
+    let showBrowseExp = true;
+
+    function setBrowseCat(cat) {
+      browseCat = cat;
+      document.querySelectorAll("#browseCatPills .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.bcat === cat);
+      });
+      renderBrowse();
+    }
+
+    function setBrowseStatus(st) {
+      browseStatus = st;
+      document.querySelectorAll("#browseStatusPills .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.bstatus === st);
+      });
+      renderBrowse();
+    }
+
+    function toggleAllBrowseExp() {
+      showBrowseExp = !showBrowseExp;
+      document.getElementById("toggleAllExpBtn").textContent =
+        showBrowseExp ? "解説を隠す（暗記モード）" : "解説をすべて表示";
+      renderBrowse();
+    }
+
+    function toggleBrowseStar(id) {
+      if (state.stars[id]) delete state.stars[id];
+      else state.stars[id] = true;
+      saveState();
+      renderBrowse();
+    }
+
+    function renderBrowse() {
+      const kw = (document.getElementById("browseSearch").value || "").trim().toLowerCase();
+      let list = QUESTIONS.slice();
+
+      if (browseCat !== "ALL") list = list.filter(q => q.cat === browseCat);
+      if (browseStatus === "WRONG") list = list.filter(q => state.status[q.id] === "ng");
+      else if (browseStatus === "UNMASTERED") list = list.filter(q => state.status[q.id] !== "ok");
+      else if (browseStatus === "STAR") list = list.filter(q => !!state.stars[q.id]);
+
+      if (kw) {
+        list = list.filter(q =>
+          q.q.toLowerCase().includes(kw) ||
+          q.c[0].toLowerCase().includes(kw) ||
+          q.e.toLowerCase().includes(kw) ||
+          q.sub.toLowerCase().includes(kw) ||
+          ("q" + pad3(q.id)).includes(kw)
+        );
+      }
+
+      document.getElementById("browseCountLabel").textContent = `表示中: ${list.length}問`;
+
+      const container = document.getElementById("browseList");
+      container.innerHTML = list.map(q => {
+        const st = state.status[q.id];
+        const statusBadge = st === "ok"
+          ? `<span class="exp-result-badge ok">習得済</span>`
+          : st === "ng"
+          ? `<span class="exp-result-badge ng">要復習</span>`
+          : "";
+        const starred = !!state.stars[q.id];
+        return `
+          <div class="study-item">
+            <div class="q-tags">
+              <span class="tag">Q${pad3(q.id)}</span>
+              <span class="tag tag-sub">${escapeHtml(q.cat)} / ${escapeHtml(q.sub)}</span>
+              ${statusBadge}
+              <button class="star-btn ${starred ? 'starred' : ''}" onclick="toggleBrowseStar(${q.id})">
+                ${starred ? '★' : '☆'}
+              </button>
+            </div>
+            <div class="study-q">${escapeHtml(q.q)}</div>
+            ${showBrowseExp ? `
+              <div class="study-ans">正解：${escapeHtml(q.c[0])}</div>
+              <div class="study-exp"><strong>【解説】</strong>${escapeHtml(q.e)}</div>
+            ` : `
+              <details>
+                <summary style="font-size:13.5px; font-weight:700; color:var(--primary); cursor:pointer; padding:4px 0;">タップして正解・解説を表示</summary>
+                <div class="study-ans" style="margin-top:8px;">正解：${escapeHtml(q.c[0])}</div>
+                <div class="study-exp"><strong>【解説】</strong>${escapeHtml(q.e)}</div>
+              </details>
+            `}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Backup / Restore
+    function exportProgress() {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const box = document.getElementById("backupBox");
+      box.value = code;
+      box.select();
+      try {
+        navigator.clipboard.writeText(code);
+        alert("進捗コードをコピーしました！LINEのKeepメモなどに貼り付けて保管できます。");
+      } catch (e) {
+        alert("下の枠に進捗コードを表示しました。全選択してコピーしてください。");
+      }
+    }
+
+    function importProgress() {
+      const code = (document.getElementById("backupBox").value || "").trim();
+      if (!code) {
+        alert("復元したい進捗コードを下の入力欄に貼り付けてください。");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(code))));
+        if (parsed && typeof parsed === "object") {
+          state.status = parsed.status || {};
+          state.stars = parsed.stars || {};
+          saveState();
+          alert("進捗データを復元しました！");
+        }
+      } catch (e) {
+        alert("進捗コードの形式が正しくありません。");
+      }
+    }
+
+    function resetAllProgress() {
+      if (!confirm("本当にすべての学習履歴と付箋をリセットしますか？")) return;
+      state = { status: {}, stars: {} };
+      saveState();
+      alert("履歴をリセットしました。");
+    }
+
+    // Navigation
+    function showSection(id) {
+      ["viewHome", "viewQuiz", "viewResult", "viewBrowse", "viewStats"].forEach(sec => {
+        document.getElementById(sec).classList.toggle("hidden", sec !== id);
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const navBtn = document.getElementById("nav-" + tab);
+      if (navBtn) navBtn.classList.add("active");
+
+      if (tab === "home") showSection("viewHome");
+      else if (tab === "browse") {
+        showSection("viewBrowse");
+        renderBrowse();
+      } else if (tab === "stats") {
+        showSection("viewStats");
+        updateGlobalCounters();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Initial render
+    updateGlobalCounters();
+  </script>
+</body>
+</html>
